@@ -1,7 +1,7 @@
 import * as core from '@actions/core'
 import * as github from '@actions/github'
-import {annotateTestResult, attachComment, attachSummary, CheckInfo} from './annotator.js'
-import {parseTestReports, TestResult} from './testParser.js'
+import {annotateTestResult, attachComment, attachSummary, CheckInfo, findRunningJobCheckRunId} from './annotator.js'
+import {addToModuleResults, parseTestReports, TestResult, ungroupTestResult} from './testParser.js'
 import {buildTable, readTransformers, retrieve, splitList} from './utils.js'
 import {GitHub} from '@actions/github/lib/utils'
 import {buildSummaryTables} from './table.js'
@@ -42,6 +42,20 @@ export async function run(): Promise<void> {
     const includeTimeInSummary = core.getInput('include_time_in_summary') === 'true'
     const simplifiedSummary = core.getInput('simplified_summary') === 'true'
     const groupSuite = core.getInput('group_suite') === 'true'
+    const moduleReports = core.getInput('module_reports')
+    let moduleRegex: RegExp | undefined
+    if (moduleReports) {
+      try {
+        moduleRegex = new RegExp(moduleReports)
+      } catch (error) {
+        core.warning(
+          `⚠️ Ignoring input 'module_reports': '${moduleReports}' is not a valid regular expression (${error})`
+        )
+      }
+    }
+    if (moduleRegex && core.getInput('group_reports') === 'false') {
+      core.info(`ℹ️ 'module_reports' takes precedence over 'group_reports: false', results are grouped per module`)
+    }
     const comment = core.getInput('comment') === 'true'
     const updateComment = core.getInput('updateComment') === 'true'
     const jobName = core.getInput('job_name')
@@ -49,6 +63,12 @@ export async function run(): Promise<void> {
     const prId = core.getInput('pr_id').trim() || undefined
 
     const reportPaths = core.getMultilineInput('report_paths')
+    const excludeReportPaths = core.getMultilineInput('exclude_report_paths')
+    for (const reportPath of reportPaths.filter(path => path.startsWith('!'))) {
+      core.warning(
+        `⚠️ 'report_paths' does not support negated patterns, '${reportPath}' matches no file. Use 'exclude_report_paths' instead`
+      )
+    }
     const summary = core.getMultilineInput('summary')
     const checkName = core.getMultilineInput('check_name')
     const testFilesPrefix = core.getMultilineInput('test_files_prefix')
@@ -59,9 +79,11 @@ export async function run(): Promise<void> {
     const transformers = readTransformers(core.getInput('transformers', {trimWhitespace: true}))
     const followSymlink = core.getBooleanInput('follow_symlink')
     const annotationsLimit = Number(core.getInput('annotations_limit') || -1)
+    const maxTestCases = Number(core.getInput('max_test_cases') || -1)
     const skipAnnotations = core.getInput('skip_annotations') === 'true'
     const truncateStackTraces = core.getBooleanInput('truncate_stack_traces')
     const resolveIgnoreClassname = core.getBooleanInput('resolve_ignore_classname')
+    const annotateFlaky = core.getBooleanInput('annotate_flaky')
 
     if (excludeSources.length === 0) {
       excludeSources = ['/build/', '/__pycache__/']
@@ -73,6 +95,7 @@ export async function run(): Promise<void> {
     const reportsCount = reportPaths.length
 
     const testResults: TestResult[] = []
+    const moduleResults = new Map<string, TestResult>()
     const mergedResult: TestResult = {
       checkName: '',
       summary: '',
@@ -81,6 +104,7 @@ export async function run(): Promise<void> {
       failed: 0,
       passed: 0,
       retried: 0,
+      flaky: 0,
       time: 0,
       foundFiles: 0,
       globalAnnotations: [],
@@ -107,34 +131,32 @@ export async function run(): Promise<void> {
         annotationsLimit,
         truncateStackTraces,
         failOnParseError,
-        resolveIgnoreClassname
+        resolveIgnoreClassname,
+        includeSkipped && detailedSummary, // skipped tests are only listed in the detailed summary
+        excludeReportPaths,
+        maxTestCases,
+        flakySummary,
+        annotateFlaky
       )
       mergedResult.totalCount += testResult.totalCount
       mergedResult.skipped += testResult.skipped
       mergedResult.failed += testResult.failed
       mergedResult.passed += testResult.passed
       mergedResult.retried += testResult.retried
+      mergedResult.flaky += testResult.flaky
       mergedResult.time += testResult.time
 
-      if (groupReports) {
+      if (moduleRegex) {
+        addToModuleResults(moduleResults, testResult.checkName, testResult.summary, testResult.testResults, moduleRegex)
+      } else if (groupReports) {
         testResults.push(testResult)
       } else {
-        for (const actualTestResult of testResult.testResults) {
-          testResults.push({
-            checkName: `${testResult.checkName} | ${actualTestResult.name}`,
-            summary: testResult.summary,
-            totalCount: actualTestResult.totalCount,
-            skipped: actualTestResult.skippedCount,
-            failed: actualTestResult.failedCount,
-            passed: actualTestResult.passedCount,
-            retried: actualTestResult.retriedCount,
-            time: actualTestResult.time,
-            foundFiles: 1,
-            globalAnnotations: actualTestResult.annotations,
-            testResults: actualTestResult.testResults
-          })
-        }
+        testResults.push(...ungroupTestResult(testResult))
       }
+    }
+
+    if (moduleRegex) {
+      testResults.push(...moduleResults.values())
     }
 
     core.setOutput('total', mergedResult.totalCount)
@@ -142,6 +164,7 @@ export async function run(): Promise<void> {
     core.setOutput('skipped', mergedResult.skipped)
     core.setOutput('failed', mergedResult.failed)
     core.setOutput('retried', mergedResult.retried)
+    core.setOutput('flaky', mergedResult.flaky)
     core.setOutput('time', mergedResult.time)
 
     if (!(mergedResult.totalCount > 0 || mergedResult.skipped > 0) && requireTests) {
@@ -164,6 +187,11 @@ export async function run(): Promise<void> {
     const checkInfos: CheckInfo[] = []
     if (!skipAnnotations) {
       try {
+        // the running job is found by its runner, unless the user pointed to another check (job_name, commit)
+        const runningJobCheckRunId =
+          updateCheck && !annotateOnly && !commit && jobName === process.env['GITHUB_JOB']
+            ? await findRunningJobCheckRunId(github.getOctokit(token))
+            : undefined
         for (const testResult of testResults) {
           const checkInfo = await annotateTestResult(
             testResult,
@@ -173,7 +201,10 @@ export async function run(): Promise<void> {
             annotateOnly,
             updateCheck,
             annotateNotice,
-            jobName
+            jobName,
+            includePassed,
+            flakySummary,
+            runningJobCheckRunId
           )
           if (checkInfo) {
             checkInfos.push(checkInfo)
@@ -218,17 +249,22 @@ export async function run(): Promise<void> {
 
     if (comment && (!skipCommentWithoutTests || mergedResult.totalCount > 0)) {
       const octokit: InstanceType<typeof GitHub> = github.getOctokit(token)
-      await attachComment(
-        octokit,
-        checkName,
-        updateComment,
-        table,
-        detailTable,
-        flakyTable,
-        checkInfos,
-        prId,
-        renderFailures
-      )
+      try {
+        await attachComment(
+          octokit,
+          checkName,
+          updateComment,
+          table,
+          detailTable,
+          flakyTable,
+          checkInfos,
+          prId,
+          renderFailures,
+          jobSummaryText
+        )
+      } catch (error) {
+        core.error(`❌ Failed to create the comment. (${error})`)
+      }
     }
 
     core.setOutput('summary', buildTable(table))

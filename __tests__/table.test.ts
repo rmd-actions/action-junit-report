@@ -219,17 +219,26 @@ describe('buildSummaryTables', () => {
 
   it('should show skipped tests when includeSkipped=true but includePassed=false', async () => {
     // This tests the key use case: showing only failed and skipped tests, without passed tests
+    // Parse like the action does, with includePassed=false but includeSkipped=true
     const testResult = await parseTestReports(
       'checkName',
       'summary',
       'test_results/tests/utils/target/surefire-reports/TEST-action.surefire.report.calc.StringUtilsTest.xml',
       '*',
-      true, // Parse all tests
+      false, // includePassed
       true,
       true,
       [],
       undefined,
-      '/'
+      '/',
+      '',
+      [],
+      false,
+      -1,
+      true,
+      false,
+      false,
+      true // includeSkipped
     )
 
     // Build with includePassed=false but includeSkipped=true
@@ -373,7 +382,7 @@ describe('buildSummaryTables', () => {
         {data: 'Failed', header: true},
         {data: 'Time ⏱', header: true}
       ],
-      ['checkName', '3 ran', '3 passed', '0 skipped', '0 failed', '5s 500ms']
+      ['checkName', '3 ran', '3 passed (1 flaky)', '0 skipped', '0 failed', '5s 500ms']
     ])
 
     // The flaky table should include the flaky test even though includePassed=false
@@ -593,6 +602,7 @@ describe('buildSummaryTables', () => {
           failedCount: failed.length,
           passedCount: 0,
           retriedCount: 0,
+          flakyCount: 0,
           time: 0,
           annotations: [],
           globalAnnotations: [],
@@ -604,6 +614,7 @@ describe('buildSummaryTables', () => {
               failedCount: failed.length,
               passedCount: 0,
               retriedCount: 0,
+              flakyCount: 0,
               time: 0,
               annotations: failed,
               globalAnnotations: [],
@@ -766,4 +777,139 @@ describe('buildSummaryTables', () => {
       expect(renderFailures()).toBe('')
     })
   })
+})
+
+describe('flaky tests in the summary table', () => {
+  const parse = () =>
+    parseTestReports(
+      'checkName',
+      '',
+      'test_results/flaky_retries/flaky_with_classname_file.xml',
+      '*',
+      false,
+      false,
+      true, // checkRetries
+      [],
+      undefined,
+      '/'
+    )
+
+  const passedCell = (table: any[]): string => table[1][2]
+
+  it('shows the flaky tests next to the passed ones with flaky_summary', async () => {
+    const testResult = await parse()
+    expect(testResult.flaky).toBe(1)
+    const [table] = buildSummaryTables([testResult], false, false, false, true, true, false)
+    expect(passedCell(table)).toBe('3 passed (1 flaky)')
+  })
+
+  it('shows them with the simplified icons too', async () => {
+    const testResult = await parse()
+    const [table] = buildSummaryTables([testResult], false, false, false, true, true, false, false, true, true, true)
+    expect(passedCell(table)).toBe('3 ✅ (1 flaky)')
+  })
+
+  it('does not show them without flaky_summary', async () => {
+    const testResult = await parse()
+    const [table] = buildSummaryTables([testResult], false, false, false, false, true, false)
+    expect(passedCell(table)).toBe('3 passed')
+  })
+})
+
+describe('details table with passed tests that were rerun', () => {
+  const parseRerunPasses = async () => {
+    const testResult = await parseTestReports(
+      'checkName',
+      'summary',
+      'test_results/maven_surefire_reruns/TEST-demo.FlakyFirstTest.xml',
+      '*',
+      false,
+      false,
+      false,
+      [],
+      undefined,
+      '/'
+    )
+    // keep only flakyA and flakyB, which passed on a rerun
+    testResult.globalAnnotations = testResult.globalAnnotations.filter(annotation => annotation.status === 'success')
+    return testResult
+  }
+
+  it('does not leave a heading without rows when only rerun passes remain', async () => {
+    const testResult = await parseRerunPasses()
+    expect(testResult.globalAnnotations).toHaveLength(2)
+
+    // includePassed: false, detailedSummary: true, flakySummary: true, verboseSummary: true
+    const [, detailTable, flakyTable] = buildSummaryTables([testResult], false, false, true, true, true, false)
+    expect(JSON.stringify(detailTable)).not.toContain('<strong>checkName</strong>')
+    expect(JSON.stringify(detailTable)).toContain('No test annotations available')
+    // the rerun passes are still listed in the flaky table
+    expect(JSON.stringify(flakyTable)).toContain('FlakyFirstTest.flakyA')
+  })
+
+  it('drops the heading without the note when not verbose', async () => {
+    const testResult = await parseRerunPasses()
+    const [, detailTable] = buildSummaryTables([testResult], false, false, true, true, false, false)
+    expect(JSON.stringify(detailTable)).not.toContain('<strong>checkName</strong>')
+    expect(JSON.stringify(detailTable)).not.toContain('No test annotations available')
+  })
+})
+
+describe('flaky summary', () => {
+  const flakyRows = (flakyTable: any[]): [string, string][] =>
+    flakyTable.slice(2).map(row => [row[0], row[1]] as [string, string])
+
+  // The flaky table is the tests that failed and then passed, whether or not the passed tests are included
+  it.each([false, true])(
+    'lists the tests that failed and then passed, not the ones that never passed or always passed (include_passed=%s)',
+    async includePassed => {
+      const testResult = await parseTestReports(
+        'checkName',
+        '',
+        'test_results/flaky_retries/flaky_table.xml',
+        '*',
+        includePassed,
+        false, // annotateNotice
+        true, // checkRetries
+        [],
+        undefined,
+        '/',
+        undefined, // testFilesPrefix
+        undefined, // transformer
+        undefined, // followSymlink
+        undefined, // annotationsLimit
+        undefined, // truncateStackTraces
+        undefined, // failOnParseError
+        undefined, // resolveIgnoreClassname
+        undefined, // includeSkipped
+        undefined, // excludeReportPaths
+        undefined, // maxTestCases
+        true // reportFlaky
+      )
+      expect(testResult.failed).toBe(3) // FailTwice, FailThenSkip, FailAfterTwoReruns (Surefire)
+      expect(testResult.skipped).toBe(1) // SkipTwice
+
+      const [, detailTable, flakyTable] = buildSummaryTables([testResult], includePassed, true, true, true, true, false)
+
+      // retried, and passed in the end
+      expect(flakyTable[1]).toEqual([{data: '<strong>checkName</strong>', colspan: '3'}])
+      expect(flakyRows(flakyTable)).toEqual([
+        ['RetriedTest.FailThenPass', '1'],
+        ['RetriedTest.FailTwiceThenPass', '2'],
+        ['RetriedTest.PassThenFail', '1'],
+        ['SurefireTest.PassAfterFailure', '1'], // flakyFailure
+        ['SurefireTest.PassAfterTwoErrors', '2'] // two flakyError
+      ])
+
+      // a test that was run twice and passed twice is retried, but not flaky
+      const passedTwice = detailTable.some(row => row[0] === 'RetriedTest.PassTwice')
+      expect(passedTwice).toBe(includePassed) // it is a plain passed test: only in the details with include_passed
+
+      // the tests that never passed are failures, and the details table has them
+      const failures = detailTable
+        .filter(row => typeof row[1] === 'string' && row[1].startsWith('❌'))
+        .map(row => row[0])
+      expect(failures).toEqual(['RetriedTest.FailTwice', 'RetriedTest.FailThenSkip', 'SurefireTest.FailAfterTwoReruns'])
+    }
+  )
 })

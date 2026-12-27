@@ -1,8 +1,24 @@
 import './sourcemap-register.cjs';import { createRequire as __WEBPACK_EXTERNAL_createRequire } from "module";
+const __WEBPACK_EXTERNAL_createRequire_require = __WEBPACK_EXTERNAL_createRequire(import.meta.url);
+import { EOL as __WEBPACK_EXTERNAL_MODULE_os_EOL__, default as __WEBPACK_EXTERNAL_MODULE_os_default__ } from "os";
+import { randomUUID as __WEBPACK_EXTERNAL_MODULE_crypto_randomUUID__ } from "crypto";
+import { appendFileSync as __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__, constants as __WEBPACK_EXTERNAL_MODULE_fs_constants__, existsSync as __WEBPACK_EXTERNAL_MODULE_fs_existsSync__, lstatSync as __WEBPACK_EXTERNAL_MODULE_fs_lstatSync__, promises as __WEBPACK_EXTERNAL_MODULE_fs_promises__, readFileSync as __WEBPACK_EXTERNAL_MODULE_fs_readFileSync__, readdir as __WEBPACK_EXTERNAL_MODULE_fs_readdir__, readdirSync as __WEBPACK_EXTERNAL_MODULE_fs_readdirSync__, readlinkSync as __WEBPACK_EXTERNAL_MODULE_fs_readlinkSync__, realpathSync as __WEBPACK_EXTERNAL_MODULE_fs_realpathSync__ } from "fs";
+import { basename as __WEBPACK_EXTERNAL_MODULE_path_basename__, delimiter as __WEBPACK_EXTERNAL_MODULE_path_delimiter__, dirname as __WEBPACK_EXTERNAL_MODULE_path_dirname__, extname as __WEBPACK_EXTERNAL_MODULE_path_extname__, isAbsolute as __WEBPACK_EXTERNAL_MODULE_path_isAbsolute__, join as __WEBPACK_EXTERNAL_MODULE_path_join__, relative as __WEBPACK_EXTERNAL_MODULE_path_relative__, resolve as __WEBPACK_EXTERNAL_MODULE_path_resolve__, sep as __WEBPACK_EXTERNAL_MODULE_path_sep__ } from "path";
+import "http";
+import "https";
+import "string_decoder";
+import { EventEmitter as __WEBPACK_EXTERNAL_MODULE_events_EventEmitter__ } from "events";
+import { spawn as __WEBPACK_EXTERNAL_MODULE_child_process_spawn__ } from "child_process";
+import "assert";
+import { setTimeout as __WEBPACK_EXTERNAL_MODULE_timers_setTimeout__ } from "timers";
+import { fileURLToPath as __WEBPACK_EXTERNAL_MODULE_node_url_da953c0c_fileURLToPath__ } from "node:url";
+import { posix as __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_posix__, win32 as __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__ } from "node:path";
+import * as __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103__ from "node:fs";
+import { lstat as __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_lstat__, readdir as __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readdir__, readlink as __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readlink__, realpath as __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_realpath__ } from "node:fs/promises";
 /******/ var __webpack_modules__ = ({
 
-/***/ 9659:
-/***/ (function(__unused_webpack_module, exports, __nccwpck_require__) {
+/***/ 9659
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -742,10 +758,10 @@ exports.HttpClient = HttpClient;
 const lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => ((c[k.toLowerCase()] = obj[k]), c), {});
 //# sourceMappingURL=index.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 3335:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 3335
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -842,10 +858,10 @@ class DecodedURL extends URL {
 }
 //# sourceMappingURL=proxy.js.map
 
-/***/ }),
+/***/ },
 
-/***/ 2560:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 2560
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 ;(function (sax) {
   // wrapper for non-node envs
@@ -2715,18 +2731,18 @@ class DecodedURL extends URL {
 })( false ? (0) : exports)
 
 
-/***/ }),
+/***/ },
 
-/***/ 770:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 770
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 module.exports = __nccwpck_require__(218);
 
 
-/***/ }),
+/***/ },
 
-/***/ 218:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 218
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 
@@ -2994,10 +3010,10 @@ if (process.env.NODE_DEBUG && /\btunnel\b/.test(process.env.NODE_DEBUG)) {
 exports.debug = debug; // for test
 
 
-/***/ }),
+/***/ },
 
-/***/ 6752:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6752
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -3237,10 +3253,10 @@ function install () {
 module.exports.install = install
 
 
-/***/ }),
+/***/ },
 
-/***/ 158:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 158
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -3303,10 +3319,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2279:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2279
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -3422,10 +3438,10 @@ function connect (opts, callback) {
 module.exports = connect
 
 
-/***/ }),
+/***/ },
 
-/***/ 6862:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6862
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -3694,10 +3710,10 @@ function pipeline (opts, handler) {
 module.exports = pipeline
 
 
-/***/ }),
+/***/ },
 
-/***/ 4043:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4043
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -3945,10 +3961,10 @@ module.exports = request
 module.exports.RequestHandler = RequestHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 3560:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3560
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -4222,10 +4238,10 @@ function stream (opts, factory, callback) {
 module.exports = stream
 
 
-/***/ }),
+/***/ },
 
-/***/ 1882:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1882
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -4350,10 +4366,10 @@ function upgrade (opts, callback) {
 module.exports = upgrade
 
 
-/***/ }),
+/***/ },
 
-/***/ 6615:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6615
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -4364,10 +4380,10 @@ module.exports.upgrade = __nccwpck_require__(1882)
 module.exports.connect = __nccwpck_require__(2279)
 
 
-/***/ }),
+/***/ },
 
-/***/ 9927:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9927
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -4986,10 +5002,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4889:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4889
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -5307,10 +5323,10 @@ function headerValueEquals (lhs, rhs) {
 module.exports = MemoryCacheStore
 
 
-/***/ }),
+/***/ },
 
-/***/ 1522:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1522
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -5861,10 +5877,10 @@ function isCompressibleContentType (contentType) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9136:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9136
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -6066,10 +6082,10 @@ function maybeNormalizeConnectError (err, socket, opts) {
 module.exports = buildConnector
 
 
-/***/ }),
+/***/ },
 
-/***/ 735:
-/***/ ((module) => {
+/***/ 735
+(module) {
 
 
 
@@ -6204,10 +6220,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2414:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2414
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -6438,10 +6454,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 8707:
-/***/ ((module) => {
+/***/ 8707
+(module) {
 
 
 
@@ -6979,10 +6995,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4655:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4655
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -7568,10 +7584,10 @@ function isUndiciFormData (body) {
 module.exports = Request
 
 
-/***/ }),
+/***/ },
 
-/***/ 8082:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8082
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -7997,10 +8013,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1732:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1732
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -8216,10 +8232,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6443:
-/***/ ((module) => {
+/***/ 6443
+(module) {
 
 
 
@@ -8304,10 +8320,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7752:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7752
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -8471,10 +8487,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3440:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3440
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -9513,10 +9529,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7405:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7405
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -9701,10 +9717,10 @@ class Agent extends DispatcherBase {
 module.exports = Agent
 
 
-/***/ }),
+/***/ },
 
-/***/ 837:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 837
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -9925,10 +9941,10 @@ class BalancedPool extends PoolBase {
 module.exports = BalancedPool
 
 
-/***/ }),
+/***/ },
 
-/***/ 637:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 637
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -11776,10 +11792,10 @@ class AsyncWriter {
 module.exports = connectH1
 
 
-/***/ }),
+/***/ },
 
-/***/ 8788:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8788
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -11843,6 +11859,12 @@ const kRefusedStreamRetry = Symbol('refused stream retry')
 // an unbounded connect/refuse/reconnect loop that never settles and starves the
 // event loop.
 const MAX_GOAWAY_REPLAY_ATTEMPTS = 1
+
+// Lower bound on how long a liveness PING may take to be acked. Stream
+// timeouts can be tiny (tens of ms), while an ack on a live connection can take
+// longer than that on a loaded event loop; without a floor a slow but healthy
+// connection would be torn down.
+const MIN_PROBE_TIMEOUT = 1e3
 
 let extractBody
 
@@ -12060,6 +12082,9 @@ function connectH2 (client, socket) {
     // Armed while the peer advertises MAX_CONCURRENT_STREAMS = 0 and we have
     // work that cannot start. See setNoStreamsTimeout.
     noStreamsTimeout: null,
+    // Armed while a PING checks whether the peer is still there after a
+    // stream timed out. See probeHttp2Session.
+    probeTimeout: null,
     // Sockets start out ref'd. Session ref/unref proxies to the socket, so a
     // single cached flag lets us skip redundant uv ref/unref calls, provided
     // every ref/unref of the session or its socket goes through
@@ -12141,6 +12166,11 @@ function connectH2 (client, socket) {
     */
     busy (request) {
       if (session[kRemoteSettings] === false && client[kRunning] > 0) {
+        return true
+      }
+
+      // Do not open streams on a connection that may be dead.
+      if (session[kHTTP2SessionState].probeTimeout != null) {
         return true
       }
 
@@ -12273,6 +12303,60 @@ function onNoStreamsTimeout (session) {
 
   // Drop the unusable session so the next request gets a fresh connection,
   // whose SETTINGS may well allow streams again.
+  session[kError] = err
+  resetHttp2Session(session, err)
+}
+
+// A stream timeout only resets that stream, unlike HTTP/1.1 which destroys the
+// socket. If the connection itself silently died (dropped by a NAT or load
+// balancer, a hung peer), every new stream would time out in turn and the
+// session would never be replaced. Ask the peer for a PING ack within the
+// timeout that just fired (but at least MIN_PROBE_TIMEOUT): if it answers, only
+// that request was slow; if not, drop the session so queued requests move to a
+// fresh connection.
+function probeHttp2Session (session, timeout) {
+  const state = session[kHTTP2SessionState]
+
+  if (state.probeTimeout != null || session.closed || session.destroyed) {
+    return
+  }
+
+  try {
+    session.ping(onHttp2ProbeAck.bind(session))
+  } catch {
+    // The session is going away on its own.
+    return
+  }
+
+  state.probeTimeout = setTimeout(onHttp2ProbeTimeout, Math.max(timeout, MIN_PROBE_TIMEOUT), session).unref()
+}
+
+function clearHttp2ProbeTimeout (session) {
+  const state = session[kHTTP2SessionState]
+
+  if (state?.probeTimeout != null) {
+    clearTimeout(state.probeTimeout)
+    state.probeTimeout = null
+  }
+}
+
+function onHttp2ProbeAck () {
+  if (this[kHTTP2SessionState].probeTimeout == null) {
+    return
+  }
+
+  clearHttp2ProbeTimeout(this)
+  this[kClient][kResume]()
+}
+
+function onHttp2ProbeTimeout (session) {
+  session[kHTTP2SessionState].probeTimeout = null
+
+  if (session.closed || session.destroyed) {
+    return
+  }
+
+  const err = new SocketError('HTTP/2: connection unresponsive', util.getSocketInfo(session[kSocket]))
   session[kError] = err
   resetHttp2Session(session, err)
 }
@@ -12469,6 +12553,7 @@ function onHttp2SessionGoAway (errorCode, lastStreamID) {
 
   clearHttp2IdleTimeout(this)
   clearNoStreamsTimeout(this)
+  clearHttp2ProbeTimeout(this)
 
   if (!this.closed && !this.destroyed) {
     this.close()
@@ -12494,6 +12579,7 @@ function onHttp2SessionClose () {
 
   clearHttp2IdleTimeout(this)
   clearNoStreamsTimeout(this)
+  clearHttp2ProbeTimeout(this)
 
   if (state.ping.interval != null) {
     clearInterval(state.ping.interval)
@@ -13393,9 +13479,14 @@ function onTimeout () {
   // Remove self so timeout doesn't fire again after we handle it
   stream.off('timeout', onTimeout)
 
-  const err = state.responseReceived
-    ? new BodyTimeoutError(`HTTP/2: "stream timeout after ${state.bodyTimeout}"`)
-    : new HeadersTimeoutError(`HTTP/2: "headers timeout after ${state.headersTimeout}"`)
+  const { responseReceived, session, bodyTimeout, headersTimeout } = state
+  const err = responseReceived
+    ? new BodyTimeoutError(`HTTP/2: "stream timeout after ${bodyTimeout}"`)
+    : new HeadersTimeoutError(`HTTP/2: "headers timeout after ${headersTimeout}"`)
+
+  // Probe before aborting: completing the request resumes the queue, which
+  // must not open new streams until the peer has proven it is alive.
+  probeHttp2Session(session, responseReceived ? bodyTimeout : headersTimeout)
   state.abort(err)
 }
 
@@ -13640,10 +13731,10 @@ async function writeIterable (abort, h2stream, body, client, request, socket, co
 module.exports = connectH2
 
 
-/***/ }),
+/***/ },
 
-/***/ 3701:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3701
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -14396,10 +14487,10 @@ function _resume (client, sync) {
 module.exports = Client
 
 
-/***/ }),
+/***/ },
 
-/***/ 1841:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1841
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -14601,10 +14692,10 @@ class DispatcherBase extends Dispatcher {
 module.exports = DispatcherBase
 
 
-/***/ }),
+/***/ },
 
-/***/ 883:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 883
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const EventEmitter = __nccwpck_require__(8474)
@@ -14666,10 +14757,10 @@ class Dispatcher extends EventEmitter {
 module.exports = Dispatcher
 
 
-/***/ }),
+/***/ },
 
-/***/ 3650:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3650
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -14800,10 +14891,10 @@ class Dispatcher1Wrapper extends Dispatcher {
 module.exports = Dispatcher1Wrapper
 
 
-/***/ }),
+/***/ },
 
-/***/ 3137:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3137
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -14997,10 +15088,10 @@ class EnvHttpProxyAgent extends DispatcherBase {
 module.exports = EnvHttpProxyAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 4660:
-/***/ ((module) => {
+/***/ 4660
+(module) {
 
 
 
@@ -15139,10 +15230,10 @@ module.exports = class FixedQueue {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6815:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6815
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -15197,10 +15288,10 @@ class H2CClient extends Client {
 module.exports = H2CClient
 
 
-/***/ }),
+/***/ },
 
-/***/ 1969:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1969
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -16268,13 +16359,14 @@ function getMiloEnabled () {
 module.exports = { H1Parser, getMiloEnabled, setMiloEnabled }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2128:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2128
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
+const { AsyncResource } = __nccwpck_require__(6698)
 const { PoolStats } = __nccwpck_require__(6854)
 const DispatcherBase = __nccwpck_require__(1841)
 const FixedQueue = __nccwpck_require__(4660)
@@ -16301,6 +16393,22 @@ const kRetiring = Symbol('retiring clients')
 // Closes every live client, including clients that have been
 // taken out of rotation but are still finishing their own
 // requests.
+// Requests that wait in the Pool queue are dispatched later from whichever
+// callback drains the queue (another request's connect, drain, ...). Capture
+// the caller's async context so Client#dispatch, and the diagnostics channel
+// events it publishes, still run in it.
+class QueuedRequest extends AsyncResource {
+  constructor (opts, handler) {
+    super('UNDICI_POOL_QUEUED_REQUEST')
+    this.opts = opts
+    this.handler = handler
+  }
+
+  dispatch (dispatcher) {
+    return this.runInAsyncScope(dispatcher.dispatch, dispatcher, this.opts, this.handler)
+  }
+}
+
 function closeClients (pool) {
   const closeAll = []
   for (let i = 0; i < pool[kClients].length; i++) {
@@ -16344,7 +16452,7 @@ class PoolBase extends DispatcherBase {
         break
       }
       this[kQueued]--
-      needDrain = !client.dispatch(item.opts, item.handler)
+      needDrain = !item.dispatch(client)
     }
 
     client[kNeedDrain] = needDrain
@@ -16389,7 +16497,7 @@ class PoolBase extends DispatcherBase {
       const item = queue.shift()
       this[kQueued]--
 
-      if (!dispatcher.dispatch(item.opts, item.handler)) {
+      if (!item.dispatch(dispatcher)) {
         dispatcher[kNeedDrain] = true
         this[kOnClientBusy](dispatcher)
         hasDispatcher = this[kHasDispatcher]()
@@ -16503,7 +16611,7 @@ class PoolBase extends DispatcherBase {
 
     if (!dispatcher) {
       this[kNeedDrain] = true
-      this[kQueue].push({ opts, handler })
+      this[kQueue].push(new QueuedRequest(opts, handler))
       this[kQueued]++
     } else if (!dispatcher.dispatch(opts, handler)) {
       dispatcher[kNeedDrain] = true
@@ -16605,10 +16713,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 628:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 628
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -16841,10 +16949,10 @@ class Pool extends PoolBase {
 module.exports = Pool
 
 
-/***/ }),
+/***/ },
 
-/***/ 6672:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6672
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -17266,10 +17374,10 @@ function throwProxyAuthError () {
 module.exports = ProxyAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 50:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 50
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -17321,10 +17429,10 @@ class RetryAgent extends Dispatcher {
 module.exports = RetryAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 5520:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5520
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -17497,10 +17605,10 @@ class RoundRobinPool extends PoolBase {
 module.exports = RoundRobinPool
 
 
-/***/ }),
+/***/ },
 
-/***/ 7223:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7223
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -17854,10 +17962,10 @@ class Socks5ProxyAgent extends DispatcherBase {
 module.exports = Socks5ProxyAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 276:
-/***/ ((module) => {
+/***/ 276
+(module) {
 
 
 
@@ -17894,10 +18002,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2581:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2581
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -17983,10 +18091,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9976:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9976
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -18946,10 +19054,10 @@ function stripNecessaryHeaders (resHeaders, cacheControlDirectives) {
 module.exports = CacheHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 7133:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7133
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -19087,10 +19195,10 @@ class CacheRevalidationHandler {
 module.exports = CacheRevalidationHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 8155:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8155
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -19166,10 +19274,10 @@ module.exports = class DecoratorHandler {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3599:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3599
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -19713,10 +19821,10 @@ class DeduplicationHandler {
 module.exports = DeduplicationHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 8754:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8754
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -19983,10 +20091,10 @@ function cleanRequestHeaders (headers, removeContent, unknownOrigin, stripHeader
 module.exports = RedirectHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 7816:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7816
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const assert = __nccwpck_require__(4589)
@@ -20676,10 +20784,10 @@ function buildResumeHeaders (headers, range, etag) {
 module.exports = RetryHandler
 
 
-/***/ }),
+/***/ },
 
-/***/ 5542:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5542
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -21365,10 +21473,10 @@ module.exports = (opts = {}) => {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 557:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 557
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -21946,10 +22054,10 @@ function createDecompressInterceptor (options = {}) {
 module.exports = createDecompressInterceptor
 
 
-/***/ }),
+/***/ },
 
-/***/ 7240:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7240
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -22071,10 +22179,10 @@ module.exports = (opts = {}) => {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 379:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 379
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const { isIP } = __nccwpck_require__(7030)
@@ -22671,10 +22779,10 @@ module.exports = interceptorOpts => {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 8060:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8060
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -22777,10 +22885,10 @@ function createDumpInterceptor (
 module.exports = createDumpInterceptor
 
 
-/***/ }),
+/***/ },
 
-/***/ 1514:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1514
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -22805,10 +22913,10 @@ function createRedirectInterceptor ({ maxRedirections: defaultMaxRedirections, t
 module.exports = createRedirectInterceptor
 
 
-/***/ }),
+/***/ },
 
-/***/ 8918:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8918
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -22951,10 +23059,10 @@ module.exports = (opts = {}) => {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2026:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2026
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const RetryHandler = __nccwpck_require__(7816)
@@ -22977,10 +23085,10 @@ module.exports = globalOpts => {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2824:
-/***/ ((__unused_webpack_module, exports, __nccwpck_require__) => {
+/***/ 2824
+(__unused_webpack_module, exports, __nccwpck_require__) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -23515,10 +23623,10 @@ exports["default"] = {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 3870:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3870
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 /* module decorator */ module = __nccwpck_require__.nmd(module);
 
@@ -23538,10 +23646,10 @@ Object.defineProperty(module, 'exports', {
 })
 
 
-/***/ }),
+/***/ },
 
-/***/ 3434:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3434
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 /* module decorator */ module = __nccwpck_require__.nmd(module);
 
@@ -23561,10 +23669,10 @@ Object.defineProperty(module, 'exports', {
 })
 
 
-/***/ }),
+/***/ },
 
-/***/ 172:
-/***/ ((__unused_webpack_module, exports) => {
+/***/ 172
+(__unused_webpack_module, exports) {
 
 
 Object.defineProperty(exports, "__esModule", ({ value: true }));
@@ -23580,10 +23688,10 @@ function enumToMap(obj, filter = [], exceptions = []) {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5997:
-/***/ ((module) => {
+/***/ 5997
+(module) {
 
 const wasmModule = new WebAssembly.Module(
   Buffer.from(
@@ -24589,10 +24697,10 @@ function simple () {
 module.exports = { wasmModule, noop, setup, simple }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9545:
-/***/ ((module) => {
+/***/ 9545
+(module) {
 
 const wasmModule = new WebAssembly.Module(
   Buffer.from(
@@ -25598,10 +25706,10 @@ function simple () {
 module.exports = { wasmModule, noop, setup, simple }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7501:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7501
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -25860,10 +25968,10 @@ class MockAgent extends Dispatcher {
 module.exports = MockAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 431:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 431
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -26115,10 +26223,10 @@ module.exports.MockCallHistory = MockCallHistory
 module.exports.MockCallHistoryLog = MockCallHistoryLog
 
 
-/***/ }),
+/***/ },
 
-/***/ 7365:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7365
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -26190,10 +26298,10 @@ class MockClient extends Client {
 module.exports = MockClient
 
 
-/***/ }),
+/***/ },
 
-/***/ 2429:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2429
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -26226,11 +26334,12 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1511:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1511
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
+var __webpack_unused_export__;
 
 
 const { getResponseData, buildKey, addMockDispatch } = __nccwpck_require__(3397)
@@ -26457,13 +26566,13 @@ class MockInterceptor {
 }
 
 module.exports.MockInterceptor = MockInterceptor
-module.exports.MockScope = MockScope
+__webpack_unused_export__ = MockScope
 
 
-/***/ }),
+/***/ },
 
-/***/ 4004:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4004
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -26535,10 +26644,10 @@ class MockPool extends Pool {
 module.exports = MockPool
 
 
-/***/ }),
+/***/ },
 
-/***/ 1117:
-/***/ ((module) => {
+/***/ 1117
+(module) {
 
 
 
@@ -26574,10 +26683,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3397:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3397
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -27301,10 +27410,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6142:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6142
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -27351,10 +27460,10 @@ module.exports = class PendingInterceptorsFormatter {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5095:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5095
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -27729,10 +27838,10 @@ class SnapshotAgent extends MockAgent {
 module.exports = SnapshotAgent
 
 
-/***/ }),
+/***/ },
 
-/***/ 3766:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3766
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -28360,10 +28469,10 @@ class SnapshotRecorder {
 module.exports = { SnapshotRecorder, formatRequestKey, createRequestHash, filterHeadersForMatching, filterHeadersForStorage, createHeaderFilters }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9683:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9683
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -28526,10 +28635,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7659:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7659
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -29297,10 +29406,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5453:
-/***/ ((module) => {
+/***/ 5453
+(module) {
 
 
 
@@ -29974,11 +30083,12 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 313:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 313
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
+var __webpack_unused_export__;
 
 
 /** @typedef {`node:${string}`} NodeModuleName */
@@ -30071,13 +30181,13 @@ class RuntimeFeatures {
 const instance = new RuntimeFeatures()
 
 module.exports.runtimeFeatures = instance
-module.exports["default"] = instance
+__webpack_unused_export__ = instance
 
 
-/***/ }),
+/***/ },
 
-/***/ 6854:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6854
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -30113,10 +30223,10 @@ class PoolStats {
 module.exports = { ClientStats, PoolStats }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6603:
-/***/ ((module) => {
+/***/ 6603
+(module) {
 
 
 
@@ -30545,10 +30655,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9634:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9634
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -31423,10 +31533,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3245:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3245
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -31588,10 +31698,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6798:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6798
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -31640,10 +31750,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1276:
-/***/ ((module) => {
+/***/ 1276
+(module) {
 
 
 
@@ -31659,10 +31769,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9061:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9061
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -31877,10 +31987,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1978:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1978
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -32202,10 +32312,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7797:
-/***/ ((module) => {
+/***/ 7797
+(module) {
 
 
 
@@ -32580,10 +32690,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4031:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4031
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 const buffer = __nccwpck_require__(4573)
@@ -33162,10 +33272,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1238:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1238
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -33716,10 +33826,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4811:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4811
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -33783,10 +33893,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4492:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4492
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -34353,10 +34463,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4495:
-/***/ ((module) => {
+/***/ 4495
+(module) {
 
 
 
@@ -34491,10 +34601,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1900:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1900
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -35094,10 +35204,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 116:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 116
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -35695,10 +35805,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5910:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5910
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -35974,10 +36084,10 @@ function makeEntry (name, value, filename) {
 module.exports = { FormData, makeEntry, setFormDataState, getFormDataBoundary }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1059:
-/***/ ((module) => {
+/***/ 1059
+(module) {
 
 
 
@@ -36021,10 +36131,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 660:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 660
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 // https://github.com/Ethan-Arrowood/undici-fetch
 
@@ -36750,10 +36860,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4398:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 4398
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 // https://github.com/Ethan-Arrowood/undici-fetch
 
@@ -39214,10 +39324,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9967:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9967
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 /* globals AbortController */
 
@@ -40360,10 +40470,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9051:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9051
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -41005,10 +41115,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3168:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3168
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -42542,10 +42652,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 8116:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8116
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -42793,10 +42903,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5082:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5082
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -43107,10 +43217,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 7879:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7879
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -44106,10 +44216,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6897:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6897
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -44463,10 +44573,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 736:
-/***/ ((module) => {
+/***/ 736
+(module) {
 
 
 
@@ -44596,10 +44706,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 5188:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 5188
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -44951,10 +45061,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3264:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3264
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -45085,10 +45195,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 9469:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 9469
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -45197,10 +45307,10 @@ class PerMessageDeflate {
 module.exports = { PerMessageDeflate }
 
 
-/***/ }),
+/***/ },
 
-/***/ 1652:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 1652
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -45734,10 +45844,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3900:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3900
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -45850,10 +45960,10 @@ function toBuffer (data, hint) {
 module.exports = { SendQueue }
 
 
-/***/ }),
+/***/ },
 
-/***/ 6919:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6919
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -45964,10 +46074,10 @@ Object.defineProperties(WebSocketError.prototype, {
 module.exports = { WebSocketError, createUnvalidatedWebSocketError }
 
 
-/***/ }),
+/***/ },
 
-/***/ 2873:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2873
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -46482,10 +46592,10 @@ webidl.converters.WebSocketStreamWrite = function (V) {
 module.exports = { WebSocketStream }
 
 
-/***/ }),
+/***/ },
 
-/***/ 8625:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 8625
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -46836,10 +46946,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 3726:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3726
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 
 
@@ -47626,10 +47736,10 @@ module.exports = {
 }
 
 
-/***/ }),
+/***/ },
 
-/***/ 4135:
-/***/ ((module) => {
+/***/ 4135
+(module) {
 
 module.exports = {
 
@@ -47644,10 +47754,10 @@ module.exports = {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 3675:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3675
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 /*jslint node:true */
 
@@ -47664,10 +47774,10 @@ module.exports = {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 6379:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 6379
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 var helper = __nccwpck_require__(7114);
 var isArray = (__nccwpck_require__(4135).isArray);
@@ -47991,10 +48101,10 @@ module.exports = function (js, options) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 122:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 122
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 var js2xml = __nccwpck_require__(6379);
 
@@ -48016,10 +48126,10 @@ module.exports = function (json, options) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 7114:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 7114
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 var isArray = (__nccwpck_require__(4135).isArray);
 
@@ -48066,10 +48176,10 @@ module.exports = {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 3465:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 3465
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 var sax = __nccwpck_require__(2560);
 var expat /*= require('node-expat');*/ = { on: function () { }, parse: function () { } };
@@ -48435,10 +48545,10 @@ module.exports = function (xml, userOptions) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 2708:
-/***/ ((module, __unused_webpack_exports, __nccwpck_require__) => {
+/***/ 2708
+(module, __unused_webpack_exports, __nccwpck_require__) {
 
 var helper = __nccwpck_require__(7114);
 var xml2js = __nccwpck_require__(3465);
@@ -48464,238 +48574,238 @@ module.exports = function(xml, userOptions) {
 };
 
 
-/***/ }),
+/***/ },
 
-/***/ 2613:
-/***/ ((module) => {
+/***/ 2613
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("assert");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("assert");
 
-/***/ }),
+/***/ },
 
-/***/ 4434:
-/***/ ((module) => {
+/***/ 4434
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("events");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("events");
 
-/***/ }),
+/***/ },
 
-/***/ 8611:
-/***/ ((module) => {
+/***/ 8611
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("http");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("http");
 
-/***/ }),
+/***/ },
 
-/***/ 5692:
-/***/ ((module) => {
+/***/ 5692
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("https");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("https");
 
-/***/ }),
+/***/ },
 
-/***/ 9278:
-/***/ ((module) => {
+/***/ 9278
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("net");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("net");
 
-/***/ }),
+/***/ },
 
-/***/ 4589:
-/***/ ((module) => {
+/***/ 4589
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:assert");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:assert");
 
-/***/ }),
+/***/ },
 
-/***/ 6698:
-/***/ ((module) => {
+/***/ 6698
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:async_hooks");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:async_hooks");
 
-/***/ }),
+/***/ },
 
-/***/ 4573:
-/***/ ((module) => {
+/***/ 4573
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:buffer");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:buffer");
 
-/***/ }),
+/***/ },
 
-/***/ 7540:
-/***/ ((module) => {
+/***/ 7540
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:console");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:console");
 
-/***/ }),
+/***/ },
 
-/***/ 7598:
-/***/ ((module) => {
+/***/ 7598
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:crypto");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:crypto");
 
-/***/ }),
+/***/ },
 
-/***/ 3053:
-/***/ ((module) => {
+/***/ 3053
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:diagnostics_channel");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:diagnostics_channel");
 
-/***/ }),
+/***/ },
 
-/***/ 610:
-/***/ ((module) => {
+/***/ 610
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:dns");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:dns");
 
-/***/ }),
+/***/ },
 
-/***/ 8474:
-/***/ ((module) => {
+/***/ 8474
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:events");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:events");
 
-/***/ }),
+/***/ },
 
-/***/ 1455:
-/***/ ((module) => {
+/***/ 1455
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:fs/promises");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:fs/promises");
 
-/***/ }),
+/***/ },
 
-/***/ 7067:
-/***/ ((module) => {
+/***/ 7067
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:http");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:http");
 
-/***/ }),
+/***/ },
 
-/***/ 2467:
-/***/ ((module) => {
+/***/ 2467
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:http2");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:http2");
 
-/***/ }),
+/***/ },
 
-/***/ 7030:
-/***/ ((module) => {
+/***/ 7030
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:net");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:net");
 
-/***/ }),
+/***/ },
 
-/***/ 6760:
-/***/ ((module) => {
+/***/ 6760
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:path");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:path");
 
-/***/ }),
+/***/ },
 
-/***/ 643:
-/***/ ((module) => {
+/***/ 643
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:perf_hooks");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:perf_hooks");
 
-/***/ }),
+/***/ },
 
-/***/ 1792:
-/***/ ((module) => {
+/***/ 1792
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:querystring");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:querystring");
 
-/***/ }),
+/***/ },
 
-/***/ 99:
-/***/ ((module) => {
+/***/ 99
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:sqlite");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:sqlite");
 
-/***/ }),
+/***/ },
 
-/***/ 7075:
-/***/ ((module) => {
+/***/ 7075
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:stream");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:stream");
 
-/***/ }),
+/***/ },
 
-/***/ 7830:
-/***/ ((module) => {
+/***/ 7830
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:stream/web");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:stream/web");
 
-/***/ }),
+/***/ },
 
-/***/ 7997:
-/***/ ((module) => {
+/***/ 7997
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:timers");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:timers");
 
-/***/ }),
+/***/ },
 
-/***/ 1692:
-/***/ ((module) => {
+/***/ 1692
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:tls");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:tls");
 
-/***/ }),
+/***/ },
 
-/***/ 3136:
-/***/ ((module) => {
+/***/ 3136
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:url");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:url");
 
-/***/ }),
+/***/ },
 
-/***/ 7975:
-/***/ ((module) => {
+/***/ 7975
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:util");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:util");
 
-/***/ }),
+/***/ },
 
-/***/ 3429:
-/***/ ((module) => {
+/***/ 3429
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:util/types");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:util/types");
 
-/***/ }),
+/***/ },
 
-/***/ 5919:
-/***/ ((module) => {
+/***/ 5919
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:worker_threads");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:worker_threads");
 
-/***/ }),
+/***/ },
 
-/***/ 8522:
-/***/ ((module) => {
+/***/ 8522
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:zlib");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("node:zlib");
 
-/***/ }),
+/***/ },
 
-/***/ 2203:
-/***/ ((module) => {
+/***/ 2203
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("stream");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("stream");
 
-/***/ }),
+/***/ },
 
-/***/ 4756:
-/***/ ((module) => {
+/***/ 4756
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("tls");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("tls");
 
-/***/ }),
+/***/ },
 
-/***/ 9023:
-/***/ ((module) => {
+/***/ 9023
+(module) {
 
-module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("util");
+module.exports = __WEBPACK_EXTERNAL_createRequire_require("util");
 
-/***/ })
+/***/ }
 
 /******/ });
 /************************************************************************/
@@ -48736,36 +48846,6 @@ module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("util");
 /******/ /* webpack/runtime/asset-relocator-loader */
 /******/ if (typeof __nccwpck_require__ !== 'undefined') __nccwpck_require__.ab = decodeURIComponent(new URL('.', import.meta.url).pathname).slice(import.meta.url.match(/^file:\/\/\/\w:/) ? 1 : 0, -1) + "/";
 /******/ 
-/******/ /* webpack/runtime/create fake namespace object */
-/******/ (() => {
-/******/ 	var getProto = Object.getPrototypeOf ? (obj) => (Object.getPrototypeOf(obj)) : (obj) => (obj.__proto__);
-/******/ 	var leafPrototypes;
-/******/ 	// create a fake namespace object
-/******/ 	// mode & 1: value is a module id, require it
-/******/ 	// mode & 2: merge all properties of value into the ns
-/******/ 	// mode & 4: return value when already ns object
-/******/ 	// mode & 16: return value when it's Promise-like
-/******/ 	// mode & 8|1: behave like require
-/******/ 	__nccwpck_require__.t = function(value, mode) {
-/******/ 		if(mode & 1) value = this(value);
-/******/ 		if(mode & 8) return value;
-/******/ 		if(typeof value === 'object' && value) {
-/******/ 			if((mode & 4) && value.__esModule) return value;
-/******/ 			if((mode & 16) && typeof value.then === 'function') return value;
-/******/ 		}
-/******/ 		var ns = Object.create(null);
-/******/ 		__nccwpck_require__.r(ns);
-/******/ 		var def = {};
-/******/ 		leafPrototypes = leafPrototypes || [null, getProto({}), getProto([]), getProto(getProto)];
-/******/ 		for(var current = mode & 2 && value; typeof current == 'object' && !~leafPrototypes.indexOf(current); current = getProto(current)) {
-/******/ 			Object.getOwnPropertyNames(current).forEach((key) => (def[key] = () => (value[key])));
-/******/ 		}
-/******/ 		def['default'] = () => (value);
-/******/ 		__nccwpck_require__.d(ns, def);
-/******/ 		return ns;
-/******/ 	};
-/******/ })();
-/******/ 
 /******/ /* webpack/runtime/define property getters */
 /******/ (() => {
 /******/ 	// define getter functions for harmony exports
@@ -48783,17 +48863,6 @@ module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("util");
 /******/ 	__nccwpck_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
 /******/ })();
 /******/ 
-/******/ /* webpack/runtime/make namespace object */
-/******/ (() => {
-/******/ 	// define __esModule on exports
-/******/ 	__nccwpck_require__.r = (exports) => {
-/******/ 		if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
-/******/ 			Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 		}
-/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 	};
-/******/ })();
-/******/ 
 /******/ /* webpack/runtime/node module decorator */
 /******/ (() => {
 /******/ 	__nccwpck_require__.nmd = (module) => {
@@ -48804,23 +48873,17 @@ module.exports = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("util");
 /******/ })();
 /******/ 
 /************************************************************************/
-var __webpack_exports__ = {};
 
-// EXPORTS
-__nccwpck_require__.d(__webpack_exports__, {
-  e: () => (/* binding */ run)
-});
+;// external "os"
 
-;// CONCATENATED MODULE: external "os"
-const external_os_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("os");
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/utils.js
+;// ./node_modules/@actions/core/lib/utils.js
 // We use any as a valid input type
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * Sanitizes an input into a string so it can be passed into issueCommand safely
  * @param input input to sanitize into a string
  */
-function utils_toCommandValue(input) {
+function toCommandValue(input) {
     if (input === null || input === undefined) {
         return '';
     }
@@ -48849,7 +48912,7 @@ function toCommandProperties(annotationProperties) {
     };
 }
 //# sourceMappingURL=utils.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/command.js
+;// ./node_modules/@actions/core/lib/command.js
 
 
 /**
@@ -48885,12 +48948,12 @@ function toCommandProperties(annotationProperties) {
  * This is an internal utility function that powers the public API functions
  * such as setSecret, warning, error, and exportVariable.
  */
-function command_issueCommand(command, properties, message) {
+function issueCommand(command, properties, message) {
     const cmd = new Command(command, properties, message);
-    process.stdout.write(cmd.toString() + external_os_namespaceObject.EOL);
+    process.stdout.write(cmd.toString() + __WEBPACK_EXTERNAL_MODULE_os_EOL__);
 }
-function command_issue(name, message = '') {
-    command_issueCommand(name, {}, message);
+function issue(name, message = '') {
+    issueCommand(name, {}, message);
 }
 const CMD_STRING = '::';
 class Command {
@@ -48927,13 +48990,13 @@ class Command {
     }
 }
 function escapeData(s) {
-    return utils_toCommandValue(s)
+    return toCommandValue(s)
         .replace(/%/g, '%25')
         .replace(/\r/g, '%0D')
         .replace(/\n/g, '%0A');
 }
 function escapeProperty(s) {
-    return utils_toCommandValue(s)
+    return toCommandValue(s)
         .replace(/%/g, '%25')
         .replace(/\r/g, '%0D')
         .replace(/\n/g, '%0A')
@@ -48941,11 +49004,11 @@ function escapeProperty(s) {
         .replace(/,/g, '%2C');
 }
 //# sourceMappingURL=command.js.map
-;// CONCATENATED MODULE: external "crypto"
-const external_crypto_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("crypto");
-;// CONCATENATED MODULE: external "fs"
-const external_fs_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("fs");
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/file-command.js
+;// external "crypto"
+
+;// external "fs"
+
+;// ./node_modules/@actions/core/lib/file-command.js
 // For internal use, subject to change.
 // We use any as a valid input type
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -48953,21 +49016,21 @@ const external_fs_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta
 
 
 
-function file_command_issueFileCommand(command, message) {
+function issueFileCommand(command, message) {
     const filePath = process.env[`GITHUB_${command}`];
     if (!filePath) {
         throw new Error(`Unable to find environment variable for file command ${command}`);
     }
-    if (!external_fs_namespaceObject.existsSync(filePath)) {
+    if (!__WEBPACK_EXTERNAL_MODULE_fs_existsSync__(filePath)) {
         throw new Error(`Missing file at path: ${filePath}`);
     }
-    external_fs_namespaceObject.appendFileSync(filePath, `${utils_toCommandValue(message)}${external_os_namespaceObject.EOL}`, {
+    __WEBPACK_EXTERNAL_MODULE_fs_appendFileSync__(filePath, `${toCommandValue(message)}${__WEBPACK_EXTERNAL_MODULE_os_EOL__}`, {
         encoding: 'utf8'
     });
 }
-function file_command_prepareKeyValueMessage(key, value) {
-    const delimiter = `ghadelimiter_${external_crypto_namespaceObject.randomUUID()}`;
-    const convertedValue = utils_toCommandValue(value);
+function prepareKeyValueMessage(key, value) {
+    const delimiter = `ghadelimiter_${__WEBPACK_EXTERNAL_MODULE_crypto_randomUUID__()}`;
+    const convertedValue = toCommandValue(value);
     // These should realistically never happen, but just in case someone finds a
     // way to exploit uuid generation let's not allow keys or values that contain
     // the delimiter.
@@ -48977,16 +49040,16 @@ function file_command_prepareKeyValueMessage(key, value) {
     if (convertedValue.includes(delimiter)) {
         throw new Error(`Unexpected input: value should not contain the delimiter "${delimiter}"`);
     }
-    return `${key}<<${delimiter}${external_os_namespaceObject.EOL}${convertedValue}${external_os_namespaceObject.EOL}${delimiter}`;
+    return `${key}<<${delimiter}${__WEBPACK_EXTERNAL_MODULE_os_EOL__}${convertedValue}${__WEBPACK_EXTERNAL_MODULE_os_EOL__}${delimiter}`;
 }
 //# sourceMappingURL=file-command.js.map
-;// CONCATENATED MODULE: external "path"
-const external_path_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("path");
-// EXTERNAL MODULE: external "http"
-var external_http_ = __nccwpck_require__(8611);
-// EXTERNAL MODULE: external "https"
-var external_https_ = __nccwpck_require__(5692);
-;// CONCATENATED MODULE: ./node_modules/@actions/http-client/lib/proxy.js
+;// external "path"
+
+;// external "http"
+
+;// external "https"
+
+;// ./node_modules/@actions/http-client/lib/proxy.js
 function getProxyUrl(reqUrl) {
     const usingSsl = reqUrl.protocol === 'https:';
     if (checkBypass(reqUrl)) {
@@ -49078,10 +49141,15 @@ class DecodedURL extends URL {
 }
 //# sourceMappingURL=proxy.js.map
 // EXTERNAL MODULE: ./node_modules/tunnel/index.js
-var node_modules_tunnel = __nccwpck_require__(770);
+var tunnel = __nccwpck_require__(770);
 // EXTERNAL MODULE: ./node_modules/undici/index.js
 var undici = __nccwpck_require__(6752);
-;// CONCATENATED MODULE: ./node_modules/@actions/http-client/lib/index.js
+;// ./node_modules/@actions/http-client/lib/index.js
+/* unused harmony import specifier */ var http;
+/* unused harmony import specifier */ var https;
+/* unused harmony import specifier */ var pm;
+/* unused harmony import specifier */ var lib_tunnel;
+/* unused harmony import specifier */ var ProxyAgent;
 /* eslint-disable @typescript-eslint/no-explicit-any */
 var __awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
@@ -49202,7 +49270,7 @@ function isHttps(requestUrl) {
     const parsedUrl = new URL(requestUrl);
     return parsedUrl.protocol === 'https:';
 }
-class lib_HttpClient {
+class HttpClient {
     constructor(userAgent, handlers, requestOptions) {
         this._ignoreSslError = false;
         this._allowRedirects = true;
@@ -49644,10 +49712,10 @@ class lib_HttpClient {
             let tunnelAgent;
             const overHttps = proxyUrl.protocol === 'https:';
             if (usingSsl) {
-                tunnelAgent = overHttps ? tunnel.httpsOverHttps : tunnel.httpsOverHttp;
+                tunnelAgent = overHttps ? lib_tunnel.httpsOverHttps : lib_tunnel.httpsOverHttp;
             }
             else {
-                tunnelAgent = overHttps ? tunnel.httpOverHttps : tunnel.httpOverHttp;
+                tunnelAgent = overHttps ? lib_tunnel.httpOverHttps : lib_tunnel.httpOverHttp;
             }
             agent = tunnelAgent(agentOptions);
             this._proxyAgent = agent;
@@ -49778,7 +49846,7 @@ class lib_HttpClient {
 }
 const lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => ((c[k.toLowerCase()] = obj[k]), c), {});
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/http-client/lib/auth.js
+;// ./node_modules/@actions/http-client/lib/auth.js
 var auth_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -49809,7 +49877,7 @@ class BasicCredentialHandler {
         });
     }
 }
-class auth_BearerCredentialHandler {
+class BearerCredentialHandler {
     constructor(token) {
         this.token = token;
     }
@@ -49854,7 +49922,11 @@ class PersonalAccessTokenCredentialHandler {
     }
 }
 //# sourceMappingURL=auth.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/oidc-utils.js
+;// ./node_modules/@actions/core/lib/oidc-utils.js
+/* unused harmony import specifier */ var oidc_utils_HttpClient;
+/* unused harmony import specifier */ var oidc_utils_BearerCredentialHandler;
+/* unused harmony import specifier */ var debug;
+/* unused harmony import specifier */ var setSecret;
 var oidc_utils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -49867,13 +49939,13 @@ var oidc_utils_awaiter = (undefined && undefined.__awaiter) || function (thisArg
 
 
 
-class oidc_utils_OidcClient {
+class OidcClient {
     static createHttpClient(allowRetry = true, maxRetry = 10) {
         const requestOptions = {
             allowRetries: allowRetry,
             maxRetries: maxRetry
         };
-        return new HttpClient('actions/oidc-client', [new BearerCredentialHandler(oidc_utils_OidcClient.getRequestToken())], requestOptions);
+        return new oidc_utils_HttpClient('actions/oidc-client', [new oidc_utils_BearerCredentialHandler(OidcClient.getRequestToken())], requestOptions);
     }
     static getRequestToken() {
         const token = process.env['ACTIONS_ID_TOKEN_REQUEST_TOKEN'];
@@ -49892,7 +49964,7 @@ class oidc_utils_OidcClient {
     static getCall(id_token_url) {
         return oidc_utils_awaiter(this, void 0, void 0, function* () {
             var _a;
-            const httpclient = oidc_utils_OidcClient.createHttpClient();
+            const httpclient = OidcClient.createHttpClient();
             const res = yield httpclient
                 .getJson(id_token_url)
                 .catch(error => {
@@ -49911,13 +49983,13 @@ class oidc_utils_OidcClient {
         return oidc_utils_awaiter(this, void 0, void 0, function* () {
             try {
                 // New ID Token is requested from action service
-                let id_token_url = oidc_utils_OidcClient.getIDTokenUrl();
+                let id_token_url = OidcClient.getIDTokenUrl();
                 if (audience) {
                     const encodedAudience = encodeURIComponent(audience);
                     id_token_url = `${id_token_url}&audience=${encodedAudience}`;
                 }
                 debug(`ID token url is ${id_token_url}`);
-                const id_token = yield oidc_utils_OidcClient.getCall(id_token_url);
+                const id_token = yield OidcClient.getCall(id_token_url);
                 setSecret(id_token);
                 return id_token;
             }
@@ -49928,7 +50000,7 @@ class oidc_utils_OidcClient {
     }
 }
 //# sourceMappingURL=oidc-utils.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/summary.js
+;// ./node_modules/@actions/core/lib/summary.js
 var summary_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -49940,7 +50012,7 @@ var summary_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _
 };
 
 
-const { access, appendFile, writeFile } = external_fs_namespaceObject.promises;
+const { access, appendFile, writeFile } = __WEBPACK_EXTERNAL_MODULE_fs_promises__;
 const SUMMARY_ENV_VAR = 'GITHUB_STEP_SUMMARY';
 const SUMMARY_DOCS_URL = 'https://docs.github.com/actions/using-workflows/workflow-commands-for-github-actions#adding-a-job-summary';
 class Summary {
@@ -49963,7 +50035,7 @@ class Summary {
                 throw new Error(`Unable to find environment variable for $${SUMMARY_ENV_VAR}. Check if your runtime environment supports job summaries.`);
             }
             try {
-                yield access(pathFromEnv, external_fs_namespaceObject.constants.R_OK | external_fs_namespaceObject.constants.W_OK);
+                yield access(pathFromEnv, __WEBPACK_EXTERNAL_MODULE_fs_constants__.R_OK | __WEBPACK_EXTERNAL_MODULE_fs_constants__.W_OK);
             }
             catch (_a) {
                 throw new Error(`Unable to access summary file: '${pathFromEnv}'. Check if the file has correct read/write permissions.`);
@@ -50059,7 +50131,7 @@ class Summary {
      * @returns {Summary} summary instance
      */
     addEOL() {
-        return this.addRaw(external_os_namespaceObject.EOL);
+        return this.addRaw(__WEBPACK_EXTERNAL_MODULE_os_EOL__);
     }
     /**
      * Adds an HTML codeblock to the summary buffer
@@ -50209,7 +50281,8 @@ const _summary = new Summary();
 const markdownSummary = (/* unused pure expression or super */ null && (_summary));
 const summary = _summary;
 //# sourceMappingURL=summary.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/path-utils.js
+;// ./node_modules/@actions/core/lib/path-utils.js
+/* unused harmony import specifier */ var path;
 
 /**
  * toPosixPath converts the given path to the posix form. On Windows, \\ will be
@@ -50243,15 +50316,16 @@ function toPlatformPath(pth) {
     return pth.replace(/[/\\]/g, path.sep);
 }
 //# sourceMappingURL=path-utils.js.map
-;// CONCATENATED MODULE: external "string_decoder"
-const external_string_decoder_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("string_decoder");
-// EXTERNAL MODULE: external "events"
-var external_events_ = __nccwpck_require__(4434);
-;// CONCATENATED MODULE: external "child_process"
-const external_child_process_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("child_process");
-// EXTERNAL MODULE: external "assert"
-var external_assert_ = __nccwpck_require__(2613);
-;// CONCATENATED MODULE: ./node_modules/@actions/io/lib/io-util.js
+;// external "string_decoder"
+
+;// external "events"
+
+;// external "child_process"
+
+;// external "assert"
+
+;// ./node_modules/@actions/io/lib/io-util.js
+/* unused harmony import specifier */ var fs;
 var io_util_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -50263,7 +50337,7 @@ var io_util_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _
 };
 
 
-const { chmod, copyFile, lstat, mkdir, open: io_util_open, readdir, rename, rm, rmdir, stat, symlink, unlink } = external_fs_namespaceObject.promises;
+const { chmod, copyFile, lstat, mkdir, open: io_util_open, readdir, rename, rm, rmdir, stat, symlink, unlink } = __WEBPACK_EXTERNAL_MODULE_fs_promises__;
 // export const {open} = 'fs'
 const IS_WINDOWS = process.platform === 'win32';
 /**
@@ -50290,7 +50364,7 @@ function readlink(fsPath) {
 }
 // See https://github.com/nodejs/node/blob/d0153aee367422d0858105abec186da4dff0a0c5/deps/uv/include/uv/win.h#L691
 const UV_FS_O_EXLOCK = 0x10000000;
-const READONLY = external_fs_namespaceObject.constants.O_RDONLY;
+const READONLY = __WEBPACK_EXTERNAL_MODULE_fs_constants__.O_RDONLY;
 function exists(fsPath) {
     return io_util_awaiter(this, void 0, void 0, function* () {
         try {
@@ -50348,7 +50422,7 @@ function tryGetExecutablePath(filePath, extensions) {
         if (stats && stats.isFile()) {
             if (IS_WINDOWS) {
                 // on Windows, test for valid extension
-                const upperExt = external_path_namespaceObject.extname(filePath).toUpperCase();
+                const upperExt = __WEBPACK_EXTERNAL_MODULE_path_extname__(filePath).toUpperCase();
                 if (extensions.some(validExt => validExt.toUpperCase() === upperExt)) {
                     return filePath;
                 }
@@ -50377,11 +50451,11 @@ function tryGetExecutablePath(filePath, extensions) {
                 if (IS_WINDOWS) {
                     // preserve the case of the actual file (since an extension was appended)
                     try {
-                        const directory = external_path_namespaceObject.dirname(filePath);
-                        const upperName = external_path_namespaceObject.basename(filePath).toUpperCase();
+                        const directory = __WEBPACK_EXTERNAL_MODULE_path_dirname__(filePath);
+                        const upperName = __WEBPACK_EXTERNAL_MODULE_path_basename__(filePath).toUpperCase();
                         for (const actualName of yield readdir(directory)) {
                             if (upperName === actualName.toUpperCase()) {
-                                filePath = external_path_namespaceObject.join(directory, actualName);
+                                filePath = __WEBPACK_EXTERNAL_MODULE_path_join__(directory, actualName);
                                 break;
                             }
                         }
@@ -50431,7 +50505,10 @@ function getCmdPath() {
     return (_a = process.env['COMSPEC']) !== null && _a !== void 0 ? _a : `cmd.exe`;
 }
 //# sourceMappingURL=io-util.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/io/lib/io.js
+;// ./node_modules/@actions/io/lib/io.js
+/* unused harmony import specifier */ var ok;
+/* unused harmony import specifier */ var io_path;
+/* unused harmony import specifier */ var ioUtil;
 var io_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -50462,7 +50539,7 @@ function cp(source_1, dest_1) {
         }
         // If dest is an existing directory, should copy inside.
         const newDest = destStat && destStat.isDirectory() && copySourceDirectory
-            ? path.join(dest, path.basename(source))
+            ? io_path.join(dest, io_path.basename(source))
             : dest;
         if (!(yield ioUtil.exists(source))) {
             throw new Error(`no such file or directory: ${source}`);
@@ -50477,7 +50554,7 @@ function cp(source_1, dest_1) {
             }
         }
         else {
-            if (path.relative(source, newDest) === '') {
+            if (io_path.relative(source, newDest) === '') {
                 // a file cannot be copied to itself
                 throw new Error(`'${newDest}' and '${source}' are the same file`);
             }
@@ -50498,7 +50575,7 @@ function mv(source_1, dest_1) {
             let destExists = true;
             if (yield ioUtil.isDirectory(dest)) {
                 // If dest is directory copy src into dest
-                dest = path.join(dest, path.basename(source));
+                dest = io_path.join(dest, io_path.basename(source));
                 destExists = yield ioUtil.exists(dest);
             }
             if (destExists) {
@@ -50510,7 +50587,7 @@ function mv(source_1, dest_1) {
                 }
             }
         }
-        yield mkdirP(path.dirname(dest));
+        yield mkdirP(io_path.dirname(dest));
         yield ioUtil.rename(source, dest);
     });
 }
@@ -50601,7 +50678,7 @@ function findInPath(tool) {
         // build the list of extensions to try
         const extensions = [];
         if (IS_WINDOWS && process.env['PATHEXT']) {
-            for (const extension of process.env['PATHEXT'].split(external_path_namespaceObject.delimiter)) {
+            for (const extension of process.env['PATHEXT'].split(__WEBPACK_EXTERNAL_MODULE_path_delimiter__)) {
                 if (extension) {
                     extensions.push(extension);
                 }
@@ -50616,7 +50693,7 @@ function findInPath(tool) {
             return [];
         }
         // if any path separators, return empty
-        if (tool.includes(external_path_namespaceObject.sep)) {
+        if (tool.includes(__WEBPACK_EXTERNAL_MODULE_path_sep__)) {
             return [];
         }
         // build the list of directories
@@ -50627,7 +50704,7 @@ function findInPath(tool) {
         // across platforms.
         const directories = [];
         if (process.env.PATH) {
-            for (const p of process.env.PATH.split(external_path_namespaceObject.delimiter)) {
+            for (const p of process.env.PATH.split(__WEBPACK_EXTERNAL_MODULE_path_delimiter__)) {
                 if (p) {
                     directories.push(p);
                 }
@@ -50636,7 +50713,7 @@ function findInPath(tool) {
         // find all matches
         const matches = [];
         for (const directory of directories) {
-            const filePath = yield tryGetExecutablePath(external_path_namespaceObject.join(directory, tool), extensions);
+            const filePath = yield tryGetExecutablePath(__WEBPACK_EXTERNAL_MODULE_path_join__(directory, tool), extensions);
             if (filePath) {
                 matches.push(filePath);
             }
@@ -50703,9 +50780,9 @@ function io_copyFile(srcFile, destFile, force) {
     });
 }
 //# sourceMappingURL=io.js.map
-;// CONCATENATED MODULE: external "timers"
-const external_timers_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("timers");
-;// CONCATENATED MODULE: ./node_modules/@actions/exec/lib/toolrunner.js
+;// external "timers"
+
+;// ./node_modules/@actions/exec/lib/toolrunner.js
 var toolrunner_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -50727,7 +50804,7 @@ const toolrunner_IS_WINDOWS = process.platform === 'win32';
 /*
  * Class for running command line tools. Handles quoting and arg parsing in a platform agnostic way.
  */
-class ToolRunner extends external_events_.EventEmitter {
+class ToolRunner extends __WEBPACK_EXTERNAL_MODULE_events_EventEmitter__ {
     constructor(toolPath, args, options) {
         super();
         if (!toolPath) {
@@ -50783,13 +50860,13 @@ class ToolRunner extends external_events_.EventEmitter {
     _processLineBuffer(data, strBuffer, onLine) {
         try {
             let s = strBuffer + data.toString();
-            let n = s.indexOf(external_os_namespaceObject.EOL);
+            let n = s.indexOf(__WEBPACK_EXTERNAL_MODULE_os_EOL__);
             while (n > -1) {
                 const line = s.substring(0, n);
                 onLine(line);
                 // the rest of the string ...
-                s = s.substring(n + external_os_namespaceObject.EOL.length);
-                n = s.indexOf(external_os_namespaceObject.EOL);
+                s = s.substring(n + __WEBPACK_EXTERNAL_MODULE_os_EOL__.length);
+                n = s.indexOf(__WEBPACK_EXTERNAL_MODULE_os_EOL__);
             }
             return s;
         }
@@ -51067,7 +51144,7 @@ class ToolRunner extends external_events_.EventEmitter {
                 (this.toolPath.includes('/') ||
                     (toolrunner_IS_WINDOWS && this.toolPath.includes('\\')))) {
                 // prefer options.cwd if it is specified, however options.cwd may also need to be rooted
-                this.toolPath = external_path_namespaceObject.resolve(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
+                this.toolPath = __WEBPACK_EXTERNAL_MODULE_path_resolve__(process.cwd(), this.options.cwd || process.cwd(), this.toolPath);
             }
             // if the tool is only a file name, then resolve it from the PATH
             // otherwise verify it exists (add extension on Windows if necessary)
@@ -51080,7 +51157,7 @@ class ToolRunner extends external_events_.EventEmitter {
                 }
                 const optionsNonNull = this._cloneExecOptions(this.options);
                 if (!optionsNonNull.silent && optionsNonNull.outStream) {
-                    optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + external_os_namespaceObject.EOL);
+                    optionsNonNull.outStream.write(this._getCommandString(optionsNonNull) + __WEBPACK_EXTERNAL_MODULE_os_EOL__);
                 }
                 const state = new ExecState(optionsNonNull, this.toolPath);
                 state.on('debug', (message) => {
@@ -51090,7 +51167,7 @@ class ToolRunner extends external_events_.EventEmitter {
                     return reject(new Error(`The cwd: ${this.options.cwd} does not exist!`));
                 }
                 const fileName = this._getSpawnFileName();
-                const cp = external_child_process_namespaceObject.spawn(fileName, this._getSpawnArgs(optionsNonNull), this._getSpawnOptions(this.options, fileName));
+                const cp = __WEBPACK_EXTERNAL_MODULE_child_process_spawn__(fileName, this._getSpawnArgs(optionsNonNull), this._getSpawnOptions(this.options, fileName));
                 let stdbuffer = '';
                 if (cp.stdout) {
                     cp.stdout.on('data', (data) => {
@@ -51225,7 +51302,7 @@ function argStringToArray(argString) {
     }
     return args;
 }
-class ExecState extends external_events_.EventEmitter {
+class ExecState extends __WEBPACK_EXTERNAL_MODULE_events_EventEmitter__ {
     constructor(options, toolPath) {
         super();
         this.processClosed = false; // tracks whether the process has exited and stdio is closed
@@ -51253,7 +51330,7 @@ class ExecState extends external_events_.EventEmitter {
             this._setResult();
         }
         else if (this.processExited) {
-            this.timeout = (0,external_timers_namespaceObject.setTimeout)(ExecState.HandleTimeout, this.delay, this);
+            this.timeout = __WEBPACK_EXTERNAL_MODULE_timers_setTimeout__(ExecState.HandleTimeout, this.delay, this);
         }
     }
     _debug(message) {
@@ -51293,7 +51370,9 @@ class ExecState extends external_events_.EventEmitter {
     }
 }
 //# sourceMappingURL=toolrunner.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/exec/lib/exec.js
+;// ./node_modules/@actions/exec/lib/exec.js
+/* unused harmony import specifier */ var StringDecoder;
+/* unused harmony import specifier */ var tr;
 var exec_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -51315,7 +51394,7 @@ var exec_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arg
  * @param     options            optional exec options.  See ExecOptions
  * @returns   Promise<number>    exit code
  */
-function exec_exec(commandLine, args, options) {
+function exec(commandLine, args, options) {
     return exec_awaiter(this, void 0, void 0, function* () {
         const commandArgs = tr.argStringToArray(commandLine);
         if (commandArgs.length === 0) {
@@ -51361,7 +51440,7 @@ function getExecOutput(commandLine, args, options) {
             }
         };
         const listeners = Object.assign(Object.assign({}, options === null || options === void 0 ? void 0 : options.listeners), { stdout: stdOutListener, stderr: stdErrListener });
-        const exitCode = yield exec_exec(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
+        const exitCode = yield exec(commandLine, args, Object.assign(Object.assign({}, options), { listeners }));
         //flush any remaining characters
         stdout += stdoutDecoder.end();
         stderr += stderrDecoder.end();
@@ -51373,7 +51452,8 @@ function getExecOutput(commandLine, args, options) {
     });
 }
 //# sourceMappingURL=exec.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/platform.js
+;// ./node_modules/@actions/core/lib/platform.js
+/* unused harmony import specifier */ var platform_exec;
 var platform_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -51386,10 +51466,10 @@ var platform_awaiter = (undefined && undefined.__awaiter) || function (thisArg, 
 
 
 const getWindowsInfo = () => platform_awaiter(void 0, void 0, void 0, function* () {
-    const { stdout: version } = yield exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Version"', undefined, {
+    const { stdout: version } = yield platform_exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Version"', undefined, {
         silent: true
     });
-    const { stdout: name } = yield exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Caption"', undefined, {
+    const { stdout: name } = yield platform_exec.getExecOutput('powershell -command "(Get-CimInstance -ClassName Win32_OperatingSystem).Caption"', undefined, {
         silent: true
     });
     return {
@@ -51399,7 +51479,7 @@ const getWindowsInfo = () => platform_awaiter(void 0, void 0, void 0, function* 
 });
 const getMacOsInfo = () => platform_awaiter(void 0, void 0, void 0, function* () {
     var _a, _b, _c, _d;
-    const { stdout } = yield exec.getExecOutput('sw_vers', undefined, {
+    const { stdout } = yield platform_exec.getExecOutput('sw_vers', undefined, {
         silent: true
     });
     const version = (_b = (_a = stdout.match(/ProductVersion:\s*(.+)/)) === null || _a === void 0 ? void 0 : _a[1]) !== null && _b !== void 0 ? _b : '';
@@ -51410,7 +51490,7 @@ const getMacOsInfo = () => platform_awaiter(void 0, void 0, void 0, function* ()
     };
 });
 const getLinuxInfo = () => platform_awaiter(void 0, void 0, void 0, function* () {
-    const { stdout } = yield exec.getExecOutput('lsb_release', ['-i', '-r', '-s'], {
+    const { stdout } = yield platform_exec.getExecOutput('lsb_release', ['-i', '-r', '-s'], {
         silent: true
     });
     const [name, version] = stdout.trim().split('\n');
@@ -51419,11 +51499,11 @@ const getLinuxInfo = () => platform_awaiter(void 0, void 0, void 0, function* ()
         version
     };
 });
-const platform = external_os_namespaceObject.platform();
-const arch = external_os_namespaceObject.arch();
-const isWindows = platform === 'win32';
-const isMacOS = platform === 'darwin';
-const isLinux = platform === 'linux';
+const platform = __WEBPACK_EXTERNAL_MODULE_os_default__.platform();
+const arch = __WEBPACK_EXTERNAL_MODULE_os_default__.arch();
+const isWindows = (/* unused pure expression or super */ null && (platform === 'win32'));
+const isMacOS = (/* unused pure expression or super */ null && (platform === 'darwin'));
+const isLinux = (/* unused pure expression or super */ null && (platform === 'linux'));
 function getDetails() {
     return platform_awaiter(this, void 0, void 0, function* () {
         return Object.assign(Object.assign({}, (yield (isWindows
@@ -51438,7 +51518,14 @@ function getDetails() {
     });
 }
 //# sourceMappingURL=platform.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/core/lib/core.js
+;// ./node_modules/@actions/core/lib/core.js
+/* unused harmony import specifier */ var core_issueCommand;
+/* unused harmony import specifier */ var core_issue;
+/* unused harmony import specifier */ var core_issueFileCommand;
+/* unused harmony import specifier */ var core_prepareKeyValueMessage;
+/* unused harmony import specifier */ var core_toCommandValue;
+/* unused harmony import specifier */ var core_path;
+/* unused harmony import specifier */ var core_OidcClient;
 var core_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -51478,13 +51565,13 @@ var ExitCode;
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function exportVariable(name, val) {
-    const convertedVal = toCommandValue(val);
+    const convertedVal = core_toCommandValue(val);
     process.env[name] = convertedVal;
     const filePath = process.env['GITHUB_ENV'] || '';
     if (filePath) {
-        return issueFileCommand('ENV', prepareKeyValueMessage(name, val));
+        return core_issueFileCommand('ENV', core_prepareKeyValueMessage(name, val));
     }
-    issueCommand('set-env', { name }, convertedVal);
+    core_issueCommand('set-env', { name }, convertedVal);
 }
 /**
  * Registers a secret which will get masked from logs
@@ -51516,7 +51603,7 @@ function exportVariable(name, val) {
  * ```
  */
 function core_setSecret(secret) {
-    command_issueCommand('add-mask', {}, secret);
+    issueCommand('add-mask', {}, secret);
 }
 /**
  * Prepends inputPath to the PATH (for this action and future actions)
@@ -51525,12 +51612,12 @@ function core_setSecret(secret) {
 function addPath(inputPath) {
     const filePath = process.env['GITHUB_PATH'] || '';
     if (filePath) {
-        issueFileCommand('PATH', inputPath);
+        core_issueFileCommand('PATH', inputPath);
     }
     else {
-        issueCommand('add-path', {}, inputPath);
+        core_issueCommand('add-path', {}, inputPath);
     }
-    process.env['PATH'] = `${inputPath}${path.delimiter}${process.env['PATH']}`;
+    process.env['PATH'] = `${inputPath}${core_path.delimiter}${process.env['PATH']}`;
 }
 /**
  * Gets the value of an input.
@@ -51599,10 +51686,10 @@ function getBooleanInput(name, options) {
 function setOutput(name, value) {
     const filePath = process.env['GITHUB_OUTPUT'] || '';
     if (filePath) {
-        return file_command_issueFileCommand('OUTPUT', file_command_prepareKeyValueMessage(name, value));
+        return issueFileCommand('OUTPUT', prepareKeyValueMessage(name, value));
     }
-    process.stdout.write(external_os_namespaceObject.EOL);
-    command_issueCommand('set-output', { name }, utils_toCommandValue(value));
+    process.stdout.write(__WEBPACK_EXTERNAL_MODULE_os_EOL__);
+    issueCommand('set-output', { name }, toCommandValue(value));
 }
 /**
  * Enables or disables the echoing of commands into stdout for the rest of the step.
@@ -51610,7 +51697,7 @@ function setOutput(name, value) {
  *
  */
 function setCommandEcho(enabled) {
-    issue('echo', enabled ? 'on' : 'off');
+    core_issue('echo', enabled ? 'on' : 'off');
 }
 //-----------------------------------------------------------------------
 // Results
@@ -51638,7 +51725,7 @@ function isDebug() {
  * @param message debug message
  */
 function core_debug(message) {
-    command_issueCommand('debug', {}, message);
+    issueCommand('debug', {}, message);
 }
 /**
  * Adds an error issue
@@ -51646,7 +51733,7 @@ function core_debug(message) {
  * @param properties optional properties to add to the annotation.
  */
 function core_error(message, properties = {}) {
-    command_issueCommand('error', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+    issueCommand('error', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 /**
  * Adds a warning issue
@@ -51654,7 +51741,7 @@ function core_error(message, properties = {}) {
  * @param properties optional properties to add to the annotation.
  */
 function warning(message, properties = {}) {
-    command_issueCommand('warning', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+    issueCommand('warning', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 /**
  * Adds a notice issue
@@ -51662,14 +51749,14 @@ function warning(message, properties = {}) {
  * @param properties optional properties to add to the annotation.
  */
 function notice(message, properties = {}) {
-    command_issueCommand('notice', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+    issueCommand('notice', toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 /**
  * Writes info to log with console.log.
  * @param message info message
  */
 function info(message) {
-    process.stdout.write(message + external_os_namespaceObject.EOL);
+    process.stdout.write(message + __WEBPACK_EXTERNAL_MODULE_os_EOL__);
 }
 /**
  * Begin an output group.
@@ -51679,13 +51766,13 @@ function info(message) {
  * @param name The name of the output group
  */
 function startGroup(name) {
-    command_issue('group', name);
+    issue('group', name);
 }
 /**
  * End an output group.
  */
 function endGroup() {
-    command_issue('endgroup');
+    issue('endgroup');
 }
 /**
  * Wrap an asynchronous function call in a group.
@@ -51721,9 +51808,9 @@ function group(name, fn) {
 function saveState(name, value) {
     const filePath = process.env['GITHUB_STATE'] || '';
     if (filePath) {
-        return issueFileCommand('STATE', prepareKeyValueMessage(name, value));
+        return core_issueFileCommand('STATE', core_prepareKeyValueMessage(name, value));
     }
-    issueCommand('save-state', { name }, toCommandValue(value));
+    core_issueCommand('save-state', { name }, core_toCommandValue(value));
 }
 /**
  * Gets the value of an state set by this action's main execution.
@@ -51736,7 +51823,7 @@ function getState(name) {
 }
 function getIDToken(aud) {
     return core_awaiter(this, void 0, void 0, function* () {
-        return yield OidcClient.getIDToken(aud);
+        return yield core_OidcClient.getIDToken(aud);
     });
 }
 /**
@@ -51756,7 +51843,7 @@ function getIDToken(aud) {
  */
 
 //# sourceMappingURL=core.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/context.js
+;// ./node_modules/@actions/github/lib/context.js
 
 
 class Context {
@@ -51767,12 +51854,12 @@ class Context {
         var _a, _b, _c;
         this.payload = {};
         if (process.env.GITHUB_EVENT_PATH) {
-            if ((0,external_fs_namespaceObject.existsSync)(process.env.GITHUB_EVENT_PATH)) {
-                this.payload = JSON.parse((0,external_fs_namespaceObject.readFileSync)(process.env.GITHUB_EVENT_PATH, { encoding: 'utf8' }));
+            if (__WEBPACK_EXTERNAL_MODULE_fs_existsSync__(process.env.GITHUB_EVENT_PATH)) {
+                this.payload = JSON.parse(__WEBPACK_EXTERNAL_MODULE_fs_readFileSync__(process.env.GITHUB_EVENT_PATH, { encoding: 'utf8' }));
             }
             else {
                 const path = process.env.GITHUB_EVENT_PATH;
-                process.stdout.write(`GITHUB_EVENT_PATH ${path} does not exist${external_os_namespaceObject.EOL}`);
+                process.stdout.write(`GITHUB_EVENT_PATH ${path} does not exist${__WEBPACK_EXTERNAL_MODULE_os_EOL__}`);
             }
         }
         this.eventName = process.env.GITHUB_EVENT_NAME;
@@ -51811,7 +51898,7 @@ class Context {
 //# sourceMappingURL=context.js.map
 // EXTERNAL MODULE: ./node_modules/@actions/github/node_modules/@actions/http-client/lib/index.js
 var lib = __nccwpck_require__(9659);
-;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/internal/utils.js
+;// ./node_modules/@actions/github/lib/internal/utils.js
 var utils_awaiter = (undefined && undefined.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -51864,7 +51951,7 @@ function getUserAgentWithOrchestrationId(baseUserAgent) {
     return baseUserAgent;
 }
 //# sourceMappingURL=utils.js.map
-;// CONCATENATED MODULE: ./node_modules/universal-user-agent/index.js
+;// ./node_modules/universal-user-agent/index.js
 function getUserAgent() {
   if (typeof navigator === "object" && "userAgent" in navigator) {
     return navigator.userAgent;
@@ -51879,7 +51966,7 @@ function getUserAgent() {
   return "<environment undetectable>";
 }
 
-;// CONCATENATED MODULE: ./node_modules/before-after-hook/lib/register.js
+;// ./node_modules/before-after-hook/lib/register.js
 // @ts-check
 
 function register(state, name, method, options) {
@@ -51908,7 +51995,7 @@ function register(state, name, method, options) {
   });
 }
 
-;// CONCATENATED MODULE: ./node_modules/before-after-hook/lib/add.js
+;// ./node_modules/before-after-hook/lib/add.js
 // @ts-check
 
 function addHook(state, kind, name, hook) {
@@ -51956,7 +52043,7 @@ function addHook(state, kind, name, hook) {
   });
 }
 
-;// CONCATENATED MODULE: ./node_modules/before-after-hook/lib/remove.js
+;// ./node_modules/before-after-hook/lib/remove.js
 // @ts-check
 
 function removeHook(state, name, method) {
@@ -51977,7 +52064,7 @@ function removeHook(state, name, method) {
   state.registry[name].splice(index, 1);
 }
 
-;// CONCATENATED MODULE: ./node_modules/before-after-hook/index.js
+;// ./node_modules/before-after-hook/index.js
 // @ts-check
 
 
@@ -52024,7 +52111,7 @@ function Collection() {
 
 /* harmony default export */ const before_after_hook = ({ Singular, Collection });
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/endpoint/dist-bundle/index.js
+;// ./node_modules/@octokit/endpoint/dist-bundle/index.js
 // pkg/dist-src/defaults.js
 
 
@@ -52370,7 +52457,7 @@ function withDefaults(oldDefaults, newDefaults) {
 var endpoint = withDefaults(null, DEFAULTS);
 
 
-;// CONCATENATED MODULE: ./node_modules/content-type/dist/index.js
+;// ./node_modules/content-type/dist/index.js
 /*!
  * content-type
  * Copyright(c) 2015 Douglas Christopher Wilson
@@ -52662,7 +52749,7 @@ function unescapeQuotedPairs(str, start, end) {
     return result + str.slice(start, end);
 }
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/json-with-bigint/json-with-bigint.js
+;// ./node_modules/json-with-bigint/json-with-bigint.js
 const intRegex = /^-?\d+$/;
 const noiseValue = /^-?\d+n+$/; // Noise - strings that match the custom format before being converted to it
 const originalStringify = JSON.stringify;
@@ -53263,7 +53350,7 @@ const JSONParse = (text, reviver) => {
 
 
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/request-error/dist-src/index.js
+;// ./node_modules/@octokit/request-error/dist-src/index.js
 class RequestError extends Error {
   name;
   /**
@@ -53304,7 +53391,7 @@ class RequestError extends Error {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/request/dist-bundle/index.js
+;// ./node_modules/@octokit/request/dist-bundle/index.js
 // pkg/dist-src/index.js
 
 
@@ -53511,7 +53598,7 @@ var request = dist_bundle_withDefaults(endpoint, defaults_default);
 /* v8 ignore next -- @preserve */
 /* v8 ignore else -- @preserve */
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/graphql/dist-bundle/index.js
+;// ./node_modules/@octokit/graphql/dist-bundle/index.js
 // pkg/dist-src/index.js
 
 
@@ -53642,7 +53729,7 @@ function withCustomRequest(customRequest) {
 
 /* v8 ignore if -- @preserve */
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/auth-token/dist-bundle/index.js
+;// ./node_modules/@octokit/auth-token/dist-bundle/index.js
 // pkg/dist-src/is-jwt.js
 var b64url = "(?:[a-zA-Z0-9_-]+)";
 var sep = "\\.";
@@ -53697,11 +53784,11 @@ var createTokenAuth = function createTokenAuth2(token) {
 };
 
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/core/dist-src/version.js
+;// ./node_modules/@octokit/core/dist-src/version.js
 const version_VERSION = "7.0.8";
 
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/core/dist-src/index.js
+;// ./node_modules/@octokit/core/dist-src/index.js
 
 
 
@@ -53842,12 +53929,12 @@ class Octokit {
 }
 
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/plugin-rest-endpoint-methods/dist-src/version.js
+;// ./node_modules/@octokit/plugin-rest-endpoint-methods/dist-src/version.js
 const dist_src_version_VERSION = "17.0.0";
 
 //# sourceMappingURL=version.js.map
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/plugin-rest-endpoint-methods/dist-src/generated/endpoints.js
+;// ./node_modules/@octokit/plugin-rest-endpoint-methods/dist-src/generated/endpoints.js
 const Endpoints = {
   actions: {
     addCustomLabelsToSelfHostedRunnerForOrg: [
@@ -56141,7 +56228,7 @@ var endpoints_default = Endpoints;
 
 //# sourceMappingURL=endpoints.js.map
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/plugin-rest-endpoint-methods/dist-src/endpoints-to-methods.js
+;// ./node_modules/@octokit/plugin-rest-endpoint-methods/dist-src/endpoints-to-methods.js
 
 const endpointMethodsMap = /* @__PURE__ */ new Map();
 for (const [scope, endpoints] of Object.entries(endpoints_default)) {
@@ -56267,7 +56354,7 @@ function decorate(octokit, scope, methodName, defaults, decorations) {
 
 //# sourceMappingURL=endpoints-to-methods.js.map
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/plugin-rest-endpoint-methods/dist-src/index.js
+;// ./node_modules/@octokit/plugin-rest-endpoint-methods/dist-src/index.js
 
 
 function restEndpointMethods(octokit) {
@@ -56288,7 +56375,7 @@ legacyRestEndpointMethods.VERSION = dist_src_version_VERSION;
 
 //# sourceMappingURL=index.js.map
 
-;// CONCATENATED MODULE: ./node_modules/@octokit/plugin-paginate-rest/dist-bundle/index.js
+;// ./node_modules/@octokit/plugin-paginate-rest/dist-bundle/index.js
 // pkg/dist-src/version.js
 var plugin_paginate_rest_dist_bundle_VERSION = "0.0.0-development";
 
@@ -56700,7 +56787,7 @@ function paginateRest(octokit) {
 paginateRest.VERSION = plugin_paginate_rest_dist_bundle_VERSION;
 
 
-;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/utils.js
+;// ./node_modules/@actions/github/lib/utils.js
 
 
 // octokit + plugins
@@ -56739,7 +56826,7 @@ function getOctokitOptions(token, options) {
     return opts;
 }
 //# sourceMappingURL=utils.js.map
-;// CONCATENATED MODULE: ./node_modules/@actions/github/lib/github.js
+;// ./node_modules/@actions/github/lib/github.js
 
 
 const github_context = new Context();
@@ -56754,7 +56841,7 @@ function getOctokit(token, options, ...additionalPlugins) {
     return new GitHubWithPlugins(getOctokitOptions(token, options));
 }
 //# sourceMappingURL=github.js.map
-;// CONCATENATED MODULE: ./lib/utils.js
+;// ./lib/utils.js
 
 function retrieve(name, items, index, total) {
     if (total > 1) {
@@ -56843,29 +56930,47 @@ function buildList(items, ordered = false) {
 }
 /**
  * Function extracted from: https://github.com/actions/toolkit/blob/main/packages/core/src/summary.ts#L229
+ *
+ * If the table is longer than `maxLength`, it keeps the leading rows that fit and notes how many rows were left out.
+ * Returns an empty string if not even the first row fits.
  */
-function buildTable(rows) {
-    const tableBody = rows
-        .map(row => {
-        const cells = row
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            .map((cell) => {
-            if (typeof cell === 'string') {
-                return wrap('td', cell);
-            }
-            const { header, data, colspan, rowspan } = cell;
-            const tag = header ? 'th' : 'td';
-            const attrs = {
-                ...(colspan && { colspan }),
-                ...(rowspan && { rowspan })
-            };
-            return wrap(tag, data, attrs);
-        })
-            .join('');
-        return wrap('tr', cells);
+function buildTable(rows, maxLength = Number.POSITIVE_INFINITY) {
+    const tableRows = rows.map(buildTableRow);
+    const emptyLength = wrap('table', '').length;
+    if (tableRows.reduce((length, row) => length + row.length, emptyLength) <= maxLength) {
+        return wrap('table', tableRows.join(''));
+    }
+    // the note spans the columns of the widest row, as the first row may be a single title cell
+    const colspan = `${Math.max(1, ...rows.map(row => row.length))}`;
+    const omittedRow = (count) => buildTableRow([{ data: `<em>… ${count} more ${count === 1 ? 'row' : 'rows'} not shown (size limit)</em>`, colspan }]);
+    // reserve the space of the note for the largest possible count
+    let length = emptyLength + omittedRow(tableRows.length).length;
+    let kept = 0;
+    while (kept < tableRows.length && length + tableRows[kept].length <= maxLength) {
+        length += tableRows[kept].length;
+        kept++;
+    }
+    if (kept === 0)
+        return '';
+    return wrap('table', tableRows.slice(0, kept).join('') + omittedRow(tableRows.length - kept));
+}
+function buildTableRow(row) {
+    const cells = row
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        .map((cell) => {
+        if (typeof cell === 'string') {
+            return wrap('td', cell);
+        }
+        const { header, data, colspan, rowspan } = cell;
+        const tag = header ? 'th' : 'td';
+        const attrs = {
+            ...(colspan && { colspan }),
+            ...(rowspan && { rowspan })
+        };
+        return wrap(tag, data, attrs);
     })
         .join('');
-    return wrap('table', tableBody);
+    return wrap('tr', cells);
 }
 function escapeHtml(value) {
     // Raw blank lines end HTML blocks in Markdown and can activate injected links or images.
@@ -56894,6 +56999,30 @@ function wrap(tag, content, attrs = {}) {
         return `<${tag}${htmlAttrs}>`;
     }
     return `<${tag}${htmlAttrs}>${content}</${tag}>`;
+}
+/**
+ * Shortens the string to at most `maxLength` characters, marking the cut with `…`.
+ * Counts code points, so surrogate pairs are never split.
+ */
+function truncate(value, maxLength) {
+    if (value.length <= maxLength)
+        return value;
+    const chars = Array.from(value);
+    if (chars.length <= maxLength)
+        return value;
+    return `${chars.slice(0, maxLength - 1).join('')}…`;
+}
+/**
+ * Shortens the string to at most `maxBytes` bytes in UTF-8, marking the cut with `…`.
+ * Only complete characters are kept.
+ */
+function truncateBytes(value, maxBytes) {
+    if (Buffer.byteLength(value, 'utf8') <= maxBytes)
+        return value;
+    const ellipsis = '…';
+    // encodeInto only writes complete characters, `read` is the length of the prefix that fits
+    const { read } = new TextEncoder().encodeInto(value, new Uint8Array(maxBytes - Buffer.byteLength(ellipsis, 'utf8')));
+    return `${value.slice(0, read)}${ellipsis}`;
 }
 /**
  * Removes a specified prefix from the beginning of a string.
@@ -56938,18 +57067,84 @@ function toFormatedTime(timeS) {
         .join(' ');
 }
 
-;// CONCATENATED MODULE: ./lib/annotator.js
+;// ./lib/annotator.js
 
 
 
 const annotator_context = github_context;
-async function annotateTestResult(testResult, token, headSha, checkAnnotations, annotateOnly, updateCheck, annotateNotice, jobName) {
-    const annotations = testResult.globalAnnotations.filter(annotation => annotateNotice || annotation.annotation_level !== 'notice');
-    const foundResults = testResult.totalCount > 0 || testResult.skipped > 0;
-    let title = 'No test results found!';
-    if (foundResults) {
-        title = `${testResult.totalCount} tests run, ${testResult.passed} passed, ${testResult.skipped} skipped, ${testResult.failed} failed.`;
+// the Checks API accepts at most 50 annotations per request
+const MAX_ANNOTATIONS_PER_REQUEST = 50;
+// maximum annotation sizes of the checks API: https://docs.github.com/en/rest/checks/runs#create-a-check-run
+const ANNOTATION_TITLE_MAX_LENGTH = 255;
+const ANNOTATION_TEXT_MAX_BYTES = 65535;
+// maximum length of a comment body accepted by GitHub
+const MAX_COMMENT_LENGTH = 65536;
+const SECTION_SEPARATOR = '\n\n';
+/**
+ * Shortens the annotation fields to the sizes accepted by the checks API, one oversized annotation fails the whole request.
+ */
+function limitAnnotation(annotation) {
+    return {
+        ...annotation,
+        title: truncate(annotation.title, ANNOTATION_TITLE_MAX_LENGTH),
+        message: truncateBytes(annotation.message, ANNOTATION_TEXT_MAX_BYTES),
+        raw_details: truncateBytes(annotation.raw_details, ANNOTATION_TEXT_MAX_BYTES)
+    };
+}
+/**
+ * Finds the check run of the job this step is running in: in GitHub Actions the id of a job is the id of its check run.
+ * The in progress job of the current run attempt on this runner is the current job, which does not depend on the job's
+ * display name (custom `name`, matrix values, reusable workflows). Returns undefined when it can't be determined, e.g.
+ * without the `actions: read` permission.
+ */
+async function findRunningJobCheckRunId(octokit) {
+    const runId = Number(process.env['GITHUB_RUN_ID']);
+    const attempt = Number(process.env['GITHUB_RUN_ATTEMPT'] || 1);
+    const runnerName = process.env['RUNNER_NAME'];
+    if (!runId || !runnerName) {
+        return undefined;
     }
+    try {
+        const jobs = await octokit.paginate(octokit.rest.actions.listJobsForWorkflowRunAttempt, {
+            ...github_context.repo,
+            run_id: runId,
+            attempt_number: attempt,
+            per_page: 100
+        });
+        // a runner executes a single job at a time
+        const matches = jobs.filter(job => job.status === 'in_progress' && job.runner_name === runnerName);
+        if (matches.length === 1) {
+            return matches[0].id;
+        }
+        core_debug(`Found ${matches.length} in progress jobs on runner '${runnerName}' in run ${runId}, expected exactly one`);
+    }
+    catch (error) {
+        info(`ℹ️ Could not look up the running job (${error}), using 'job_name' instead. Grant 'actions: read' to find the job without 'job_name'.`);
+    }
+    return undefined;
+}
+/**
+ * The one-line summary of a check, e.g. "10 tests run, 8 passed, 1 skipped, 1 failed, 1 flaky, 2 retried."
+ * Flaky tests and retries are only mentioned when asked for (flaky_summary) and there are some (they need check_retries).
+ * Without any test it is 'No test results found!' (the skipped tests are part of the total).
+ */
+function buildTitle(testResult, flakySummary = false) {
+    if (testResult.totalCount <= 0) {
+        return 'No test results found!';
+    }
+    let title = `${testResult.totalCount} tests run, ${testResult.passed} passed, ${testResult.skipped} skipped, ${testResult.failed} failed`;
+    if (flakySummary && testResult.flaky > 0) {
+        title += `, ${testResult.flaky} flaky`;
+    }
+    if (flakySummary && testResult.retried > 0) {
+        title += `, ${testResult.retried} retried`;
+    }
+    return `${title}.`;
+}
+async function annotateTestResult(testResult, token, headSha, checkAnnotations, annotateOnly, updateCheck, annotateNotice, jobName, includePassed = true, flakySummary = false, runningJobCheckRunId) {
+    // skipped tests are only listed in the detailed summary (include_skipped) unless passed tests are included
+    const annotations = testResult.globalAnnotations.filter(annotation => (annotateNotice || annotation.annotation_level !== 'notice') && (includePassed || annotation.status !== 'skipped'));
+    const title = buildTitle(testResult, flakySummary);
     info(`ℹ️ - ${testResult.checkName} - ${title}`);
     const conclusion = testResult.failed <= 0 ? 'success' : 'failure';
     for (const annotation of annotations) {
@@ -56982,20 +57177,30 @@ async function annotateTestResult(testResult, token, headSha, checkAnnotations, 
     else {
         // check status is being created, annotations are included in this (if not diasbled by "checkAnnotations")
         if (updateCheck) {
-            const checks = await octokit.rest.checks.listForRef({
-                ...github_context.repo,
-                ref: headSha,
-                check_name: jobName,
-                status: 'in_progress',
-                filter: 'latest'
-            });
-            core_debug(JSON.stringify(checks, null, 2));
-            const check_run_id = checks.data.check_runs[0].id;
+            // the running job's check (see findRunningJobCheckRunId) is independent of the job's name, which is only the fallback
+            let check_run_id = runningJobCheckRunId;
+            if (check_run_id === undefined) {
+                const checks = await octokit.rest.checks.listForRef({
+                    ...github_context.repo,
+                    ref: headSha,
+                    check_name: jobName,
+                    status: 'in_progress',
+                    filter: 'latest'
+                });
+                core_debug(JSON.stringify(checks, null, 2));
+                const checkRun = checks.data.check_runs[0];
+                if (!checkRun) {
+                    warning(`⚠️ No in progress check named '${jobName}' found for ${headSha}, skipped updating it with ${testResult.checkName}. Make sure 'job_name' matches the check name of the running job, including a custom job 'name' or matrix values, or grant 'actions: read' to find the running job without it.`);
+                    return undefined;
+                }
+                check_run_id = checkRun.id;
+            }
             const checkUrl = `${github_context.serverUrl}/${github_context.repo.owner}/${github_context.repo.repo}/runs/${check_run_id}`;
             if (checkAnnotations) {
                 info(`ℹ️ - ${testResult.checkName} - Updating checks (Annotations: ${annotations.length})`);
-                for (let i = 0; i < annotations.length; i = i + 50) {
-                    const sliced = annotations.slice(i, i + 50);
+                // the first update also sets the title and summary, so it has to be sent even without annotations
+                for (let i = 0; i === 0 || i < annotations.length; i = i + MAX_ANNOTATIONS_PER_REQUEST) {
+                    const sliced = annotations.slice(i, i + MAX_ANNOTATIONS_PER_REQUEST);
                     await updateChecks(octokit, check_run_id, title, testResult.summary, sliced);
                 }
             }
@@ -57021,12 +57226,23 @@ async function annotateTestResult(testResult, token, headSha, checkAnnotations, 
                 output: {
                     title,
                     summary: testResult.summary,
-                    annotations: adjustedAnnotations.slice(0, 50)
+                    annotations: adjustedAnnotations.slice(0, MAX_ANNOTATIONS_PER_REQUEST).map(limitAnnotation)
                 }
             };
             core_debug(JSON.stringify(createCheckRequest, null, 2));
             info(`ℹ️ - ${testResult.checkName} - Creating check (Annotations: ${adjustedAnnotations.length})`);
             const checkResponse = await octokit.rest.checks.create(createCheckRequest);
+            // the remaining annotations are appended by updating the created check
+            try {
+                for (let i = MAX_ANNOTATIONS_PER_REQUEST; i < adjustedAnnotations.length; i = i + MAX_ANNOTATIONS_PER_REQUEST) {
+                    const sliced = adjustedAnnotations.slice(i, i + MAX_ANNOTATIONS_PER_REQUEST);
+                    await updateChecks(octokit, checkResponse.data.id, title, testResult.summary, sliced);
+                }
+            }
+            catch (error) {
+                // the check exists at this point, keep its link and continue publishing the other results
+                warning(`⚠️ Failed to append all annotations to ${testResult.checkName}. (${error})`);
+            }
             // Return the check URL for use in job summary
             return {
                 name: testResult.checkName,
@@ -57042,7 +57258,7 @@ async function updateChecks(octokit, check_run_id, title, summary, annotations) 
         output: {
             title,
             summary,
-            annotations
+            annotations: annotations.map(limitAnnotation)
         }
     };
     core_debug(JSON.stringify(updateCheckRequest, null, 2));
@@ -57078,7 +57294,7 @@ async function attachSummary(table, detailsTable, flakySummary, checkInfos = [],
 function buildCommentIdentifier(checkName) {
     return `<!-- Summary comment for ${JSON.stringify(checkName)} by mikepenz/action-junit-report -->`;
 }
-async function attachComment(octokit, checkName, updateComment, table, detailsTable, flakySummary, checkInfos = [], prId, renderFailures = () => '') {
+async function attachComment(octokit, checkName, updateComment, table, detailsTable, flakySummary, checkInfos = [], prId, renderFailures = () => '', summaryText = '') {
     // Use provided prId or fall back to context issue number
     const issueNumber = prId ? parseInt(prId, 10) : annotator_context.issue.number;
     if (!issueNumber) {
@@ -57090,32 +57306,34 @@ async function attachComment(octokit, checkName, updateComment, table, detailsTa
         return;
     }
     const identifier = buildCommentIdentifier(checkName);
-    let head = buildTable(table);
-    if (detailsTable.length > 1) {
-        head += '\n\n';
-        head += buildTable(detailsTable);
-    }
-    let tail = '';
-    if (flakySummary.length > 1) {
-        tail += '\n\n';
-        tail += buildTable(flakySummary);
-    }
     // Add check links to the job summary if any checks were created
+    let footer = '';
     if (checkInfos.length > 0) {
         const links = checkInfos.map(checkInfo => {
             return buildLink(`View ${escapeHtml(checkInfo.name)}`, checkInfo.url);
         });
-        tail += buildList(links);
-        tail += `\n\n`;
+        footer += buildList(links) + SECTION_SEPARATOR;
     }
-    tail += `\n\n${identifier}`;
-    let comment = head;
-    const failedSection = renderFailures(65536 - head.length - tail.length - 2);
-    if (failedSection) {
-        comment += '\n\n';
-        comment += failedSection;
-    }
-    comment += tail;
+    footer += identifier;
+    // Single place for the size budget: fixed parts first, then the sections by priority until the limit is used up.
+    // The failures are rendered before the details table, so they are the last to be cut.
+    let budget = MAX_COMMENT_LENGTH - footer.length;
+    const fit = (render) => {
+        const section = render(Math.max(0, budget - SECTION_SEPARATOR.length));
+        if (section)
+            budget -= section.length + SECTION_SEPARATOR.length;
+        return section;
+    };
+    // start with the custom text like the job summary does, limited to a quarter of the comment
+    const summaryPart = fit(max => summaryText.slice(0, Math.min(max, MAX_COMMENT_LENGTH / 4)));
+    const summaryTable = fit(max => buildTable(table, max));
+    const failedPart = fit(max => renderFailures(max));
+    const flakyPart = flakySummary.length > 1 ? fit(max => buildTable(flakySummary, max)) : '';
+    const detailsPart = detailsTable.length > 1 ? fit(max => buildTable(detailsTable, max)) : '';
+    // the comment has to end with the identifier to be found again
+    const comment = [summaryPart, summaryTable, detailsPart, failedPart, flakyPart, footer]
+        .filter(Boolean)
+        .join(SECTION_SEPARATOR);
     const priorComment = updateComment ? await findPriorComment(octokit, identifier, issueNumber) : undefined;
     if (priorComment) {
         await octokit.rest.issues.updateComment({
@@ -57144,7 +57362,7 @@ async function findPriorComment(octokit, identifier, issueNumber) {
     return foundComment?.id;
 }
 
-;// CONCATENATED MODULE: ./node_modules/balanced-match/dist/esm/index.js
+;// ./node_modules/balanced-match/dist/esm/index.js
 const balanced = (a, b, str) => {
     const ma = a instanceof RegExp ? maybeMatch(a, str) : a;
     const mb = b instanceof RegExp ? maybeMatch(b, str) : b;
@@ -57199,18 +57417,20 @@ const range = (a, b, str) => {
     return result;
 };
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/brace-expansion/dist/esm/index.js
+;// ./node_modules/brace-expansion/dist/esm/index.js
 
-const escSlash = '\0SLASH' + Math.random() + '\0';
-const escOpen = '\0OPEN' + Math.random() + '\0';
-const escClose = '\0CLOSE' + Math.random() + '\0';
-const escComma = '\0COMMA' + Math.random() + '\0';
-const escPeriod = '\0PERIOD' + Math.random() + '\0';
+const escSlash = '\0SLASH' + Math.random().toFixed(16) + '\x01';
+const escOpen = '\0OPEN' + Math.random().toFixed(16) + '\x01';
+const escClose = '\0CLOSE' + Math.random().toFixed(16) + '\x01';
+const escComma = '\0COMMA' + Math.random().toFixed(16) + '\x01';
+const escPeriod = '\0PERIOD' + Math.random().toFixed(16) + '\x01';
+const escRewrittenClose = '\0RCLOS' + Math.random().toFixed(16) + '\x01';
 const escSlashPattern = new RegExp(escSlash, 'g');
 const escOpenPattern = new RegExp(escOpen, 'g');
 const escClosePattern = new RegExp(escClose, 'g');
 const escCommaPattern = new RegExp(escComma, 'g');
 const escPeriodPattern = new RegExp(escPeriod, 'g');
+const escRewrittenClosePattern = new RegExp(escRewrittenClose, 'g');
 const slashPattern = /\\\\/g;
 const openPattern = /\\{/g;
 const closePattern = /\\}/g;
@@ -57246,10 +57466,30 @@ const EXPANSION_MAX_DEPTH = 1_000;
 // seconds to produce two results. `EXPANSION_MAX_REWRITES` bounds how many
 // times the scan may restart. Real `{a},b}` input needs a handful.
 const EXPANSION_MAX_REWRITES = 1_000;
+// `EXPANSION_MAX_STEPS` bounds the work one `expand` call does, which `max`,
+// `maxLength` and `maxDepth` don't: nested sets are rescanned at every level
+// and chained groups each rebuild up to `max` results, so 2KB of input could
+// block the event loop for over 30 seconds. Each character scanned, result
+// built and sequence value generated is a step, and each `expand_` call costs
+// `CALL_STEPS` more. Past the budget, the set being expanded and everything
+// after it stay literal. A glob needs a few hundred steps, and nesting all the
+// way to `EXPANSION_MAX_DEPTH` about 4M.
+const EXPANSION_MAX_STEPS = 20_000_000;
+// What one `expand_` call costs on top of what it scans and builds. Setting
+// one up takes about as long as scanning 16 characters, and a set whose
+// results are wrapped to be expanded again makes one call per result, each
+// scanning and building next to nothing: 64KB of
+// `('{{' + ','.repeat(316) + '}{' + ','.repeat(316) + '}}').repeat(n)` made
+// 4M such calls, which spent the budget three times as slowly as anything
+// else.
+const CALL_STEPS = 16;
 function numeric(str) {
     return !isNaN(str) ? parseInt(str, 10) : str.charCodeAt(0);
 }
 function escapeBraces(str) {
+    if (str.indexOf('\\') === -1) {
+        return str;
+    }
     return str
         .replace(slashPattern, escSlash)
         .replace(openPattern, escOpen)
@@ -57258,10 +57498,14 @@ function escapeBraces(str) {
         .replace(periodPattern, escPeriod);
 }
 function unescapeBraces(str) {
+    if (str.indexOf('\0') === -1) {
+        return str;
+    }
     return str
         .replace(escSlashPattern, '\\')
         .replace(escOpenPattern, '{')
         .replace(escClosePattern, '}')
+        .replace(escRewrittenClosePattern, '}')
         .replace(escCommaPattern, ',')
         .replace(escPeriodPattern, '.');
 }
@@ -57271,12 +57515,226 @@ function pushAll(target, items) {
         target.push(items[i]);
     }
 }
+// The length `str` will have once unescaped, which is what `maxLength` bounds.
+// Each sentinel stands for one character but is about 25 long, so counting it
+// as is truncated escaped input far below the limit. A string can only hold a
+// sentinel if escaping or the rewrite put one in; otherwise its length is
+// taken as is, since searching it would flatten every concatenated result.
+function unescapedLength(str, budget) {
+    return budget.escaped || budget.rewrote ?
+        unescapeBraces(str).length
+        : str.length;
+}
+// `balanced`, run on `masked` (see `maskUnmatchedOpens`), sliced from `str`
+// and charged for the characters it walks: up to the group's `}`, or the
+// whole string when there is no match or unmatched `{` come first, which
+// `unmatched` then flags for masking. Once a call overdraws the budget, it
+// and every later one return undefined, so the rest stays literal.
+function balancedWithBudget(str, masked, budget) {
+    if (budget.remaining < 0) {
+        return undefined;
+    }
+    const r = range('{', '}', masked);
+    const unmatched = r !== undefined && masked.indexOf('{') < r[0];
+    budget.remaining -= r && !unmatched ? r[1] + 1 : str.length;
+    if (!r || budget.remaining < 0) {
+        return undefined;
+    }
+    return {
+        end: r[1],
+        pre: str.slice(0, r[0]),
+        body: str.slice(r[0] + 1, r[1]),
+        post: str.slice(r[1] + 1),
+        unmatched,
+    };
+}
+// `masked` with every `{` that has no matching `}` swapped for a `\0`, which
+// keeps the length, so a scan of it still lines up with the string it was
+// made from. Such a `{` is literal either way, but `balanced` only learns that
+// one is unmatched by reading to the end of the string, so with one at the
+// head of every group (`'{a,{b,c}'.repeat(n)`) each scan read the rest of the
+// input. That was quadratic, and once the step budget charged for it, it ran
+// out partway through and left the rest literal. A scan of the masked copy
+// stops at the group's `}`. It is one pass, charged as such.
+function maskUnmatchedOpens(masked, budget) {
+    budget.remaining -= masked.length;
+    const open = [];
+    for (let i = 0; i < masked.length; i++) {
+        const c = masked.charCodeAt(i);
+        if (c === 0x7b) {
+            open.push(i);
+        }
+        else if (c === 0x7d && open.length) {
+            open.pop();
+        }
+    }
+    let out = '';
+    let last = 0;
+    for (let i = 0; i < open.length; i++) {
+        const at = open[i];
+        out += masked.slice(last, at) + '\0';
+        last = at + 1;
+    }
+    return out + masked.slice(last);
+}
+// Whether `str` has a `,` not followed by another `,`, with a `}` after it on
+// the same line - what `/,(?!,).*\}/.test(str)` asks, answered in one pass from
+// the end. The regex tries every `,` and backtracks through the rest of its
+// line from each, which is quadratic, and the `{a},b}` rewrite asks again on
+// every pass. Like a scan, it is charged for the whole string and refused if
+// that overdraws the budget.
+function commaSetFollows(str, budget) {
+    budget.remaining -= str.length;
+    if (budget.remaining < 0) {
+        return false;
+    }
+    // Whether a `}` follows the current position before the line ends
+    let close = false;
+    for (let i = str.length - 1; i >= 0; i--) {
+        const c = str.charCodeAt(i);
+        if (c === 0x7d) {
+            close = true;
+        }
+        else if (c === 0x0a || c === 0x0d || c === 0x2028 || c === 0x2029) {
+            // A line terminator, which `.` does not match
+            close = false;
+        }
+        else if (c === 0x2c && close && str.charCodeAt(i + 1) !== 0x2c) {
+            return true;
+        }
+    }
+    return false;
+}
+const numericSequencePattern = /^[-+]?\d+\.\.[-+]?\d+(?:\.\.[-+]?\d+)?$/;
+const alphaSequencePattern = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.[-+]?\d+)?$/;
+// Inspect the body of a group that is neither a sequence nor a comma set
+// (so `body` has balanced braces and no `,`), charged against `budget`:
+// - `'topLevelSeq'`: `body` has a top-level `..` not directly before `}`
+//   (including a `}` escaped by the `{a},b}` rewrite). In bash's
+//   `brace_gobbler`, such a group closes at its own `}` and stays literal
+//   along with anything nested in it.
+// - `'nestedSeq'`: no top-level `..`, and `body` holds a nested valid
+//   sequence reachable within `maxInnerDepth` (not preceded by `$` and not
+//   inside an enclosing group whose own body has a top-level `..`).
+// - `'none'`: neither, so the group cannot expand anything inside it.
+function scanLiteralBody(body, maxInnerDepth, budget) {
+    if (body.indexOf('..') === -1) {
+        return 'none';
+    }
+    budget.remaining -= body.length;
+    if (budget.remaining < 0) {
+        // Budget exhausted; caller checks `budget.remaining < 0` before using this.
+        return 'none';
+    }
+    const frames = [];
+    let hasNested = false;
+    for (let i = 0; i < body.length; i++) {
+        const c = body.charCodeAt(i);
+        if (c === 0x7b) {
+            const top = frames[frames.length - 1];
+            if (top) {
+                top.hasChild = true;
+            }
+            frames.push({
+                start: i,
+                dollar: i > 0 && body.charCodeAt(i - 1) === 0x24,
+                hasChild: false,
+                hasSeqDots: false,
+                hasValid: false,
+            });
+        }
+        else if (c === 0x7d) {
+            const frame = frames.pop();
+            // `body` has balanced braces, so `frames` is non-empty here.
+            /* c8 ignore start */
+            if (!frame) {
+                continue;
+            }
+            /* c8 ignore stop */
+            const frameDepth = frames.length + 1;
+            let expands = false;
+            if (!frame.dollar) {
+                if (frame.hasChild) {
+                    expands = !frame.hasSeqDots && frame.hasValid;
+                }
+                else if (frame.hasSeqDots && frameDepth <= maxInnerDepth) {
+                    const inner = body.slice(frame.start + 1, i);
+                    expands =
+                        numericSequencePattern.test(inner) ||
+                            alphaSequencePattern.test(inner);
+                }
+            }
+            if (expands) {
+                const parent = frames[frames.length - 1];
+                if (parent) {
+                    parent.hasValid = true;
+                }
+                else {
+                    hasNested = true;
+                }
+            }
+        }
+        else if (c === 0x2e && body.charCodeAt(i + 1) === 0x2e) {
+            const top = frames[frames.length - 1];
+            if (!top) {
+                if (i + 2 < body.length &&
+                    !body.startsWith(escRewrittenClose, i + 2)) {
+                    return 'topLevelSeq';
+                }
+            }
+            else if (body.charCodeAt(i + 2) !== 0x7d &&
+                !body.startsWith(escRewrittenClose, i + 2)) {
+                top.hasSeqDots = true;
+            }
+        }
+    }
+    return hasNested ? 'nestedSeq' : 'none';
+}
+// Bash closes a group at a later `}` when a top-level `,` or `..` (not
+// directly before `}`) comes first (`{a}..{1..2}}`). Returns the index of that
+// `}`, or -1 if none is found. Charged for the prefix scanned; overdrawing
+// leaves `budget.remaining` negative so the caller keeps the rest literal.
+function runsPast(str, budget) {
+    const limit = Math.min(str.length, budget.remaining + 1);
+    let depth = 0;
+    let separated = false;
+    for (let i = 0; i < limit; i++) {
+        const c = str.charCodeAt(i);
+        if (c === 0x7b) {
+            depth++;
+        }
+        else if (c === 0x7d) {
+            if (depth > 0) {
+                depth--;
+            }
+            else if (separated) {
+                budget.remaining -= i + 1;
+                return i;
+            }
+        }
+        else if (depth === 0) {
+            if (c === 0x2c ||
+                (c === 0x2e &&
+                    str.charCodeAt(i + 1) === 0x2e &&
+                    str.charCodeAt(i + 2) !== 0x7d &&
+                    !str.startsWith(escRewrittenClose, i + 2))) {
+                separated = true;
+            }
+        }
+    }
+    budget.remaining -= str.length;
+    return -1;
+}
 /**
  * Basically just str.split(","), but handling cases
  * where we have nested braced sections, which should be
  * treated as individual members, like {a,{b,c},d}
+ *
+ * Returns `undefined` if the step budget runs out before the whole set is
+ * split, since splitting what is left on every comma would tear apart the
+ * nested sets it still holds.
  */
-function parseCommaParts(str) {
+function parseCommaParts(str, budget) {
     const parts = [];
     // Walk the brace groups iteratively. Recursing on `post` once per group let a
     // chain of them exhaust the stack - the parsing-side counterpart to
@@ -57286,7 +57744,11 @@ function parseCommaParts(str) {
     // The part the next chunk continues
     let carry = '';
     for (;;) {
-        const m = balanced('{', '}', str);
+        // A set's body holds no unmatched `{`, so there is nothing to mask.
+        const m = balancedWithBudget(str, str, budget);
+        if (budget.remaining < 0) {
+            return undefined;
+        }
         if (!m) {
             const tail = str.split(',');
             tail[0] = carry + tail[0];
@@ -57306,11 +57768,23 @@ function parseCommaParts(str) {
         str = post;
     }
 }
+// An option that is left out, or that is NaN, gets its default. Every
+// comparison against NaN is false, so a NaN bound would never be reached:
+// `{ maxSteps: NaN }` let 15KB of input block the event loop for 16 seconds,
+// and `{ maxDepth: NaN }` overflowed the stack again (CVE-2026-102278). Pass
+// `Infinity` to lift a bound.
+function bound(value, fallback) {
+    return value === undefined || isNaN(value) ? fallback : value;
+}
 function esm_expand(str, options = {}) {
     if (!str) {
         return [];
     }
-    const { max = EXPANSION_MAX, maxLength = EXPANSION_MAX_LENGTH, maxDepth = EXPANSION_MAX_DEPTH, maxRewrites = EXPANSION_MAX_REWRITES, } = options;
+    const max = bound(options.max, EXPANSION_MAX);
+    const maxLength = bound(options.maxLength, EXPANSION_MAX_LENGTH);
+    const maxDepth = bound(options.maxDepth, EXPANSION_MAX_DEPTH);
+    const maxRewrites = bound(options.maxRewrites, EXPANSION_MAX_REWRITES);
+    const maxSteps = bound(options.maxSteps, EXPANSION_MAX_STEPS);
     // I don't know why Bash 4.3 does this, but it does.
     // Anything starting with {} will have the first two bytes preserved
     // but *only* at the top level, so {},a}b will not expand to anything,
@@ -57320,7 +57794,21 @@ function esm_expand(str, options = {}) {
     if (str.slice(0, 2) === '{}') {
         str = '\\{\\}' + str.slice(2);
     }
-    return expand_(escapeBraces(str), max, maxLength, maxDepth, 0, maxRewrites, true).map(unescapeBraces);
+    const escaped = escapeBraces(str);
+    const budget = {
+        remaining: maxSteps,
+        rewrote: false,
+        escaped: escaped !== str,
+    };
+    const out = expand_(escaped, max, maxLength, maxDepth, 0, maxRewrites, budget, true);
+    // A sentinel can only come from escaping or from the `{a},b}` rewrite (input
+    // cannot hold one, since each has a random part), and every result is built
+    // from the escaped string, braces, commas and sequence values, so with
+    // neither there is nothing to unescape.
+    if (escaped === str && !budget.rewrote) {
+        return out;
+    }
+    return out.map(unescapeBraces);
 }
 function embrace(str) {
     return '{' + str + '}';
@@ -57338,30 +57826,63 @@ function gte(i, y) {
 // number of results at `max` and the total number of characters at `maxLength`.
 // This is the one place output grows, so bounding it here keeps the single
 // accumulator - and therefore memory - flat regardless of how many brace groups
-// are combined (CVE-2026-14257).
-function combine(acc, pre, values, max, maxLength, dropEmpties) {
+// are combined (CVE-2026-14257). Each result built is a step, since `max` and
+// `maxLength` bound one combination, not how many brace groups are combined.
+// Once a string can hold a sentinel, its length is no longer its output length,
+// and measuring `acc` again for every brace group would be quadratic. So from
+// then on the output length of each result is pushed onto `lengths`, and is
+// read back from `accLengths` when `acc` is combined in turn. A string in `acc`
+// that has none there was built before any sentinel could be in it.
+function combine(acc, accLengths, pre, values, max, maxLength, dropEmpties, budget, lengths = []) {
     const out = [];
     let length = 0;
-    for (let a = 0; a < acc.length; a++) {
-        for (let v = 0; v < values.length; v++) {
+    // Bash drops empty results at the top level, and they don't count against
+    // `max`, so `max` bounds the number of *kept* results. Only an empty
+    // `acc[a] + pre` can make one, so for those the empty values are skipped
+    // without being visited. Visiting them one at a time let a set of empties
+    // cost `acc.length * values.length` while keeping nothing.
+    let nonEmpty;
+    const measure = budget.escaped || budget.rewrote;
+    const preLength = unescapedLength(pre, budget);
+    // The output length of each value, measured the first time it is used rather
+    // than once for every prefix it is combined with.
+    const valueLengths = [];
+    const nonEmptyLengths = [];
+    outer: for (let a = 0; a < acc.length; a++) {
+        const prefix = acc[a] + pre;
+        const prefixLength = measure ?
+            (accLengths[a] ?? acc[a].length) + preLength
+            : prefix.length;
+        let vs = values;
+        let vLengths = valueLengths;
+        if (dropEmpties && !prefix) {
+            if (!nonEmpty)
+                nonEmpty = values.filter(v => v);
+            vs = nonEmpty;
+            vLengths = nonEmptyLengths;
+        }
+        for (let v = 0; v < vs.length; v++) {
             if (out.length >= max)
-                return out;
-            const expansion = acc[a] + pre + values[v];
-            // Bash drops empty results at the top level. Skip them before they count
-            // against `max`, so `max` bounds the number of *kept* results.
-            if (dropEmpties && !expansion)
-                continue;
-            if (length + expansion.length > maxLength)
-                return out;
-            out.push(expansion);
-            length += expansion.length;
+                break outer;
+            const value = vs[v];
+            const valueLength = measure ?
+                (vLengths[v] ??= unescapeBraces(value).length)
+                : value.length;
+            const expansionLength = prefixLength + valueLength;
+            if (length + expansionLength > maxLength)
+                break outer;
+            out.push(prefix + value);
+            if (measure)
+                lengths.push(expansionLength);
+            length += expansionLength;
         }
     }
+    budget.remaining -= out.length;
     return out;
 }
 // The expansion values of a single numeric (`1..5`) or alphabetic (`a..e..2`)
-// sequence body.
-function expandSequence(body, isAlphaSequence, max, maxLength) {
+// sequence body, or `undefined` if the step budget runs out generating them.
+function expandSequence(body, isAlphaSequence, max, maxLength, budget) {
     const n = body.split(/\.\./);
     const N = [];
     // A sequence body always splits into two or three parts, but the compiler
@@ -57383,9 +57904,22 @@ function expandSequence(body, isAlphaSequence, max, maxLength) {
         incr *= -1;
         test = gte;
     }
-    const pad = n.some(isPadded);
+    // Like Bash, only the endpoints set the width: `{1..10..02}` is `1 3 5 7 9`.
+    const pad = isPadded(n[0]) || isPadded(n[1]);
+    // A padded value is built a character at a time to `width`, which the input
+    // sets, so it costs one step per character: 64KB of
+    // `('{' + '0'.repeat(100) + '..99999}').repeat(n)` took 7 seconds charged
+    // one step per value.
+    const cost = pad ? width : 1;
     let length = 0;
     for (let i = x; test(i, y) && N.length < max; i += incr) {
+        // Each value is a step. `max` and `maxLength` bound one sequence, but a
+        // chain of them still generated up to `max` values each, however few
+        // combining could keep.
+        budget.remaining -= cost;
+        if (budget.remaining < 0) {
+            return undefined;
+        }
         let c;
         if (isAlphaSequence) {
             c = String.fromCharCode(i);
@@ -57415,7 +57949,9 @@ function expandSequence(body, isAlphaSequence, max, maxLength) {
     }
     return N;
 }
-function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
+function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, budget, isTop) {
+    // An overdraft here makes the first scan refuse, so `str` stays literal.
+    budget.remaining -= CALL_STEPS;
     // Too deeply nested to keep following: treat the rest as literal, the same
     // way a group that cannot expand is already handled. Truncating rather than
     // throwing keeps `expand` total, matching `max` and `maxLength`.
@@ -57429,6 +57965,7 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
     // longer overflow the stack, and leaves a single accumulator whose size
     // `maxLength` bounds directly (CVE-2026-14257).
     let acc = [''];
+    let accLengths = [];
     // Bash drops empty results, but only when the *first* top-level group is a
     // comma set - a sequence like `{a..\}` may legitimately yield ''. The drop
     // is on the final strings, so it is applied to whichever `combine` produces
@@ -57438,57 +57975,167 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
     let rewrites = 0;
     let dropEmpties = false;
     let firstGroup = true;
+    // `str` with its unmatched `{` masked, once a scan has run into them
+    let masked = str;
+    // Each suffix check stays false for every later tail once it fails once.
+    let noCommaSet = false;
+    let noRunsPast = false;
+    // Literal text joined onto the next prefix, as in `{a}{1..3}`.
+    let pending = '';
     for (;;) {
-        const m = balanced('{', '}', str);
-        // No brace set left: the rest of the string is literal.
+        const m = balancedWithBudget(str, masked, budget);
+        // No brace set left, or no step budget left to look for one: the rest of
+        // the string is literal.
         if (!m) {
-            return combine(acc, str, [''], max, maxLength, dropEmpties);
+            const tail = pending + str;
+            return combine(acc, accLengths, tail, [''], max, maxLength, dropEmpties, budget);
+        }
+        if (m.unmatched) {
+            masked = maskUnmatchedOpens(masked, budget);
         }
         // no need to expand pre, since it is guaranteed to be free of brace-sets
-        const pre = m.pre;
-        if (/\$$/.test(pre)) {
-            acc = combine(acc, pre + '{' + m.body + '}', [''], max, maxLength, dropEmpties && !m.post.length);
+        const pre = pending + m.pre;
+        // This set and the rest of the string, literal: for a set that cannot
+        // expand, and for one the step budget runs out on. Once it is overdrawn,
+        // every set still being expanded, at every level, stays literal like this -
+        // otherwise each level above would go on combining, and wrapping and
+        // expanding again, results the budget was too small for.
+        const literal = () => combine(acc, accLengths, pre + '{' + m.body + '}' + m.post, [''], max, maxLength, dropEmpties, budget);
+        // Test `m.pre`, not `pre`: `pre` carries every literal group so far.
+        if (/\$$/.test(m.pre)) {
+            pending = '';
+            const lengths = [];
+            acc = combine(acc, accLengths, pre + '{' + m.body + '}', [''], max, maxLength, dropEmpties && !m.post.length, budget, lengths);
+            accLengths = lengths;
             firstGroup = false;
             if (!m.post.length)
                 break;
             str = m.post;
+            masked = masked.slice(m.end + 1);
             continue;
         }
-        const isNumericSequence = /^-?\d+\.\.-?\d+(?:\.\.-?\d+)?$/.test(m.body);
-        const isAlphaSequence = /^[a-zA-Z]\.\.[a-zA-Z](?:\.\.-?\d+)?$/.test(m.body);
+        const isNumericSequence = numericSequencePattern.test(m.body);
+        const isAlphaSequence = alphaSequencePattern.test(m.body);
         const isSequence = isNumericSequence || isAlphaSequence;
         const isOptions = m.body.indexOf(',') >= 0;
         if (!isSequence && !isOptions) {
-            // {a},b}
-            if (rewrites < maxRewrites && m.post.match(/,(?!,).*\}/)) {
-                rewrites++;
-                str = m.pre + '{' + m.body + escClose + m.post;
-                isTop = true;
+            const bodyInfo = scanLiteralBody(m.body, maxDepth - depth, budget);
+            if (budget.remaining < 0) {
+                return literal();
+            }
+            // {a},b}, and a group bash would close later than this `}`. A body that
+            // already has a top-level `..` (not directly before `}`) closes at its
+            // own `}` in bash, so it skips both checks.
+            if (m.post.length && bodyInfo !== 'topLevelSeq') {
+                if (!noCommaSet && rewrites < maxRewrites) {
+                    if (commaSetFollows(m.post, budget)) {
+                        rewrites++;
+                        budget.rewrote = true;
+                        str = m.pre + '{' + m.body + escRewrittenClose + m.post;
+                        // Taking a `}` away never gives an unmatched `{` a partner, so what
+                        // is masked stays unmatched. The `{` it closed can be left without
+                        // one, and the next scan masks it.
+                        masked =
+                            masked.slice(0, m.end) +
+                                escRewrittenClose +
+                                masked.slice(m.end + 1);
+                        isTop = true;
+                        continue;
+                    }
+                    if (budget.remaining < 0) {
+                        return literal();
+                    }
+                    noCommaSet = true;
+                }
+                if (!noRunsPast) {
+                    const past = runsPast(m.post, budget);
+                    if (budget.remaining < 0) {
+                        return literal();
+                    }
+                    if (past >= 0) {
+                        firstGroup = false;
+                        pending = pre + '{' + m.body + '}' + m.post.slice(0, past + 1);
+                        str = m.post.slice(past + 1);
+                        masked = masked.slice(m.end + 1 + past + 1);
+                        continue;
+                    }
+                    noRunsPast = true;
+                }
+            }
+            // The group is not a set or a sequence, but bash still expands valid
+            // sequences nested in it and keeps its braces: {a{1..2}} ==> {a1} {a2}.
+            // A body with a top-level `..` stays literal, as {{1..2}..3} does in
+            // bash. Only recurse when `scanLiteralBody` found an expandable nested
+            // sequence, so deep nests with no valid sequence aren't rescanned at
+            // every level.
+            if (bodyInfo === 'nestedSeq') {
+                const inner = expand_(m.body, max, maxLength, maxDepth, depth + 1, maxRewrites, budget, false);
+                // The step budget ran out expanding the body.
+                if (budget.remaining < 0) {
+                    return literal();
+                }
+                pending = '';
+                firstGroup = false;
+                const lengths = [];
+                const next = combine(acc, accLengths, pre, inner.map(embrace), max, maxLength, dropEmpties && !m.post.length, budget, lengths);
+                // The step budget ran out combining the body's results in.
+                if (budget.remaining < 0) {
+                    return literal();
+                }
+                acc = next;
+                accLengths = lengths;
+                if (!m.post.length)
+                    break;
+                str = m.post;
+                masked = masked.slice(m.end + 1);
                 continue;
             }
-            // Nothing here expands, so the whole remaining string is literal.
-            return combine(acc, pre + '{' + m.body + '}' + m.post, [''], max, maxLength, dropEmpties);
+            // Nothing in this group expands, but the groups after it still can.
+            firstGroup = false;
+            pending = pre + '{' + m.body + '}';
+            str = m.post;
+            masked = masked.slice(m.end + 1);
+            continue;
         }
+        pending = '';
         if (firstGroup) {
             dropEmpties = isTop && !isSequence;
             firstGroup = false;
         }
         let values;
         if (isSequence) {
-            values = expandSequence(m.body, isAlphaSequence, max, maxLength);
+            values = expandSequence(m.body, isAlphaSequence, max, maxLength, budget);
+            if (!values) {
+                return literal();
+            }
         }
         else {
-            let n = parseCommaParts(m.body);
+            let n = parseCommaParts(m.body, budget);
+            // The step budget ran out partway through the set.
+            if (!n) {
+                return literal();
+            }
             if (n.length === 1 && n[0] !== undefined) {
                 // x{{a,b}}y ==> x{a}y x{b}y
-                n = expand_(n[0], max, maxLength, maxDepth, depth + 1, maxRewrites, false).map(embrace);
+                n = expand_(n[0], max, maxLength, maxDepth, depth + 1, maxRewrites, budget, false).map(embrace);
+                // The step budget ran out expanding the set's only part.
+                if (budget.remaining < 0) {
+                    return literal();
+                }
                 //XXX is this necessary? Can't seem to hit it in tests.
                 /* c8 ignore start */
                 if (n.length === 1) {
-                    acc = combine(acc, pre + n[0], [''], max, maxLength, dropEmpties && !m.post.length);
+                    const lengths = [];
+                    const next = combine(acc, accLengths, pre + n[0], [''], max, maxLength, dropEmpties && !m.post.length, budget, lengths);
+                    if (budget.remaining < 0) {
+                        return literal();
+                    }
+                    acc = next;
+                    accLengths = lengths;
                     if (!m.post.length)
                         break;
                     str = m.post;
+                    masked = masked.slice(m.end + 1);
                     continue;
                 }
                 /* c8 ignore stop */
@@ -57507,73 +58154,151 @@ function expand_(str, max, maxLength, maxDepth, depth, maxRewrites, isTop) {
             values = [];
             let valuesLength = 0;
             outer: for (let j = 0; j < n.length; j++) {
-                const expanded = expand_(n[j], max, maxLength, maxDepth, depth + 1, maxRewrites, false);
+                const expanded = expand_(n[j], max, maxLength, maxDepth, depth + 1, maxRewrites, budget, false);
+                // The step budget ran out expanding a member.
+                if (budget.remaining < 0) {
+                    return literal();
+                }
                 for (let k = 0; k < expanded.length; k++) {
                     const v = expanded[k];
                     if (dropsEmpties && !v)
                         continue;
-                    if (values.length >= max ||
-                        valuesLength + v.length > maxLength) {
+                    const vLength = unescapedLength(v, budget);
+                    if (values.length >= max || valuesLength + vLength > maxLength) {
                         break outer;
                     }
                     values.push(v);
-                    valuesLength += v.length;
+                    valuesLength += vLength;
                 }
             }
         }
-        acc = combine(acc, pre, values, max, maxLength, dropEmpties && !m.post.length);
+        const lengths = [];
+        const next = combine(acc, accLengths, pre, values, max, maxLength, dropEmpties && !m.post.length, budget, lengths);
+        // The step budget ran out combining the set's values in.
+        if (budget.remaining < 0) {
+            return literal();
+        }
+        acc = next;
+        accLengths = lengths;
         if (!m.post.length)
             break;
         str = m.post;
+        masked = masked.slice(m.end + 1);
     }
     return acc;
 }
+
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/minimatch/dist/esm/assert-valid-pattern.js
-const MAX_PATTERN_LENGTH = 1024 * 64;
-const assertValidPattern = (pattern) => {
-    if (typeof pattern !== 'string') {
-        throw new TypeError('invalid pattern');
+;// ./node_modules/@isaacs/nonrecursive-glob-match/dist/esm/numeric-range.js
+// One digit, or a class of digits from a to b.
+const digit = (a, b) => a === b ?
+    { t: 'lit', ch: String(a) }
+    : { t: 'class', re: new RegExp(`^[${a}-${b}]$`) };
+const prefix = (d, alts) => alts.map(s => [digit(d, d), ...s]);
+// The digit strings from a to b, which have the same length.
+const fixed = (a, b) => {
+    if (!a)
+        return [[]];
+    let lo = +a[0];
+    let hi = +b[0];
+    const ra = a.slice(1);
+    const rb = b.slice(1);
+    if (lo === hi)
+        return prefix(lo, fixed(ra, rb));
+    const zeros = '0'.repeat(ra.length);
+    const nines = '9'.repeat(ra.length);
+    const out = [];
+    if (ra !== zeros)
+        out.push(...prefix(lo++, fixed(ra, nines)));
+    const last = rb === nines ? [] : prefix(hi--, fixed(zeros, rb));
+    if (lo <= hi) {
+        out.push([digit(lo, hi), ...Array.from(ra, () => digit(0, 9))]);
     }
-    if (pattern.length > MAX_PATTERN_LENGTH) {
-        throw new TypeError('pattern is too long');
-    }
+    out.push(...last);
+    return out;
 };
-//# sourceMappingURL=assert-valid-pattern.js.map
-;// CONCATENATED MODULE: ./node_modules/minimatch/dist/esm/brace-expressions.js
+// The numbers from a to b, where 0 <= a <= b. If width is set, each
+// one has leading zeros to make it that many digits.
+const nonneg = (a, b, width) => {
+    if (width) {
+        return fixed(String(a).padStart(width, '0'), String(b).padStart(width, '0'));
+    }
+    const out = [];
+    for (let len = String(a).length; len <= String(b).length; len++) {
+        const lo = Math.max(a, len === 1 ? 0 : 10 ** (len - 1));
+        const hi = Math.min(b, 10 ** len - 1);
+        out.push(...fixed(String(lo), String(hi)));
+    }
+    return out;
+};
+/**
+ * The strings that the bash brace expansion `{lo..hi}` makes, as
+ * the alternatives of an `@(...)` extglob. Each one is a sequence of
+ * digits and digit classes, so there are only a few of them, even for
+ * a large range.
+ *
+ * If either end has a leading zero, such as `{01..10}`, each number
+ * has leading zeros to make it as long as the longer end, counting a
+ * `-` sign. So `{-05..3}` makes `-05` to `-01`, then `000` to `003`.
+ *
+ * Returns undefined if either end is not a safe integer.
+ */
+const numericRange = (loStr, hiStr) => {
+    let lo = Number(loStr);
+    let hi = Number(hiStr);
+    if (!Number.isSafeInteger(lo) || !Number.isSafeInteger(hi))
+        return;
+    if (lo > hi)
+        [lo, hi] = [hi, lo];
+    const padded = /^-?0\d/.test(loStr) || /^-?0\d/.test(hiStr);
+    const width = padded ? Math.max(loStr.length, hiStr.length) : 0;
+    const out = [];
+    if (lo < 0) {
+        const neg = nonneg(Math.max(-hi, 1), -lo, width && width - 1);
+        out.push(...neg.map(s => [{ t: 'lit', ch: '-' }, ...s]));
+    }
+    if (hi >= 0)
+        out.push(...nonneg(Math.max(lo, 0), hi, width));
+    return out;
+};
+//# sourceMappingURL=numeric-range.js.map
+;// ./node_modules/@isaacs/nonrecursive-glob-match/dist/esm/parse-class.js
 // translate the various posix character classes into unicode properties
 // this works across all unicode locales
-// { <posix class>: [<translation>, /u flag required, negated]
+// { <posix class>: [<translation>, negated]
 const posixClasses = {
-    '[:alnum:]': ['\\p{L}\\p{Nl}\\p{Nd}', true],
-    '[:alpha:]': ['\\p{L}\\p{Nl}', true],
-    '[:ascii:]': ['\\x' + '00-\\x' + '7f', false],
-    '[:blank:]': ['\\p{Zs}\\t', true],
-    '[:cntrl:]': ['\\p{Cc}', true],
-    '[:digit:]': ['\\p{Nd}', true],
-    '[:graph:]': ['\\p{Z}\\p{C}', true, true],
-    '[:lower:]': ['\\p{Ll}', true],
+    '[:alnum:]': ['\\p{L}\\p{Nl}\\p{Nd}'],
+    '[:alpha:]': ['\\p{L}\\p{Nl}'],
+    '[:ascii:]': ['\\x' + '00-\\x' + '7f'],
+    '[:blank:]': ['\\p{Zs}\\t'],
+    '[:cntrl:]': ['\\p{Cc}'],
+    '[:digit:]': ['\\p{Nd}'],
+    '[:graph:]': ['\\p{Z}\\p{C}', true],
+    '[:lower:]': ['\\p{Ll}'],
     '[:print:]': ['\\p{C}', true],
-    '[:punct:]': ['\\p{P}', true],
-    '[:space:]': ['\\p{Z}\\t\\r\\n\\v\\f', true],
-    '[:upper:]': ['\\p{Lu}', true],
-    '[:word:]': ['\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}', true],
-    '[:xdigit:]': ['A-Fa-f0-9', false],
+    '[:punct:]': ['\\p{P}\\p{S}'],
+    '[:space:]': ['\\p{Z}\\t\\r\\n\\v\\f'],
+    '[:upper:]': ['\\p{Lu}'],
+    '[:word:]': ['\\p{L}\\p{Nl}\\p{Nd}\\p{Pc}'],
+    '[:xdigit:]': ['A-Fa-f0-9'],
 };
 // only need to escape a few things inside of brace expressions
 // escapes: [ \ ] -
 const braceEscape = (s) => s.replace(/[[\]\\-]/g, '\\$&');
-// escape all regexp magic characters
-const regexpEscape = (s) => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-// everything has already been escaped, we just have to join
-const rangesToString = (ranges) => ranges.join('');
-// takes a glob string at a posix brace expression, and returns
-// an equivalent regular expression source, and boolean indicating
-// whether the /u flag needs to be applied, and the number of chars
-// consumed to parse the character class.
-// This also removes out of order ranges, and returns ($.) if the
-// entire class just no good.
-const parseClass = (glob, position) => {
+const noMatch = /$./;
+// Takes a glob string at a posix brace expression. Returns a RegExp
+// that tests one character, and the number of glob chars consumed.
+// If the class is not closed, consumed is 0, and the `[` must be
+// treated as a literal character.
+// Out of order ranges are removed. If nothing is left, the RegExp
+// is `/$./`, and the rest of the glob is consumed, so that the
+// whole glob cannot match.
+const parseClass = (glob, position, nocase = false, form) => {
+    // normalize one class member, if it stays one code point
+    const norm = (c) => {
+        const n = form ? c.normalize(form) : c;
+        return [...n].length === 1 ? n : c;
+    };
     const pos = position;
     /* c8 ignore start */
     if (glob.charAt(pos) !== '[') {
@@ -57584,13 +58309,12 @@ const parseClass = (glob, position) => {
     const negs = [];
     let i = pos + 1;
     let sawStart = false;
-    let uflag = false;
     let escaping = false;
     let negate = false;
     let endPos = pos;
     let rangeStart = '';
     WHILE: while (i < glob.length) {
-        const c = glob.charAt(i);
+        const c = String.fromCodePoint(glob.codePointAt(i));
         if ((c === '!' || c === '^') && i === pos + 1) {
             negate = true;
             i++;
@@ -57611,83 +58335,901 @@ const parseClass = (glob, position) => {
         }
         if (c === '[' && !escaping) {
             // either a posix class, a collation equivalent, or just a [
-            for (const [cls, [unip, u, neg]] of Object.entries(posixClasses)) {
+            for (const [cls, [unip, neg]] of Object.entries(posixClasses)) {
                 if (glob.startsWith(cls, i)) {
                     // invalid, [a-[] is fine, but not [a-[:alpha]]
                     if (rangeStart) {
-                        return ['$.', false, glob.length - pos, true];
+                        return [noMatch, glob.length - pos];
                     }
                     i += cls.length;
                     if (neg)
                         negs.push(unip);
                     else
                         ranges.push(unip);
-                    uflag = uflag || u;
                     continue WHILE;
                 }
             }
         }
         // now it's just a normal character, effectively
         escaping = false;
+        const n = norm(c);
         if (rangeStart) {
             // throw this range away if it's not valid, but others
             // can still match.
-            if (c > rangeStart) {
-                ranges.push(braceEscape(rangeStart) + '-' + braceEscape(c));
+            if (n.codePointAt(0) > rangeStart.codePointAt(0)) {
+                ranges.push(braceEscape(rangeStart) + '-' + braceEscape(n));
             }
-            else if (c === rangeStart) {
-                ranges.push(braceEscape(c));
+            else if (n === rangeStart) {
+                ranges.push(braceEscape(n));
             }
             rangeStart = '';
-            i++;
+            i += c.length;
             continue;
         }
         // now might be the start of a range.
         // can be either c-d or c-] or c<more...>] or c] at this point
-        if (glob.startsWith('-]', i + 1)) {
-            ranges.push(braceEscape(c + '-'));
-            i += 2;
+        if (glob.startsWith('-]', i + c.length)) {
+            ranges.push(braceEscape(n + '-'));
+            i += c.length + 1;
             continue;
         }
-        if (glob.startsWith('-', i + 1)) {
-            rangeStart = c;
-            i += 2;
+        if (glob.startsWith('-', i + c.length)) {
+            rangeStart = n;
+            i += c.length + 1;
             continue;
         }
         // not the start of a range, just a single character
-        ranges.push(braceEscape(c));
-        i++;
+        ranges.push(braceEscape(n));
+        i += c.length;
     }
     if (endPos < i) {
         // didn't see the end of the class, not a valid class,
         // but might still be valid as a literal match.
-        return ['', false, 0, false];
+        return [noMatch, 0];
     }
     // if we got no ranges and no negates, then we have a range that
     // cannot possibly match anything, and that poisons the whole glob
     if (!ranges.length && !negs.length) {
-        return ['$.', false, glob.length - pos, true];
+        return [noMatch, glob.length - pos];
     }
-    // if we got one positive range, and it's a single character, then that's
-    // not actually a magic pattern, it's just that one literal character.
-    // we should not treat that as "magic", we should just return the literal
-    // character. [_] is a perfectly valid way to escape glob magic chars.
-    if (negs.length === 0 &&
-        ranges.length === 1 &&
-        /^\\?.$/.test(ranges[0]) &&
-        !negate) {
-        const r = ranges[0].length === 2 ? ranges[0].slice(-1) : ranges[0];
-        return [regexpEscape(r), false, endPos - pos, false];
-    }
-    const sranges = '[' + (negate ? '^' : '') + rangesToString(ranges) + ']';
-    const snegs = '[' + (negate ? '' : '^') + rangesToString(negs) + ']';
-    const comb = ranges.length && negs.length ? '(' + sranges + '|' + snegs + ')'
-        : ranges.length ? sranges
-            : snegs;
-    return [comb, uflag, endPos - pos, true];
+    const sranges = '[' + (negate ? '^' : '') + ranges.join('') + ']';
+    const snegs = '[' + (negate ? '' : '^') + negs.join('') + ']';
+    const comb = '^' +
+        (ranges.length && negs.length ? '(' + sranges + '|' + snegs + ')'
+            : ranges.length ? sranges
+                : snegs);
+    return [new RegExp(comb, nocase ? 'iu' : 'u'), endPos - pos];
 };
-//# sourceMappingURL=brace-expressions.js.map
-;// CONCATENATED MODULE: ./node_modules/minimatch/dist/esm/unescape.js
+//# sourceMappingURL=parse-class.js.map
+;// ./node_modules/@isaacs/nonrecursive-glob-match/dist/esm/index.js
+
+
+// the end of the pattern, or of a negated sub-pattern
+const MATCH = { t: 'match', id: 0 };
+const extTypes = '!?+*@';
+const lit = (ch) => ({ t: 'lit', ch });
+const reEscape = (s) => s.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&');
+// a RegExp that only matches `s`, with unicode case folding
+const newFoldRe = (s) => new RegExp(`^${reEscape(s)}$`, 'iu');
+// foldRe for one literal char. The same chars are in most patterns,
+// so keep them. A RegExp without the `g` or `y` flag has no state to
+// share.
+const foldCache = new Map();
+const foldRe = (ch) => {
+    let re = foldCache.get(ch);
+    if (!re) {
+        re = newFoldRe(ch);
+        if (foldCache.size >= 1000)
+            foldCache.clear();
+        foldCache.set(ch, re);
+    }
+    return re;
+};
+const litMatch = (l, c) => {
+    if (c === l.ch)
+        return true;
+    if (!l.re)
+        return false;
+    const code = c.charCodeAt(0);
+    if (code >= 128)
+        return l.re.test(c);
+    const ascii = (l.ascii ??= new Uint8Array(128));
+    ascii[code] ||= l.re.test(c) ? 1 : 2;
+    return ascii[code] === 1;
+};
+const tokenize = (p, nocase, noext, form, mark) => {
+    const toks = [];
+    for (let i = 0; i < p.length;) {
+        const c = String.fromCodePoint(p.codePointAt(i));
+        if (mark) {
+            // a \ before a range would only escape its first char
+            const m = c === '\\' && p.startsWith(mark, i + 1) ? 1 : 0;
+            if (m || c === mark) {
+                const start = i + m + mark.length;
+                const end = p.indexOf(mark, start);
+                const r = /^(-?\d+)\.\.(-?\d+)$/.exec(p.slice(start, end));
+                const alts = end !== -1 && r && numericRange(r[1], r[2]);
+                if (alts) {
+                    toks.push({ t: 'ext', type: '@', alts });
+                    i = end + mark.length;
+                    continue;
+                }
+            }
+        }
+        if (c === '\\') {
+            // a trailing \ is a literal \
+            const e = p.codePointAt(i + 1);
+            const ch = e === undefined ? c : String.fromCodePoint(e);
+            toks.push(lit(ch));
+            i += 1 + ch.length;
+            continue;
+        }
+        if (c === '[') {
+            const [re, consumed] = parseClass(p, i, nocase, form);
+            if (consumed) {
+                toks.push({ t: 'class', re });
+                i += consumed;
+                continue;
+            }
+        }
+        if (!noext && extTypes.includes(c) && p[i + 1] === '(') {
+            toks.push({ t: 'open', type: c });
+            i += 2;
+            continue;
+        }
+        toks.push(!noext && c === '|' ? { t: 'bar' }
+            : !noext && c === ')' ? { t: 'close' }
+                : c === '*' ? { t: 'star' }
+                    : c === '?' ? { t: 'any' }
+                        : lit(c));
+        i += c.length;
+    }
+    return toks;
+};
+// map each open token index to the index of its close token
+const pair = (toks) => {
+    const pairs = new Map();
+    const stack = [];
+    toks.forEach((tok, i) => {
+        if (tok.t === 'open')
+            stack.push(i);
+        else if (tok.t === 'close' && stack.length)
+            pairs.set(stack.pop(), i);
+    });
+    return pairs;
+};
+// build the alternatives between start and end. An open token that
+// is not closed is never inside a closed extglob, so bar and close
+// tokens are only literal at the top level.
+const build = (toks, pairs, start, end, top) => {
+    let seq = [];
+    const alts = [seq];
+    for (let i = start; i < end; i++) {
+        const tok = toks[i];
+        const close = pairs.get(i);
+        if (tok.t === 'open' && close !== undefined) {
+            const sub = build(toks, pairs, i + 1, close, false);
+            seq.push({ t: 'ext', type: tok.type, alts: sub });
+            i = close;
+        }
+        else if (tok.t === 'bar' && !top) {
+            alts.push((seq = []));
+        }
+        else if (tok.t === 'open') {
+            seq.push(lit(tok.type), lit('('));
+        }
+        else if (tok.t === 'bar') {
+            seq.push(lit('|'));
+        }
+        else if (tok.t === 'close') {
+            seq.push(lit(')'));
+        }
+        else {
+            seq.push(tok);
+        }
+    }
+    return alts;
+};
+// normalize each run of literal chars as one string, so that a char
+// and the combining marks after it compose (or decompose) together.
+// Syntax is already parsed, so a char that normalizes to a syntax
+// char (such as full-width `＊` in NFKC) stays a literal.
+const normalize = (items, form) => {
+    const out = [];
+    let run = '';
+    const flush = () => {
+        for (const ch of run.normalize(form))
+            out.push(lit(ch));
+        run = '';
+    };
+    for (const it of items) {
+        if (it.t === 'lit') {
+            run += it.ch;
+            continue;
+        }
+        flush();
+        out.push(it.t === 'ext' ?
+            { ...it, alts: it.alts.map(a => normalize(a, form)) }
+            : it);
+    }
+    flush();
+    return out;
+};
+// the start node, and the number of node ids. Ids are dense, from 0
+// for the match node.
+const compile = (items, nocase) => {
+    let id = 1;
+    const split = (out) => ({ t: 'split', id: id++, out });
+    const seq = (items, next) => items.reduceRight((next, it) => item(it, next), next);
+    const item = (it, next) => {
+        switch (it.t) {
+            case 'lit':
+                const re = nocase ? foldRe(it.ch) : undefined;
+                return { t: 'lit', id: id++, ch: it.ch, re, next };
+            case 'any':
+            case 'star':
+                return { t: it.t, id: id++, next };
+            case 'class':
+                return { t: 'class', id: id++, re: it.re, next };
+        }
+        const alts = (next) => it.alts.map(a => seq(a, next));
+        switch (it.type) {
+            case '@':
+                return split(alts(next));
+            case '?':
+                return split([next, ...alts(next)]);
+            case '!':
+                return { t: 'neg', id: id++, sub: split(alts(MATCH)), next };
+        }
+        // * and +, loop back after each match
+        const after = split([]);
+        const entry = split(alts(after));
+        after.out.push(next, entry);
+        return it.type === '*' ? after : entry;
+    };
+    const start = seq(items, MATCH);
+    return [start, id];
+};
+// one line per node, in the order that a walk from the start
+// reaches them. Edges point to node ids. The nodes of a negated
+// sub-pattern are indented under their negation.
+const show = (start) => {
+    const lines = [];
+    const seen = new Set();
+    const ref = (n) => (n.t === 'match' ? 'match' : String(n.id));
+    const walk = (n, indent) => {
+        if (n.t === 'match' || seen.has(n))
+            return;
+        seen.add(n);
+        const line = (desc) => lines.push(`${indent}${n.id}: ${desc}`);
+        switch (n.t) {
+            case 'split':
+                line(`split -> ${n.out.map(ref).join(', ')}`);
+                for (const o of n.out)
+                    walk(o, indent);
+                return;
+            case 'neg':
+                line(`!(${ref(n.sub)}) -> ${ref(n.next)}`);
+                walk(n.sub, indent + '  ');
+                return walk(n.next, indent);
+            case 'lit':
+                line(`${JSON.stringify(n.ch)} -> ${ref(n.next)}`);
+                break;
+            case 'class':
+                line(`${n.re} -> ${ref(n.next)}`);
+                break;
+            default:
+                line(`${n.t === 'any' ? '?' : '*'} -> ${ref(n.next)}`);
+        }
+        walk(n.next, indent);
+    };
+    walk(start, '');
+    return [`start -> ${ref(start)}`, ...lines].join('\n');
+};
+// The threads at one position in the string. Each node thread is
+// only kept once, and runs with the same state are only kept once,
+// so that identical threads merge. The match node is not in
+// `threads`, because it can not step. It sets `match` instead.
+class State {
+    // set by the Sim, to mark the nodes that this state has
+    gen;
+    threads = [];
+    match = false;
+    runs = [];
+    // the sorted ids of the threads, with 0 for a match, once the
+    // state is done
+    ids = [];
+    constructor(gen) {
+        this.gen = gen;
+    }
+    // no threads, so nothing more can match
+    get dead() {
+        return !this.threads.length && !this.match && !this.runs.length;
+    }
+}
+// true if the two states hold the same threads
+const sameState = (a, b) => {
+    if (a.ids.length !== b.ids.length)
+        return false;
+    if (a.runs.length !== b.runs.length)
+        return false;
+    if (a.ids.some((id, i) => id !== b.ids[i]))
+        return false;
+    return a.runs.every(r => b.runs.some(o => o.neg === r.neg && sameState(o.state, r.state)));
+};
+const marks = (size) => ({
+    has: new Float64Array(size),
+    seen: new Float64Array(size),
+    gen: 0,
+});
+class Sim {
+    // `.` and `..` only match literal dots, even with `dot:true`
+    dots;
+    // the string starts with `.`, and `dot:true` is not set
+    dotStart;
+    #marks;
+    constructor(dots, dotStart, marks) {
+        this.dots = dots;
+        this.dotStart = dotStart;
+        this.#marks = marks;
+    }
+    state() {
+        return new State(++this.#marks.gen);
+    }
+    // sort the ids of a state, once it has all of its threads
+    done(state) {
+        state.ids = state.threads.map(n => n.id).sort((a, b) => a - b);
+        if (state.match)
+            state.ids.unshift(MATCH.id);
+        return state;
+    }
+    // true the first time that the state walks through the node, so
+    // that loops in the graph stop
+    #visit(state, node) {
+        const { seen } = this.#marks;
+        if (seen[node.id] === state.gen)
+            return false;
+        seen[node.id] = state.gen;
+        return true;
+    }
+    #addThread(state, node) {
+        const { has } = this.#marks;
+        if (has[node.id] === state.gen)
+            return false;
+        has[node.id] = state.gen;
+        state.threads.push(node);
+        return true;
+    }
+    // wildcards only match a leading dot if `dot:true`. In a negated
+    // sub-pattern, this does not apply, because the negation itself
+    // can not match a leading dot.
+    restricted(i, top) {
+        return top && (this.dots || (this.dotStart && i === 0));
+    }
+    add(state, node, i, top) {
+        switch (node.t) {
+            case 'split':
+                if (!this.#visit(state, node))
+                    return;
+                for (const o of node.out)
+                    this.add(state, o, i, top);
+                return;
+            case 'neg':
+                if (!this.#visit(state, node))
+                    return;
+                const sub = this.state();
+                this.add(sub, node.sub, i, false);
+                this.done(sub);
+                return this.addRun(state, { t: 'run', neg: node, state: sub }, i, top);
+            case 'star':
+                // a * can not start a dotfile, even if it matches nothing
+                if (this.restricted(i, top))
+                    return;
+                if (this.#addThread(state, node))
+                    this.add(state, node.next, i, top);
+                return;
+            case 'match':
+                state.match = true;
+                return;
+            default:
+                this.#addThread(state, node);
+        }
+    }
+    addRun(state, run, i, top) {
+        for (const r of state.runs) {
+            if (r.neg === run.neg && sameState(r.state, run.state))
+                return;
+        }
+        state.runs.push(run);
+        if (!run.state.match) {
+            this.add(state, run.neg.next, i, top);
+        }
+    }
+    // the threads after char `c`, at index `i`
+    step(state, c, i, top) {
+        const next = this.state();
+        for (const th of state.threads) {
+            switch (th.t) {
+                case 'lit':
+                    if (litMatch(th, c)) {
+                        this.add(next, th.next, i + 1, top);
+                    }
+                    break;
+                case 'any':
+                    if (!this.restricted(i, top))
+                        this.add(next, th.next, i + 1, top);
+                    break;
+                case 'class':
+                    if (!this.restricted(i, top) && th.re.test(c)) {
+                        this.add(next, th.next, i + 1, top);
+                    }
+                    break;
+                case 'star':
+                    if (!this.restricted(i, top))
+                        this.add(next, th, i + 1, top);
+            }
+        }
+        if (!this.restricted(i, top)) {
+            for (const run of state.runs) {
+                // a sub-pattern with no threads can not match again, so the
+                // run stays the same
+                if (run.state.dead) {
+                    this.addRun(next, run, i + 1, top);
+                    continue;
+                }
+                const sub = this.step(run.state, c, i, false);
+                this.addRun(next, { t: 'run', neg: run.neg, state: sub }, i + 1, top);
+            }
+        }
+        return this.done(next);
+    }
+}
+// A canonical key for the threads in a state. States with the same
+// key hold the same threads, so they match the same strings.
+const stateKey = (state) => {
+    const ids = state.ids.join();
+    if (!state.runs.length)
+        return ids;
+    const runs = state.runs.map(r => `${r.neg.id}(${stateKey(r.state)})`);
+    return `${ids}|${runs.sort().join('|')}`;
+};
+// The cache can hold about this many chars of state keys and
+// transitions. When it is full, it is cleared, so that a pattern
+// can not use an unbounded amount of memory.
+const DFA_BUDGET = 1 << 18;
+// A cache of the states that the simulation reaches, built as the
+// matcher is used. Each char of a string is then one Map lookup,
+// once the states that it leads to are known.
+//
+// The dot rules only restrict the first char of a dotfile (strings
+// that are only `.` or `..` do not use the cache). So a dotfile
+// starts at its own state, which takes its first step with the
+// restriction, and every other state takes steps without it.
+class Dfa {
+    #start;
+    #states = new Map();
+    #size = 0;
+    #plain;
+    #dotStart;
+    #sim;
+    #dotSim;
+    constructor(start, marks) {
+        this.#start = start;
+        this.#sim = new Sim(false, false, marks);
+        this.#dotSim = new Sim(false, true, marks);
+    }
+    #make(state) {
+        return {
+            state,
+            match: state.match,
+            dead: state.dead,
+            next: new Map(),
+        };
+    }
+    #intern(state) {
+        const key = stateKey(state);
+        const found = this.#states.get(key);
+        if (found)
+            return found;
+        if (this.#size > DFA_BUDGET)
+            this.#clear();
+        const d = this.#make(state);
+        this.#states.set(key, d);
+        this.#size += key.length + 1;
+        return d;
+    }
+    #clear() {
+        this.#states.clear();
+        this.#size = 0;
+        this.#plain = undefined;
+        this.#dotStart = undefined;
+    }
+    start(dotStart) {
+        if (dotStart) {
+            if (this.#dotStart)
+                return this.#dotStart;
+            const state = this.#dotSim.state();
+            this.#dotSim.add(state, this.#start, 0, true);
+            return (this.#dotStart = this.#make(this.#dotSim.done(state)));
+        }
+        if (this.#plain)
+            return this.#plain;
+        const state = this.#sim.state();
+        this.#sim.add(state, this.#start, 0, true);
+        return (this.#plain = this.#intern(this.#sim.done(state)));
+    }
+    // the next state, after a miss in `d.ascii`
+    next(d, c) {
+        const code = c.charCodeAt(0);
+        const found = code < 128 ? undefined : d.next.get(c);
+        if (found)
+            return found;
+        // the dotfile start is not in the cache, so it is never shared
+        const n = d === this.#dotStart ?
+            this.#intern(this.#dotSim.step(d.state, c, 0, true))
+            : this.#intern(this.#sim.step(d.state, c, 1, true));
+        if (code < 128) {
+            if (!d.ascii) {
+                d.ascii = new Array(128);
+                this.#size += 128;
+            }
+            d.ascii[code] = n;
+        }
+        else {
+            d.next.set(c, n);
+        }
+        this.#size++;
+        return n;
+    }
+}
+// the nodes in order, if the graph is a single chain
+const linear = (start) => {
+    const nodes = [];
+    for (let n = start; n.t !== 'match'; n = n.next) {
+        if (n.t === 'split' || n.t === 'neg')
+            return undefined;
+        nodes.push(n);
+    }
+    return nodes;
+};
+// Match a chain of nodes. Each node other than `*` matches exactly
+// one char, so on a failure it is enough to go back to the last `*`
+// and let it match one more char. This takes at most
+// nodes.length * chars.length steps.
+const testLinear = (nodes, chars, start, end) => {
+    let ni = 0;
+    let ci = start;
+    let starNi = -1;
+    let starCi = 0;
+    while (ci < end) {
+        const n = nodes[ni];
+        if (n?.t === 'star') {
+            starNi = ni++;
+            starCi = ci;
+            continue;
+        }
+        const c = chars[ci];
+        if (n &&
+            (n.t === 'any' ||
+                (n.t === 'lit' && litMatch(n, c)) ||
+                (n.t === 'class' && n.re.test(c)))) {
+            ni++;
+            ci++;
+            continue;
+        }
+        if (starNi === -1)
+            return false;
+        ni = starNi + 1;
+        ci = ++starCi;
+    }
+    while (nodes[ni]?.t === 'star')
+        ni++;
+    return ni === nodes.length;
+};
+// The least and most chars that the items can match. These are only
+// bounds: a negation can match a string of any length, so it counts
+// as 0 to Infinity.
+const lengths = (items) => {
+    let min = 0;
+    let max = 0;
+    for (const it of items) {
+        const [lo, hi] = itemLengths(it);
+        min += lo;
+        max += hi;
+    }
+    return [min, max];
+};
+const itemLengths = (it) => {
+    if (it.t === 'star')
+        return [0, Infinity];
+    if (it.t !== 'ext')
+        return [1, 1];
+    if (it.type === '!')
+        return [0, Infinity];
+    const alts = it.alts.map(lengths);
+    const min = Math.min(...alts.map(a => a[0]));
+    const max = Math.max(...alts.map(a => a[1]));
+    // a loop of alternatives that only match the empty string is empty
+    const loop = max === 0 ? 0 : Infinity;
+    return (it.type === '@' ? [min, max]
+        : it.type === '?' ? [0, max]
+            : it.type === '*' ? [0, loop]
+                : [min, loop]);
+};
+// true if the chars from `start` match the literals
+const hasAffix = (lits, chars, start) => {
+    for (let j = 0; j < lits.length; j++) {
+        if (!litMatch(lits[j], chars[start + j]))
+            return false;
+    }
+    return true;
+};
+// a `/`, or half of a surrogate pair
+const slashOrSurrogate = /[/\ud800-\udfff]/;
+const surrogate = /[\ud800-\udfff]/;
+// a string can be indexed by code point, unless it has surrogate
+// pairs
+const codePoints = (s) => surrogate.test(s) ? [...s] : s;
+const noSlash = (s) => {
+    if (s.includes('/')) {
+        throw new Error('can only match a single path portion, got: ' + s);
+    }
+};
+class Matcher {
+    pattern;
+    options;
+    #start;
+    // the number of node ids
+    #size;
+    #marks;
+    // the Sim for strings that are only `.` or `..`
+    #dotsSim;
+    // the string to compare, if the pattern has no magic. With
+    // `nocase:true`, the RegExp that folds case is made when it is
+    // first used.
+    #literal;
+    #literalFold = false;
+    #literalRe;
+    // the nodes between the prefix and suffix, if the graph is a
+    // single chain
+    #linear;
+    // the linear nodes are only `*` and `?`, so the length bounds and
+    // the prefix and suffix decide the match
+    #wild = false;
+    // the least and most chars that a match can have
+    #min = 0;
+    #max = Infinity;
+    // the literals that a match must start and end with. Each one
+    // matches exactly one char, and they are distinct items in the
+    // pattern, so a string that does not have them can not match.
+    #prefix = [];
+    #suffix = [];
+    // the prefix and suffix as strings, if they do not fold case
+    #prefixStr;
+    #suffixStr;
+    // there is a prefix or suffix to check
+    #affix = false;
+    #dfa;
+    #form;
+    constructor(pattern, options = {}) {
+        if (pattern.includes('/')) {
+            throw new Error('can only match a single path portion, got pattern: ' + pattern);
+        }
+        this.pattern = pattern;
+        this.options = options;
+        const { nocase = false, noext = false, normalize: n } = options;
+        this.#form = n === true ? 'NFC' : n || undefined;
+        // a pattern that is only an empty extglob is a literal string,
+        // except for `!()`, which matches any non-empty string
+        const literal = /^[?*+@]\(\)$/.test(pattern);
+        const toks = tokenize(pattern, nocase, noext || literal, this.#form, options.rangeMark);
+        let [items] = build(toks, pair(toks), 0, toks.length, true);
+        if (this.#form)
+            items = normalize(items, this.#form);
+        const [start, size] = compile(items, nocase);
+        this.#start = start;
+        this.#size = size;
+        if (items.every(it => it.t === 'lit')) {
+            this.#literal = items.map(it => it.ch).join('');
+            this.#literalFold = nocase;
+        }
+        else {
+            const lit = (it) => it.t !== 'lit' ? undefined
+                : nocase ? { ch: it.ch, re: foldRe(it.ch) }
+                    : { ch: it.ch };
+            for (const it of items) {
+                const l = lit(it);
+                if (!l)
+                    break;
+                this.#prefix.push(l);
+            }
+            for (let j = items.length - 1; j >= 0; j--) {
+                const l = lit(items[j]);
+                if (!l)
+                    break;
+                this.#suffix.unshift(l);
+            }
+            this.#affix = !!(this.#prefix.length || this.#suffix.length);
+            if (!nocase) {
+                this.#prefixStr = this.#prefix.map(l => l.ch).join('');
+                this.#suffixStr = this.#suffix.map(l => l.ch).join('');
+            }
+            this.#linear = linear(this.#start)?.slice(this.#prefix.length, -this.#suffix.length || undefined);
+            this.#wild = !!this.#linear?.every(n => n.t === 'star' || n.t === 'any');
+            const [min, max] = lengths(items);
+            this.#min = min;
+            this.#max = max;
+        }
+    }
+    test(s) {
+        // The `/` check uses the string as given, so with normalization it
+        // is a separate step. Otherwise, one scan finds both a `/` and the
+        // surrogate pairs that stop the string being indexed by code point.
+        if (this.#form) {
+            noSlash(s);
+            return this.#test(s.normalize(this.#form));
+        }
+        if (slashOrSurrogate.test(s)) {
+            noSlash(s);
+            return this.#test(s, [...s]);
+        }
+        return this.#test(s, s);
+    }
+    /**
+     * The same as {@link Matcher#test}, but the string is not checked
+     * for `/` chars, so the result for a string that has one is not
+     * defined. Only use it for a string that is known to be one path
+     * portion, such as a part of a path that was split on `/`. It can
+     * be faster, because some patterns do not need to look at each char
+     * of the string.
+     */
+    testUnchecked(s) {
+        return this.#test(this.#form ? s.normalize(this.#form) : s);
+    }
+    // Test a string that has no `/`. `chars` indexes it by code point.
+    // If it is not given, it is only found if a step needs it.
+    #test(s, chars) {
+        if (this.#literal !== undefined) {
+            return this.#literalFold ?
+                (this.#literalRe ??= newFoldRe(this.#literal)).test(s)
+                : s === this.#literal;
+        }
+        // the length check means that the prefix and suffix do not
+        // overlap. Without the chars, the length in code points is from
+        // half of the UTF-16 length (if each one is a surrogate pair) to
+        // all of it, which is often enough to know.
+        const min = this.#min;
+        const max = this.#max;
+        if (chars === undefined) {
+            const most = s.length;
+            const least = (most + 1) >> 1;
+            if (most < min || least > max)
+                return false;
+            if (least < min || most > max)
+                chars = codePoints(s);
+        }
+        if (chars !== undefined &&
+            (chars.length < min || chars.length > max)) {
+            return false;
+        }
+        const prefix = this.#prefix.length;
+        if (this.#affix) {
+            if (this.#prefixStr !== undefined && this.#suffixStr !== undefined) {
+                if (!s.startsWith(this.#prefixStr) ||
+                    !s.endsWith(this.#suffixStr)) {
+                    return false;
+                }
+            }
+            else {
+                chars ??= codePoints(s);
+                const end = chars.length - this.#suffix.length;
+                if (!hasAffix(this.#prefix, chars, 0) ||
+                    !hasAffix(this.#suffix, chars, end)) {
+                    return false;
+                }
+            }
+        }
+        const dotStart = !this.options.dot && s.startsWith('.');
+        if (this.#linear) {
+            // `.` and `..` only match literal dots, even with `dot:true`
+            if (s === '.' || s === '..')
+                return false;
+            // only a literal can match the leading dot. A `*` can not
+            // start a dotfile, even if it matches nothing.
+            if (dotStart && !prefix)
+                return false;
+            if (this.#wild)
+                return true;
+            chars ??= codePoints(s);
+            const end = chars.length - this.#suffix.length;
+            return testLinear(this.#linear, chars, prefix, end);
+        }
+        chars ??= codePoints(s);
+        if (s === '.' || s === '..') {
+            this.#marks ??= marks(this.#size);
+            const sim = (this.#dotsSim ??= new Sim(true, false, this.#marks));
+            const start = sim.state();
+            sim.add(start, this.#start, 0, true);
+            let state = sim.done(start);
+            for (let i = 0; i < chars.length; i++) {
+                state = sim.step(state, chars[i], i, true);
+            }
+            return state.match;
+        }
+        this.#marks ??= marks(this.#size);
+        const dfa = (this.#dfa ??= new Dfa(this.#start, this.#marks));
+        let d = dfa.start(dotStart);
+        // read char codes from the string, so that a one-char string is
+        // only made for a cache miss
+        const str = chars === s;
+        for (let i = 0; i < chars.length; i++) {
+            if (d.dead)
+                return false;
+            const code = str ? s.charCodeAt(i) : chars[i].charCodeAt(0);
+            d = d.ascii?.[code] ?? dfa.next(d, chars[i]);
+        }
+        return d.match;
+    }
+    /** a readable listing of the state machine */
+    toString() {
+        return show(this.#start);
+    }
+}
+//# sourceMappingURL=index.js.map
+;// ./node_modules/glob/node_modules/minimatch/dist/esm/assert-valid-pattern.js
+const MAX_PATTERN_LENGTH = 1024 * 64;
+const assertValidPattern = (pattern) => {
+    if (typeof pattern !== 'string') {
+        throw new TypeError('invalid pattern');
+    }
+    if (pattern.length > MAX_PATTERN_LENGTH) {
+        throw new TypeError('pattern is too long');
+    }
+};
+//# sourceMappingURL=assert-valid-pattern.js.map
+;// ./node_modules/glob/node_modules/minimatch/dist/esm/escape.js
+/**
+ * Escape all magic characters in a glob pattern.
+ *
+ * If the {@link MinimatchOptions.windowsPathsNoEscape}
+ * option is used, then characters are escaped by wrapping in `[]`, because
+ * a magic character wrapped in a character class can only be satisfied by
+ * that exact character.  In this mode, `\` is _not_ escaped, because it is
+ * not interpreted as a magic character, but instead as a path separator.
+ *
+ * If the {@link MinimatchOptions.magicalBraces} option is used,
+ * then braces (`{` and `}`) will be escaped.
+ *
+ * A leading `#` or `!` is escaped as well, so that the result is never a
+ * comment or a negated pattern. In `windowsPathsNoEscape` mode, a leading
+ * `!` is written as `@(!)`, because `[!` starts a negated class.
+ */
+const escape_escape = (s, { windowsPathsNoEscape = false, magicalBraces = false, } = {}) => {
+    // don't need to escape +@! because we escape the parens
+    // that make those magic, and escaping ! as [!] isn't valid,
+    // because [!]] is a valid glob class meaning not ']'.
+    // However, at the start of the pattern, '!' negates the pattern and
+    // '#' makes it a comment, so the first character is handled below.
+    const e = magicalBraces ?
+        windowsPathsNoEscape ? s.replace(/[?*()[\]{}]/g, '[$&]')
+            : s.replace(/[?*()[\]\\{}]/g, '\\$&')
+        : windowsPathsNoEscape ? s.replace(/[?*()[\]]/g, '[$&]')
+            : s.replace(/[?*()[\]\\]/g, '\\$&');
+    const c = e.charAt(0);
+    if (c === '#') {
+        return (windowsPathsNoEscape ? '[#]' : '\\#') + e.slice(1);
+    }
+    if (c === '!') {
+        // '[!]' can not be used, because '[!' starts a negated class, and
+        // '\' is a path separator in windowsPathsNoEscape mode. '@(!)'
+        // matches only '!'. If extglobs are disabled with `noext`, it
+        // matches nothing, rather than everything.
+        return (windowsPathsNoEscape ? '@(!)' : '\\!') + e.slice(1);
+    }
+    return e;
+};
+//# sourceMappingURL=escape.js.map
+;// ./node_modules/glob/node_modules/minimatch/dist/esm/unescape.js
 /**
  * Un-escape a string that has been escaped with {@link escape}.
  *
@@ -57708,983 +59250,241 @@ const parseClass = (glob, position) => {
  * unescaped.
  */
 const unescape_unescape = (s, { windowsPathsNoEscape = false, magicalBraces = true, } = {}) => {
+    // escape() writes a leading '!' as '@(!)' in windowsPathsNoEscape mode
+    if (windowsPathsNoEscape && s.startsWith('@(!)')) {
+        return ('!' + unescape_unescape(s.slice(4), { windowsPathsNoEscape, magicalBraces }));
+    }
+    // Skip backslash escapes while finding bracket escapes, without
+    // consuming the character before a bracket (which may close the
+    // previous escape).
     if (magicalBraces) {
         return windowsPathsNoEscape ?
             s.replace(/\[([^/\\])\]/g, '$1')
             : s
-                .replace(/((?!\\).|^)\[([^/\\])\]/g, '$1$2')
+                .replace(/\\.|\[([^/\\])\]/g, (match, value) => value ?? match)
                 .replace(/\\([^/])/g, '$1');
     }
     return windowsPathsNoEscape ?
         s.replace(/\[([^/\\{}])\]/g, '$1')
         : s
-            .replace(/((?!\\).|^)\[([^/\\{}])\]/g, '$1$2')
+            .replace(/\\.|\[([^/\\{}])\]/g, (match, value) => value ?? match)
             .replace(/\\([^/{}])/g, '$1');
 };
 //# sourceMappingURL=unescape.js.map
-;// CONCATENATED MODULE: ./node_modules/minimatch/dist/esm/ast.js
-// parse a single path portion
-var _a;
-
-
-const types = new Set(['!', '?', '+', '*', '@']);
-const isExtglobType = (c) => types.has(c);
-const isExtglobAST = (c) => isExtglobType(c.type);
-// Map of which extglob types can adopt the children of a nested extglob
-//
-// anything but ! can adopt a matching type:
-// +(a|+(b|c)|d) => +(a|b|c|d)
-// *(a|*(b|c)|d) => *(a|b|c|d)
-// @(a|@(b|c)|d) => @(a|b|c|d)
-// ?(a|?(b|c)|d) => ?(a|b|c|d)
-//
-// * can adopt anything, because 0 or repetition is allowed
-// *(a|?(b|c)|d) => *(a|b|c|d)
-// *(a|+(b|c)|d) => *(a|b|c|d)
-// *(a|@(b|c)|d) => *(a|b|c|d)
-//
-// + can adopt @, because 1 or repetition is allowed
-// +(a|@(b|c)|d) => +(a|b|c|d)
-//
-// + and @ CANNOT adopt *, because 0 would be allowed
-// +(a|*(b|c)|d) => would match "", on *(b|c)
-// @(a|*(b|c)|d) => would match "", on *(b|c)
-//
-// + and @ CANNOT adopt ?, because 0 would be allowed
-// +(a|?(b|c)|d) => would match "", on ?(b|c)
-// @(a|?(b|c)|d) => would match "", on ?(b|c)
-//
-// ? can adopt @, because 0 or 1 is allowed
-// ?(a|@(b|c)|d) => ?(a|b|c|d)
-//
-// ? and @ CANNOT adopt * or +, because >1 would be allowed
-// ?(a|*(b|c)|d) => would match bbb on *(b|c)
-// @(a|*(b|c)|d) => would match bbb on *(b|c)
-// ?(a|+(b|c)|d) => would match bbb on +(b|c)
-// @(a|+(b|c)|d) => would match bbb on +(b|c)
-//
-// ! CANNOT adopt ! (nothing else can either)
-// !(a|!(b|c)|d) => !(a|b|c|d) would fail to match on b (not not b|c)
-//
-// ! can adopt @
-// !(a|@(b|c)|d) => !(a|b|c|d)
-//
-// ! CANNOT adopt *
-// !(a|*(b|c)|d) => !(a|b|c|d) would match on bbb, not allowed
-//
-// ! CANNOT adopt +
-// !(a|+(b|c)|d) => !(a|b|c|d) would match on bbb, not allowed
-//
-// ! CANNOT adopt ?
-// x!(a|?(b|c)|d) => x!(a|b|c|d) would fail to match "x"
-const adoptionMap = new Map([
-    ['!', ['@']],
-    ['?', ['?', '@']],
-    ['@', ['@']],
-    ['*', ['*', '+', '?', '@']],
-    ['+', ['+', '@']],
-]);
-// nested extglobs that can be adopted in, but with the addition of
-// a blank '' element.
-const adoptionWithSpaceMap = new Map([
-    ['!', ['?']],
-    ['@', ['?']],
-    ['+', ['?', '*']],
-]);
-// union of the previous two maps
-const adoptionAnyMap = new Map([
-    ['!', ['?', '@']],
-    ['?', ['?', '@']],
-    ['@', ['?', '@']],
-    ['*', ['*', '+', '?', '@']],
-    ['+', ['+', '@', '?', '*']],
-]);
-// Extglobs that can take over their parent if they are the only child
-// the key is parent, value maps child to resulting extglob parent type
-// '@' is omitted because it's a special case. An `@` extglob with a single
-// member can always be usurped by that subpattern.
-const usurpMap = new Map([
-    ['!', new Map([['!', '@']])],
-    [
-        '?',
-        new Map([
-            ['*', '*'],
-            ['+', '*'],
-        ]),
-    ],
-    [
-        '@',
-        new Map([
-            ['!', '!'],
-            ['?', '?'],
-            ['@', '@'],
-            ['*', '*'],
-            ['+', '+'],
-        ]),
-    ],
-    [
-        '+',
-        new Map([
-            ['?', '*'],
-            ['*', '*'],
-        ]),
-    ],
-]);
-// Patterns that get prepended to bind to the start of either the
-// entire string, or just a single path portion, to prevent dots
-// and/or traversal patterns, when needed.
-// Exts don't need the ^ or / bit, because the root binds that already.
-const startNoTraversal = '(?!(?:^|/)\\.\\.?(?:$|/))';
-const startNoDot = '(?!\\.)';
-// characters that indicate a start of pattern needs the "no dots" bit,
-// because a dot *might* be matched. ( is not in the list, because in
-// the case of a child extglob, it will handle the prevention itself.
-const addPatternStart = new Set(['[', '.']);
-// cases where traversal is A-OK, no dot prevention needed
-const justDots = new Set(['..', '.']);
-const reSpecials = new Set('().*{}+?[]^$\\!');
-const regExpEscape = (s) => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
-// any single thing other than /
-const qmark = '[^/]';
-// * => any number of characters
-const star = qmark + '*?';
-// use + when we need to ensure that *something* matches, because the * is
-// the only thing in the path portion.
-const starNoEmpty = qmark + '+?';
-// remove the \ chars that we added if we end up doing a nonmagic compare
-// const deslash = (s: string) => s.replace(/\\(.)/g, '$1')
-let ID = 0;
-class AST {
-    type;
-    #root;
-    #hasMagic;
-    #uflag = false;
-    #parts = [];
-    #parent;
-    #parentIndex;
-    #negs;
-    #filledNegs = false;
-    #options;
-    #toString;
-    // set to true if it's an extglob with no children
-    // (which really means one child of '')
-    #emptyExt = false;
-    id = ++ID;
-    get depth() {
-        return (this.#parent?.depth ?? -1) + 1;
-    }
-    [Symbol.for('nodejs.util.inspect.custom')]() {
-        return {
-            '@@type': 'AST',
-            id: this.id,
-            type: this.type,
-            root: this.#root.id,
-            parent: this.#parent?.id,
-            depth: this.depth,
-            partsLength: this.#parts.length,
-            parts: this.#parts,
-        };
-    }
-    constructor(type, parent, options = {}) {
-        this.type = type;
-        // extglobs are inherently magical
-        if (type)
-            this.#hasMagic = true;
-        this.#parent = parent;
-        this.#root = this.#parent ? this.#parent.#root : this;
-        this.#options = this.#root === this ? options : this.#root.#options;
-        this.#negs = this.#root === this ? [] : this.#root.#negs;
-        if (type === '!' && !this.#root.#filledNegs)
-            this.#negs.push(this);
-        this.#parentIndex = this.#parent ? this.#parent.#parts.length : 0;
-    }
-    get hasMagic() {
-        /* c8 ignore start */
-        if (this.#hasMagic !== undefined)
-            return this.#hasMagic;
-        /* c8 ignore stop */
-        for (const p of this.#parts) {
-            if (typeof p === 'string')
-                continue;
-            if (p.type || p.hasMagic)
-                return (this.#hasMagic = true);
-        }
-        // note: will be undefined until we generate the regexp src and find out
-        return this.#hasMagic;
-    }
-    // reconstructs the pattern
-    toString() {
-        return (this.#toString !== undefined ? this.#toString
-            : !this.type ?
-                (this.#toString = this.#parts.map(p => String(p)).join(''))
-                : (this.#toString =
-                    this.type +
-                        '(' +
-                        this.#parts.map(p => String(p)).join('|') +
-                        ')'));
-    }
-    #fillNegs() {
-        /* c8 ignore start */
-        if (this !== this.#root)
-            throw new Error('should only call on root');
-        if (this.#filledNegs)
-            return this;
-        /* c8 ignore stop */
-        // call toString() once to fill this out
-        this.toString();
-        this.#filledNegs = true;
-        let n;
-        while ((n = this.#negs.pop())) {
-            if (n.type !== '!')
-                continue;
-            // walk up the tree, appending everthing that comes AFTER parentIndex
-            let p = n;
-            let pp = p.#parent;
-            while (pp) {
-                for (let i = p.#parentIndex + 1; !pp.type && i < pp.#parts.length; i++) {
-                    for (const part of n.#parts) {
-                        /* c8 ignore start */
-                        if (typeof part === 'string') {
-                            throw new Error('string part in extglob AST??');
-                        }
-                        /* c8 ignore stop */
-                        part.copyIn(pp.#parts[i]);
-                    }
-                }
-                p = pp;
-                pp = p.#parent;
-            }
-        }
-        return this;
-    }
-    push(...parts) {
-        for (const p of parts) {
-            if (p === '')
-                continue;
-            /* c8 ignore start */
-            if (typeof p !== 'string' &&
-                !(p instanceof _a && p.#parent === this)) {
-                throw new Error('invalid part: ' + p);
-            }
-            /* c8 ignore stop */
-            this.#parts.push(p);
-        }
-    }
-    toJSON() {
-        const ret = this.type === null ?
-            this.#parts
-                .slice()
-                .map(p => (typeof p === 'string' ? p : p.toJSON()))
-            : [this.type, ...this.#parts.map(p => p.toJSON())];
-        if (this.isStart() && !this.type)
-            ret.unshift([]);
-        if (this.isEnd() &&
-            (this === this.#root ||
-                (this.#root.#filledNegs && this.#parent?.type === '!'))) {
-            ret.push({});
-        }
-        return ret;
-    }
-    isStart() {
-        if (this.#root === this)
-            return true;
-        // if (this.type) return !!this.#parent?.isStart()
-        if (!this.#parent?.isStart())
-            return false;
-        if (this.#parentIndex === 0)
-            return true;
-        // if everything AHEAD of this is a negation, then it's still the "start"
-        const p = this.#parent;
-        for (let i = 0; i < this.#parentIndex; i++) {
-            const pp = p.#parts[i];
-            if (!(pp instanceof _a && pp.type === '!')) {
-                return false;
-            }
-        }
-        return true;
-    }
-    isEnd() {
-        if (this.#root === this)
-            return true;
-        if (this.#parent?.type === '!')
-            return true;
-        if (!this.#parent?.isEnd())
-            return false;
-        if (!this.type)
-            return this.#parent?.isEnd();
-        // if not root, it'll always have a parent
-        /* c8 ignore start */
-        const pl = this.#parent ? this.#parent.#parts.length : 0;
-        /* c8 ignore stop */
-        return this.#parentIndex === pl - 1;
-    }
-    copyIn(part) {
-        if (typeof part === 'string')
-            this.push(part);
-        else
-            this.push(part.clone(this));
-    }
-    clone(parent) {
-        const c = new _a(this.type, parent);
-        for (const p of this.#parts) {
-            c.copyIn(p);
-        }
-        return c;
-    }
-    static #parseAST(str, ast, pos, opt, extDepth) {
-        const maxDepth = opt.maxExtglobRecursion ?? 2;
-        let escaping = false;
-        let inBrace = false;
-        let braceStart = -1;
-        let braceNeg = false;
-        if (ast.type === null) {
-            // outside of a extglob, append until we find a start
-            let i = pos;
-            let acc = '';
-            while (i < str.length) {
-                const c = str.charAt(i++);
-                // still accumulate escapes at this point, but we do ignore
-                // starts that are escaped
-                if (escaping || c === '\\') {
-                    escaping = !escaping;
-                    acc += c;
-                    continue;
-                }
-                if (inBrace) {
-                    if (i === braceStart + 1) {
-                        if (c === '^' || c === '!') {
-                            braceNeg = true;
-                        }
-                    }
-                    else if (c === ']' && !(i === braceStart + 2 && braceNeg)) {
-                        inBrace = false;
-                    }
-                    acc += c;
-                    continue;
-                }
-                else if (c === '[') {
-                    inBrace = true;
-                    braceStart = i;
-                    braceNeg = false;
-                    acc += c;
-                    continue;
-                }
-                // we don't have to check for adoption here, because that's
-                // done at the other recursion point.
-                const doRecurse = !opt.noext &&
-                    isExtglobType(c) &&
-                    str.charAt(i) === '(' &&
-                    extDepth <= maxDepth;
-                if (doRecurse) {
-                    ast.push(acc);
-                    acc = '';
-                    const ext = new _a(c, ast);
-                    i = _a.#parseAST(str, ext, i, opt, extDepth + 1);
-                    ast.push(ext);
-                    continue;
-                }
-                acc += c;
-            }
-            ast.push(acc);
-            return i;
-        }
-        // some kind of extglob, pos is at the (
-        // find the next | or )
-        let i = pos + 1;
-        let part = new _a(null, ast);
-        const parts = [];
-        let acc = '';
-        while (i < str.length) {
-            const c = str.charAt(i++);
-            // still accumulate escapes at this point, but we do ignore
-            // starts that are escaped
-            if (escaping || c === '\\') {
-                escaping = !escaping;
-                acc += c;
-                continue;
-            }
-            if (inBrace) {
-                if (i === braceStart + 1) {
-                    if (c === '^' || c === '!') {
-                        braceNeg = true;
-                    }
-                }
-                else if (c === ']' && !(i === braceStart + 2 && braceNeg)) {
-                    inBrace = false;
-                }
-                acc += c;
-                continue;
-            }
-            else if (c === '[') {
-                inBrace = true;
-                braceStart = i;
-                braceNeg = false;
-                acc += c;
-                continue;
-            }
-            const doRecurse = !opt.noext &&
-                isExtglobType(c) &&
-                str.charAt(i) === '(' &&
-                /* c8 ignore start - the maxDepth is sufficient here */
-                (extDepth <= maxDepth || (ast && ast.#canAdoptType(c)));
-            /* c8 ignore stop */
-            if (doRecurse) {
-                const depthAdd = ast && ast.#canAdoptType(c) ? 0 : 1;
-                part.push(acc);
-                acc = '';
-                const ext = new _a(c, part);
-                part.push(ext);
-                i = _a.#parseAST(str, ext, i, opt, extDepth + depthAdd);
-                continue;
-            }
-            if (c === '|') {
-                part.push(acc);
-                acc = '';
-                parts.push(part);
-                part = new _a(null, ast);
-                continue;
-            }
-            if (c === ')') {
-                if (acc === '' && ast.#parts.length === 0) {
-                    ast.#emptyExt = true;
-                }
-                part.push(acc);
-                acc = '';
-                ast.push(...parts, part);
-                return i;
-            }
-            acc += c;
-        }
-        // unfinished extglob
-        // if we got here, it was a malformed extglob! not an extglob, but
-        // maybe something else in there.
-        ast.type = null;
-        ast.#hasMagic = undefined;
-        ast.#parts = [str.substring(pos - 1)];
-        return i;
-    }
-    #canAdoptWithSpace(child) {
-        return this.#canAdopt(child, adoptionWithSpaceMap);
-    }
-    #canAdopt(child, map = adoptionMap) {
-        if (!child ||
-            typeof child !== 'object' ||
-            child.type !== null ||
-            child.#parts.length !== 1 ||
-            this.type === null) {
-            return false;
-        }
-        const gc = child.#parts[0];
-        if (!gc || typeof gc !== 'object' || gc.type === null) {
-            return false;
-        }
-        return this.#canAdoptType(gc.type, map);
-    }
-    #canAdoptType(c, map = adoptionAnyMap) {
-        return !!map.get(this.type)?.includes(c);
-    }
-    #adoptWithSpace(child, index) {
-        const gc = child.#parts[0];
-        const blank = new _a(null, gc, this.options);
-        blank.#parts.push('');
-        gc.push(blank);
-        this.#adopt(child, index);
-    }
-    #adopt(child, index) {
-        const gc = child.#parts[0];
-        this.#parts.splice(index, 1, ...gc.#parts);
-        for (const p of gc.#parts) {
-            if (typeof p === 'object')
-                p.#parent = this;
-        }
-        this.#toString = undefined;
-    }
-    #canUsurpType(c) {
-        const m = usurpMap.get(this.type);
-        return !!m?.has(c);
-    }
-    #canUsurp(child) {
-        if (!child ||
-            typeof child !== 'object' ||
-            child.type !== null ||
-            child.#parts.length !== 1 ||
-            this.type === null ||
-            this.#parts.length !== 1) {
-            return false;
-        }
-        const gc = child.#parts[0];
-        if (!gc || typeof gc !== 'object' || gc.type === null) {
-            return false;
-        }
-        return this.#canUsurpType(gc.type);
-    }
-    #usurp(child) {
-        const m = usurpMap.get(this.type);
-        const gc = child.#parts[0];
-        const nt = m?.get(gc.type);
-        /* c8 ignore start - impossible */
-        if (!nt)
-            return false;
-        /* c8 ignore stop */
-        this.#parts = gc.#parts;
-        for (const p of this.#parts) {
-            if (typeof p === 'object') {
-                p.#parent = this;
-            }
-        }
-        this.type = nt;
-        this.#toString = undefined;
-        this.#emptyExt = false;
-    }
-    static fromGlob(pattern, options = {}) {
-        const ast = new _a(null, undefined, options);
-        _a.#parseAST(pattern, ast, 0, options, 0);
-        return ast;
-    }
-    // returns the regular expression if there's magic, or the unescaped
-    // string if not.
-    toMMPattern() {
-        // should only be called on root
-        /* c8 ignore start */
-        if (this !== this.#root)
-            return this.#root.toMMPattern();
-        /* c8 ignore stop */
-        const glob = this.toString();
-        const [re, body, hasMagic, uflag] = this.toRegExpSource();
-        // if we're in nocase mode, and not nocaseMagicOnly, then we do
-        // still need a regular expression if we have to case-insensitively
-        // match capital/lowercase characters.
-        const anyMagic = hasMagic ||
-            this.#hasMagic ||
-            (this.#options.nocase &&
-                !this.#options.nocaseMagicOnly &&
-                glob.toUpperCase() !== glob.toLowerCase());
-        if (!anyMagic) {
-            return body;
-        }
-        const flags = (this.#options.nocase ? 'i' : '') + (uflag ? 'u' : '');
-        return Object.assign(new RegExp(`^${re}$`, flags), {
-            _src: re,
-            _glob: glob,
-        });
-    }
-    get options() {
-        return this.#options;
-    }
-    // returns the string match, the regexp source, whether there's magic
-    // in the regexp (so a regular expression is required) and whether or
-    // not the uflag is needed for the regular expression (for posix classes)
-    // TODO: instead of injecting the start/end at this point, just return
-    // the BODY of the regexp, along with the start/end portions suitable
-    // for binding the start/end in either a joined full-path makeRe context
-    // (where we bind to (^|/), or a standalone matchPart context (where
-    // we bind to ^, and not /).  Otherwise slashes get duped!
-    //
-    // In part-matching mode, the start is:
-    // - if not isStart: nothing
-    // - if traversal possible, but not allowed: ^(?!\.\.?$)
-    // - if dots allowed or not possible: ^
-    // - if dots possible and not allowed: ^(?!\.)
-    // end is:
-    // - if not isEnd(): nothing
-    // - else: $
-    //
-    // In full-path matching mode, we put the slash at the START of the
-    // pattern, so start is:
-    // - if first pattern: same as part-matching mode
-    // - if not isStart(): nothing
-    // - if traversal possible, but not allowed: /(?!\.\.?(?:$|/))
-    // - if dots allowed or not possible: /
-    // - if dots possible and not allowed: /(?!\.)
-    // end is:
-    // - if last pattern, same as part-matching mode
-    // - else nothing
-    //
-    // Always put the (?:$|/) on negated tails, though, because that has to be
-    // there to bind the end of the negated pattern portion, and it's easier to
-    // just stick it in now rather than try to inject it later in the middle of
-    // the pattern.
-    //
-    // We can just always return the same end, and leave it up to the caller
-    // to know whether it's going to be used joined or in parts.
-    // And, if the start is adjusted slightly, can do the same there:
-    // - if not isStart: nothing
-    // - if traversal possible, but not allowed: (?:/|^)(?!\.\.?$)
-    // - if dots allowed or not possible: (?:/|^)
-    // - if dots possible and not allowed: (?:/|^)(?!\.)
-    //
-    // But it's better to have a simpler binding without a conditional, for
-    // performance, so probably better to return both start options.
-    //
-    // Then the caller just ignores the end if it's not the first pattern,
-    // and the start always gets applied.
-    //
-    // But that's always going to be $ if it's the ending pattern, or nothing,
-    // so the caller can just attach $ at the end of the pattern when building.
-    //
-    // So the todo is:
-    // - better detect what kind of start is needed
-    // - return both flavors of starting pattern
-    // - attach $ at the end of the pattern when creating the actual RegExp
-    //
-    // Ah, but wait, no, that all only applies to the root when the first pattern
-    // is not an extglob. If the first pattern IS an extglob, then we need all
-    // that dot prevention biz to live in the extglob portions, because eg
-    // +(*|.x*) can match .xy but not .yx.
-    //
-    // So, return the two flavors if it's #root and the first child is not an
-    // AST, otherwise leave it to the child AST to handle it, and there,
-    // use the (?:^|/) style of start binding.
-    //
-    // Even simplified further:
-    // - Since the start for a join is eg /(?!\.) and the start for a part
-    // is ^(?!\.), we can just prepend (?!\.) to the pattern (either root
-    // or start or whatever) and prepend ^ or / at the Regexp construction.
-    toRegExpSource(allowDot) {
-        const dot = allowDot ?? !!this.#options.dot;
-        if (this.#root === this) {
-            this.#flatten();
-            this.#fillNegs();
-        }
-        if (!isExtglobAST(this)) {
-            const noEmpty = this.isStart() &&
-                this.isEnd() &&
-                !this.#parts.some(s => typeof s !== 'string');
-            const src = this.#parts
-                .map(p => {
-                const [re, _, hasMagic, uflag] = typeof p === 'string' ?
-                    _a.#parseGlob(p, this.#hasMagic, noEmpty)
-                    : p.toRegExpSource(allowDot);
-                this.#hasMagic = this.#hasMagic || hasMagic;
-                this.#uflag = this.#uflag || uflag;
-                return re;
-            })
-                .join('');
-            let start = '';
-            if (this.isStart()) {
-                if (typeof this.#parts[0] === 'string') {
-                    // this is the string that will match the start of the pattern,
-                    // so we need to protect against dots and such.
-                    // '.' and '..' cannot match unless the pattern is that exactly,
-                    // even if it starts with . or dot:true is set.
-                    const dotTravAllowed = this.#parts.length === 1 && justDots.has(this.#parts[0]);
-                    if (!dotTravAllowed) {
-                        const aps = addPatternStart;
-                        // check if we have a possibility of matching . or ..,
-                        // and prevent that.
-                        const needNoTrav = 
-                        // dots are allowed, and the pattern starts with [ or .
-                        (dot && aps.has(src.charAt(0))) ||
-                            // the pattern starts with \., and then [ or .
-                            (src.startsWith('\\.') && aps.has(src.charAt(2))) ||
-                            // the pattern starts with \.\., and then [ or .
-                            (src.startsWith('\\.\\.') && aps.has(src.charAt(4)));
-                        // no need to prevent dots if it can't match a dot, or if a
-                        // sub-pattern will be preventing it anyway.
-                        const needNoDot = !dot && !allowDot && aps.has(src.charAt(0));
-                        start =
-                            needNoTrav ? startNoTraversal
-                                : needNoDot ? startNoDot
-                                    : '';
-                    }
-                }
-            }
-            // append the "end of path portion" pattern to negation tails
-            let end = '';
-            if (this.isEnd() &&
-                this.#root.#filledNegs &&
-                this.#parent?.type === '!') {
-                end = '(?:$|\\/)';
-            }
-            const final = start + src + end;
-            return [
-                final,
-                unescape_unescape(src),
-                (this.#hasMagic = !!this.#hasMagic),
-                this.#uflag,
-            ];
-        }
-        // We need to calculate the body *twice* if it's a repeat pattern
-        // at the start, once in nodot mode, then again in dot mode, so a
-        // pattern like *(?) can match 'x.y'
-        const repeated = this.type === '*' || this.type === '+';
-        // some kind of extglob
-        const start = this.type === '!' ? '(?:(?!(?:' : '(?:';
-        let body = this.#partsToRegExp(dot);
-        if (this.isStart() && this.isEnd() && !body && this.type !== '!') {
-            // invalid extglob, has to at least be *something* present, if it's
-            // the entire path portion.
-            const s = this.toString();
-            const me = this;
-            me.#parts = [s];
-            me.type = null;
-            me.#hasMagic = undefined;
-            return [s, unescape_unescape(this.toString()), false, false];
-        }
-        let bodyDotAllowed = !repeated || allowDot || dot || !startNoDot ?
-            ''
-            : this.#partsToRegExp(true);
-        if (bodyDotAllowed === body) {
-            bodyDotAllowed = '';
-        }
-        if (bodyDotAllowed) {
-            body = `(?:${body})(?:${bodyDotAllowed})*?`;
-        }
-        // an empty !() is exactly equivalent to a starNoEmpty
-        let final = '';
-        if (this.type === '!' && this.#emptyExt) {
-            final = (this.isStart() && !dot ? startNoDot : '') + starNoEmpty;
-        }
-        else {
-            const close = this.type === '!' ?
-                // !() must match something,but !(x) can match ''
-                '))' +
-                    (this.isStart() && !dot && !allowDot ? startNoDot : '') +
-                    star +
-                    ')'
-                : this.type === '@' ? ')'
-                    : this.type === '?' ? ')?'
-                        : this.type === '+' && bodyDotAllowed ? ')'
-                            : this.type === '*' && bodyDotAllowed ? `)?`
-                                : `)${this.type}`;
-            final = start + body + close;
-        }
-        return [
-            final,
-            unescape_unescape(body),
-            (this.#hasMagic = !!this.#hasMagic),
-            this.#uflag,
-        ];
-    }
-    #flatten() {
-        if (!isExtglobAST(this)) {
-            for (const p of this.#parts) {
-                if (typeof p === 'object') {
-                    p.#flatten();
-                }
-            }
-        }
-        else {
-            // do up to 10 passes to flatten as much as possible
-            let iterations = 0;
-            let done = false;
-            do {
-                done = true;
-                for (let i = 0; i < this.#parts.length; i++) {
-                    const c = this.#parts[i];
-                    if (typeof c === 'object') {
-                        c.#flatten();
-                        if (this.#canAdopt(c)) {
-                            done = false;
-                            this.#adopt(c, i);
-                        }
-                        else if (this.#canAdoptWithSpace(c)) {
-                            done = false;
-                            this.#adoptWithSpace(c, i);
-                        }
-                        else if (this.#canUsurp(c)) {
-                            done = false;
-                            this.#usurp(c);
-                        }
-                    }
-                }
-            } while (!done && ++iterations < 10);
-        }
-        this.#toString = undefined;
-    }
-    #partsToRegExp(dot) {
-        return this.#parts
-            .map(p => {
-            // extglob ASTs should only contain parent ASTs
-            /* c8 ignore start */
-            if (typeof p === 'string') {
-                throw new Error('string type in extglob ast??');
-            }
-            /* c8 ignore stop */
-            // can ignore hasMagic, because extglobs are already always magic
-            const [re, _, _hasMagic, uflag] = p.toRegExpSource(dot);
-            this.#uflag = this.#uflag || uflag;
-            return re;
-        })
-            .filter(p => !(this.isStart() && this.isEnd()) || !!p)
-            .join('|');
-    }
-    static #parseGlob(glob, hasMagic, noEmpty = false) {
-        let escaping = false;
-        let re = '';
-        let uflag = false;
-        // multiple stars that aren't globstars coalesce into one *
-        let inStar = false;
-        for (let i = 0; i < glob.length; i++) {
-            const c = glob.charAt(i);
-            if (escaping) {
-                escaping = false;
-                re += (reSpecials.has(c) ? '\\' : '') + c;
-                continue;
-            }
-            if (c === '*') {
-                if (inStar)
-                    continue;
-                inStar = true;
-                re += noEmpty && /^[*]+$/.test(glob) ? starNoEmpty : star;
-                hasMagic = true;
-                continue;
-            }
-            else {
-                inStar = false;
-            }
-            if (c === '\\') {
-                if (i === glob.length - 1) {
-                    re += '\\\\';
-                }
-                else {
-                    escaping = true;
-                }
-                continue;
-            }
-            if (c === '[') {
-                const [src, needUflag, consumed, magic] = parseClass(glob, i);
-                if (consumed) {
-                    re += src;
-                    uflag = uflag || needUflag;
-                    i += consumed - 1;
-                    hasMagic = hasMagic || magic;
-                    continue;
-                }
-            }
-            if (c === '?') {
-                re += qmark;
-                hasMagic = true;
-                continue;
-            }
-            re += regExpEscape(c);
-        }
-        return [re, unescape_unescape(glob), !!hasMagic, uflag];
-    }
-}
-_a = AST;
-//# sourceMappingURL=ast.js.map
-;// CONCATENATED MODULE: ./node_modules/minimatch/dist/esm/escape.js
-/**
- * Escape all magic characters in a glob pattern.
- *
- * If the {@link MinimatchOptions.windowsPathsNoEscape}
- * option is used, then characters are escaped by wrapping in `[]`, because
- * a magic character wrapped in a character class can only be satisfied by
- * that exact character.  In this mode, `\` is _not_ escaped, because it is
- * not interpreted as a magic character, but instead as a path separator.
- *
- * If the {@link MinimatchOptions.magicalBraces} option is used,
- * then braces (`{` and `}`) will be escaped.
- */
-const escape_escape = (s, { windowsPathsNoEscape = false, magicalBraces = false, } = {}) => {
-    // don't need to escape +@! because we escape the parens
-    // that make those magic, and escaping ! as [!] isn't valid,
-    // because [!]] is a valid glob class meaning not ']'.
-    if (magicalBraces) {
-        return windowsPathsNoEscape ?
-            s.replace(/[?*()[\]{}]/g, '[$&]')
-            : s.replace(/[?*()[\]\\{}]/g, '\\$&');
-    }
-    return windowsPathsNoEscape ?
-        s.replace(/[?*()[\]]/g, '[$&]')
-        : s.replace(/[?*()[\]\\]/g, '\\$&');
-};
-//# sourceMappingURL=escape.js.map
-;// CONCATENATED MODULE: ./node_modules/minimatch/dist/esm/index.js
+;// ./node_modules/glob/node_modules/minimatch/dist/esm/index.js
 
 
 
 
 
-const minimatch = (p, pattern, options = {}) => {
+const DEFAULT_BRACE_EXPAND_MAX = 100_000;
+const DEFAULT_GLOB_STAR_RECURSION_MAX = 200;
+// A limit option must be a finite number. Any other value, such as
+// null, NaN or Infinity, is the same as undefined.
+const limit = (v) => Number.isFinite(v) ? v : undefined;
+// avoid the annoying deprecation flag lol
+const AWE_KEY = ('allowWindow' + 'sEscape');
+const minimatch = (p, pattern, options) => {
     assertValidPattern(pattern);
     // shortcut: comments match nothing.
-    if (!options.nocomment && pattern.charAt(0) === '#') {
+    if (!options?.nocomment && pattern.charAt(0) === '#') {
         return false;
     }
-    return new Minimatch(pattern, options).match(p);
+    return cachedMinimatch(pattern, options).match(p);
 };
-// Optimized checking for the most common glob patterns.
-const starDotExtRE = /^\*+([^+@!?*[(]*)$/;
-const starDotExtTest = (ext) => (f) => !f.startsWith('.') && f.endsWith(ext);
-const starDotExtTestDot = (ext) => (f) => f.endsWith(ext);
-const starDotExtTestNocase = (ext) => {
-    ext = ext.toLowerCase();
-    return (f) => !f.startsWith('.') && f.toLowerCase().endsWith(ext);
+// The Minimatch objects that minimatch() used most recently, by options
+// and then by pattern. When the cache is full, it becomes the old one,
+// and the objects used from the old one are moved back to a new one.
+// So it keeps 256 to 512 objects.
+// The patterns can come from users, so the cache is also bounded by
+// the total weight of the objects (see cacheWeight()), and an object
+// that is too heavy is never kept. Otherwise a few unique patterns
+// with large brace expansions would fill the heap.
+let cache = new Map();
+let oldCache = new Map();
+let cacheSize = 0;
+let cacheTotalWeight = 0;
+const cacheMax = 256;
+const cacheMaxWeight = 1 << 15;
+const cacheMaxEntryWeight = 1 << 12;
+// About the memory that a compiled object keeps: the pattern and the
+// expanded patterns, of which each row in set is made.
+const cacheWeight = (mm) => {
+    let w = mm.pattern.length;
+    for (const s of mm.globSet) {
+        w += s.length + 1;
+        if (w > cacheMaxEntryWeight)
+            break;
+    }
+    return w;
 };
-const starDotExtTestNocaseDot = (ext) => {
-    ext = ext.toLowerCase();
-    return (f) => f.toLowerCase().endsWith(ext);
+// tsc fails here if a new option is in neither type. Add it to
+// optionsKey() too.
+const allOptionsKeyed = true;
+void allOptionsKeyed;
+// 0, 1 or 2 for undefined, falsy or truthy.
+const tri = (v) => v === undefined ? 0
+    : v ? 2
+        : 1;
+// The weight of each boolean option's base-3 digit in the key. The
+// weights below 24 are for optimizationLevel (1), platform (3) and
+// windowsPathsNoEscape (12). tsc fails here if a boolean option is
+// not in the list.
+const booleanWeights = new Map(Object.keys({
+    nobrace: 0,
+    nocomment: 0,
+    nonegate: 0,
+    noglobstar: 0,
+    noext: 0,
+    nonull: 0,
+    partial: 0,
+    dot: 0,
+    nocase: 0,
+    nocaseMagicOnly: 0,
+    magicalBraces: 0,
+    matchBase: 0,
+    flipNegate: 0,
+    preserveMultipleSlashes: 0,
+    windowsNoMagicRoot: 0,
+}).map((k, i) => [k, 24 * 3 ** i]));
+// JSON.stringify() only reads own keys, so the key is made from the
+// copy that Minimatch gets, which has the inherited keys as its own.
+// It writes NaN and Infinity as null, so those get a string with a
+// prefix. Each string gets a prefix too, so that it is not equal to
+// one of those.
+const jsonKey = (o) => JSON.stringify(copyOptions(o), (_, v) => typeof v === 'string' ? 's' + v
+    : typeof v === 'number' && !Number.isFinite(v) ? 'n' + v
+        : v);
+// The cache key for a set of options. It is a number, unless an
+// option is set to a value that the number can not show, such as
+// normalize or an uncommon platform. Then it is a JSON string.
+// The defaults give 0, the same key as no options.
+// It only reads the keys that are set, so that the speed does not
+// depend on the shape of the options object.
+const optionsKey = (o) => {
+    let n = 0;
+    let wpe = false;
+    // inherited keys too, because Minimatch reads them
+    // oxlint-disable-next-line guard-for-in
+    for (const k in o) {
+        const v = o[k];
+        switch (k) {
+            // the same test as the Minimatch constructor
+            case 'windowsPathsNoEscape':
+                if (v)
+                    wpe = true;
+                break;
+            case AWE_KEY:
+                if (v === false)
+                    wpe = true;
+                break;
+            case 'platform': {
+                // the same test as the Minimatch constructor
+                const p = v || defaultPlatform;
+                if (p === defaultPlatform)
+                    break;
+                if (p === 'darwin')
+                    n += 3;
+                else if (p === 'win32')
+                    n += 6;
+                else if (p === 'linux')
+                    n += 9;
+                else
+                    return jsonKey(o);
+                break;
+            }
+            case 'optimizationLevel':
+                // The same tests as Minimatch: 1 when undefined, then >= 2,
+                // >= 1, or else 0. The default level 1 adds 0.
+                if (v === undefined)
+                    break;
+                n +=
+                    v >= 2 ? 1
+                        : v >= 1 ? 0
+                            : 2;
+                break;
+            // the same test as Minimatch: only a finite number is a limit
+            case 'braceExpandMax':
+                if ((limit(v) ?? DEFAULT_BRACE_EXPAND_MAX) !==
+                    DEFAULT_BRACE_EXPAND_MAX) {
+                    return jsonKey(o);
+                }
+                break;
+            case 'maxGlobstarRecursion':
+                if ((limit(v) ?? DEFAULT_GLOB_STAR_RECURSION_MAX) !==
+                    DEFAULT_GLOB_STAR_RECURSION_MAX) {
+                    return jsonKey(o);
+                }
+                break;
+            case 'normalize':
+                if (v !== undefined)
+                    return jsonKey(o);
+                break;
+            default:
+                // unknown keys have no weight
+                n += (booleanWeights.get(k) ?? 0) * tri(v);
+        }
+    }
+    return wpe ? n + 12 : n;
 };
-const starDotStarRE = /^\*+\.\*+$/;
-const starDotStarTest = (f) => !f.startsWith('.') && f.includes('.');
-const starDotStarTestDot = (f) => f !== '.' && f !== '..' && f.includes('.');
-const dotStarRE = /^\.\*+$/;
-const dotStarTest = (f) => f !== '.' && f !== '..' && f.startsWith('.');
-const starRE = /^\*+$/;
-const starTest = (f) => f.length !== 0 && !f.startsWith('.');
-const starTestDot = (f) => f.length !== 0 && f !== '.' && f !== '..';
-const qmarksRE = /^\?+([^+@!?*[(]*)?$/;
-const qmarksTestNocase = ([$0, ext = '']) => {
-    const noext = qmarksTestNoExt([$0]);
-    if (!ext)
-        return noext;
-    ext = ext.toLowerCase();
-    return (f) => noext(f) && f.toLowerCase().endsWith(ext);
+// A copy, so a later change to the options can not change it. It has
+// the inherited keys as its own keys, and no prototype. So Minimatch
+// reads from it only the values that optionsKey() read, and a
+// `__proto__` key is a plain key.
+const copyOptions = (o) => {
+    const copy = Object.create(null);
+    // oxlint-disable-next-line guard-for-in
+    for (const k in o)
+        copy[k] = o[k];
+    return copy;
 };
-const qmarksTestNocaseDot = ([$0, ext = '']) => {
-    const noext = qmarksTestNoExtDot([$0]);
-    if (!ext)
-        return noext;
-    ext = ext.toLowerCase();
-    return (f) => noext(f) && f.toLowerCase().endsWith(ext);
+// Used when there are no options, so that keys inherited from
+// Object.prototype are read the same as Minimatch reads them.
+const noOptions = {};
+const cachedMinimatch = (pattern, options) => {
+    options ||= noOptions;
+    const key = optionsKey(options);
+    let mm = cache.get(key)?.get(pattern);
+    if (mm)
+        return mm;
+    mm =
+        oldCache.get(key)?.get(pattern) ??
+            new Minimatch(pattern, copyOptions(options));
+    const weight = cacheWeight(mm);
+    // too big to keep, so it is compiled again each time
+    if (weight > cacheMaxEntryWeight)
+        return mm;
+    if (cacheSize >= cacheMax ||
+        cacheTotalWeight + weight > cacheMaxWeight) {
+        oldCache = cache;
+        cache = new Map();
+        cacheSize = 0;
+        cacheTotalWeight = 0;
+    }
+    let byPattern = cache.get(key);
+    if (!byPattern)
+        cache.set(key, (byPattern = new Map()));
+    byPattern.set(pattern, mm);
+    cacheSize++;
+    cacheTotalWeight += weight;
+    return mm;
 };
-const qmarksTestDot = ([$0, ext = '']) => {
-    const noext = qmarksTestNoExtDot([$0]);
-    return !ext ? noext : (f) => noext(f) && f.endsWith(ext);
-};
-const qmarksTest = ([$0, ext = '']) => {
-    const noext = qmarksTestNoExt([$0]);
-    return !ext ? noext : (f) => noext(f) && f.endsWith(ext);
-};
-const qmarksTestNoExt = ([$0]) => {
-    const len = $0.length;
-    return (f) => f.length === len && !f.startsWith('.');
-};
-const qmarksTestNoExtDot = ([$0]) => {
-    const len = $0.length;
-    return (f) => f.length === len && f !== '.' && f !== '..';
-};
-/* c8 ignore start */
 const defaultPlatform = (typeof process === 'object' && process ?
-    (typeof process.env === 'object' &&
-        process.env &&
-        process.env.__MINIMATCH_TESTING_PLATFORM__) ||
-        process.platform
+    process.env?.__MINIMATCH_TESTING_PLATFORM__ || process.platform
+    // ubq: not measured: tests always run where process exists
     : 'posix');
 const esm_path = {
     win32: { sep: '\\' },
     posix: { sep: '/' },
 };
-/* c8 ignore stop */
 const esm_sep = defaultPlatform === 'win32' ? esm_path.win32.sep : esm_path.posix.sep;
 minimatch.sep = esm_sep;
 const GLOBSTAR = Symbol('globstar **');
 minimatch.GLOBSTAR = GLOBSTAR;
-// any single thing other than /
-// don't need to escape / when using new RegExp()
-const esm_qmark = '[^/]';
-// * => any number of characters
-const esm_star = esm_qmark + '*?';
-// ** when dots are allowed.  Anything goes, except .. and .
-// not (^ or / followed by one or two dots followed by $ or /),
-// followed by anything, any number of times.
-const twoStarDot = '(?:(?!(?:\\/|^)(?:\\.{1,2})($|\\/)).)*?';
-// not a ^ or / followed by a dot,
-// followed by anything, any number of times.
-const twoStarNoDot = '(?:(?!(?:\\/|^)\\.).)*?';
-const filter = (pattern, options = {}) => (p) => minimatch(p, pattern, options);
+const filter = (pattern, options) => {
+    let mm;
+    return (p) => (mm ??= cachedMinimatch(pattern, options)).match(p);
+};
 minimatch.filter = filter;
 const ext = (a, b = {}) => Object.assign({}, a, b);
 const esm_defaults = (def) => {
@@ -58702,21 +59502,10 @@ const esm_defaults = (def) => {
                 return orig.defaults(ext(def, options)).Minimatch;
             }
         },
-        AST: class AST extends orig.AST {
-            /* c8 ignore start */
-            constructor(type, parent, options = {}) {
-                super(type, parent, ext(def, options));
-            }
-            /* c8 ignore stop */
-            static fromGlob(pattern, options = {}) {
-                return orig.AST.fromGlob(pattern, ext(def, options));
-            }
-        },
         unescape: (s, options = {}) => orig.unescape(s, ext(def, options)),
         escape: (s, options = {}) => orig.escape(s, ext(def, options)),
         filter: (pattern, options = {}) => orig.filter(pattern, ext(def, options)),
         defaults: (options) => orig.defaults(ext(def, options)),
-        makeRe: (pattern, options = {}) => orig.makeRe(pattern, ext(def, options)),
         braceExpand: (pattern, options = {}) => orig.braceExpand(pattern, ext(def, options)),
         match: (list, pattern, options = {}) => orig.match(list, pattern, ext(def, options)),
         sep: orig.sep,
@@ -58742,22 +59531,56 @@ const braceExpand = (pattern, options = {}) => {
         // shortcut. no need to expand.
         return [pattern];
     }
-    return esm_expand(pattern, { max: options.braceExpandMax });
+    // brace-expansion turns each escaped backslash '\\' into a single '\',
+    // which then escapes the next character instead, and can turn an
+    // escaped magic character (for example '\\\*') into a live one.
+    // Double every pair, so an escaped backslash comes back out still
+    // escaped. The parity of each run of backslashes is unchanged.
+    let p = pattern.replace(/\\\\/g, '\\\\\\\\');
+    // brace-expansion does not know about [...] classes. In
+    // windowsPathsNoEscape mode, escape() writes a literal brace as '[{]'
+    // or '[}]'. Escape the brace for brace-expansion, which removes that
+    // backslash again, leaving '[{]' or '[}]'.
+    if (options.windowsPathsNoEscape || options[AWE_KEY] === false) {
+        p = p.replace(/\[([{}])\]/g, '[\\$1]');
+    }
+    return esm_expand(p, { max: limit(options.braceExpandMax) });
 };
 minimatch.braceExpand = braceExpand;
-// parse a component of the expanded set.
-// At this point, no pattern may contain "/" in it
-// so we're going to return a 2d array, where each entry is the full
-// pattern, split on '/', and then turned into a regular expression.
-// A regexp is made at the end which joins each array with an
-// escaped /, and another full one which joins each regexp with |.
-//
-// Following the lead of Bash 4.1, note that "**" only has special meaning
-// when it is the *only* thing in a path portion.  Otherwise, any series
-// of * is equivalent to a single *.  Globstar behavior is enabled by
-// default, and can be disabled by setting options.noglobstar.
-const makeRe = (pattern, options = {}) => new Minimatch(pattern, options).makeRe();
-minimatch.makeRe = makeRe;
+// A numeric range with at least this many values is matched as one
+// pattern portion, rather than expanded. For a glob walk, that is
+// one directory read, in place of a stat for each value.
+const RANGE_MIN = 100;
+// a {lo..hi} range that is not escaped, and not a ${...} variable
+const rangeRe = /(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g;
+// true if a range mark in this portion is inside a `!(...)`,
+// `*(...)` or `+(...)` extglob. Those repeat or negate their
+// contents, so one Matcher for the whole range does not match the
+// same strings as the union of one pattern per value. For example,
+// `*({1..100})` would match `510` as `5` then `10`, and `!({1..100})`
+// would not match `5`, but every expanded pattern except `!(5)` does.
+// `@(...)` and `?(...)` are fine: they pick one value at most.
+const inRepeatOrNegExt = (portion, mark) => {
+    const stack = [];
+    for (let i = 0; i < portion.length; i++) {
+        const c = portion.charAt(i);
+        if (c === '\\') {
+            i++;
+        }
+        else if (c === mark) {
+            if (stack.some(t => t !== '@' && t !== '?'))
+                return true;
+        }
+        else if (portion.charAt(i + 1) === '(' && '!?+*@'.includes(c)) {
+            stack.push(c);
+            i++;
+        }
+        else if (c === ')') {
+            stack.pop();
+        }
+    }
+    return false;
+};
 const match = (list, pattern, options = {}) => {
     const mm = new Minimatch(pattern, options);
     list = list.filter(f => mm.match(f));
@@ -58767,9 +59590,231 @@ const match = (list, pattern, options = {}) => {
     return list;
 };
 minimatch.match = match;
-// replace stuff like \* with *
 const globMagic = /[?*]|[+@!]\(.*?\)|\[|\]/;
-const esm_regExpEscape = (s) => s.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
+// Index of the `]` that closes the class that starts at `start`,
+// or -1 if it is not closed. Posix classes such as `[:alpha:]` are
+// not skipped, so this can find a `]` before the real end. That
+// only makes a class look less like a literal.
+const classEnd = (pattern, start) => {
+    let i = start + 1;
+    if (pattern.charAt(i) === '!' || pattern.charAt(i) === '^')
+        i++;
+    let sawStart = false;
+    for (; i < pattern.length; i++) {
+        const c = pattern.charAt(i);
+        if (c === ']' && sawStart)
+            return i;
+        sawStart = true;
+        if (c === '\\')
+            i++;
+    }
+    return -1;
+};
+// If a path portion pattern has no magic, return the string it
+// matches. Otherwise, return undefined. This can report magic for
+// a pattern that is in fact literal (eg, `[]`), but never the
+// reverse, so a string result is always safe to compare directly.
+const literal = (pattern, noext) => {
+    if (!noext && (pattern === '+()' || pattern === '@()'))
+        return pattern;
+    let lit = '';
+    for (let i = 0; i < pattern.length; i++) {
+        const c = pattern.charAt(i);
+        if (c === '\\') {
+            // a trailing \ is a literal \
+            lit += pattern.charAt(++i) || c;
+        }
+        else if (c === '*' || c === '?') {
+            return undefined;
+        }
+        else if (c === '[') {
+            const close = classEnd(pattern, i);
+            if (close === -1) {
+                // not closed, so the [ is a literal
+                lit += c;
+                continue;
+            }
+            // a class of one char, such as `[*]` or `[\b]`, is a literal
+            let body = pattern.slice(i + 1, close);
+            if (body.startsWith('\\'))
+                body = body.slice(1);
+            if ([...body].length !== 1 || '!^'.includes(pattern.charAt(i + 1))) {
+                return undefined;
+            }
+            lit += body;
+            i = close;
+        }
+        else if (!noext &&
+            '+@!'.includes(c) &&
+            pattern.charAt(i + 1) === '(' &&
+            pattern.includes(')', i + 2)) {
+            return undefined;
+        }
+        else {
+            lit += c;
+        }
+    }
+    return lit;
+};
+// The matching engine compiles and walks extglobs recursively, so a
+// path portion with very many extglobs (nested, such as `*(*(*(a)))`,
+// or in a row, such as `?(a)?(a)?(a)`) can exhaust the call stack.
+// Portions with more than this many extglobs are rejected.
+const MAX_EXTGLOBS = 256;
+// The number of extglob openers, such as `*(`, in a path portion
+// pattern. Chars in a class are counted too, so this can be more than
+// the number of extglobs, but never less.
+const extglobCount = (pattern) => {
+    let n = 0;
+    for (let i = 0; i < pattern.length - 1; i++) {
+        const c = pattern.charAt(i);
+        if (c === '\\') {
+            i++;
+        }
+        else if ('+@!?*'.includes(c) && pattern.charAt(i + 1) === '(') {
+            n++;
+            i++;
+        }
+    }
+    return n;
+};
+const assertValidExtglobs = (pattern) => {
+    if (extglobCount(pattern) > MAX_EXTGLOBS) {
+        throw new TypeError('pattern has too many extglobs');
+    }
+};
+// True if the portion pattern has the same meaning as an alternative
+// inside `@(...)`. It must not have a `|` or `)` that is not in a
+// closed extglob (those are literal at the top level), an extglob
+// that is not closed (the `)` of the `@(...)` would close it), a
+// trailing `\` (it would escape the next `|`), or a `[` that is not
+// closed (a `]` in a later alternative could close it). A pattern
+// that is only an empty extglob, such as `?()`, is literal on its
+// own, but not in `@(...)`. Posix classes such as `[:alpha:]` can
+// hide a `]` from classEnd, so patterns with them are not merged.
+const extSafe = (pattern) => {
+    if (/^[?*+@]\(\)$/.test(pattern) || pattern.includes('[:'))
+        return false;
+    let depth = 0;
+    for (let i = 0; i < pattern.length; i++) {
+        const c = pattern.charAt(i);
+        if (c === '\\') {
+            if (++i === pattern.length)
+                return false;
+        }
+        else if (c === '[') {
+            const close = classEnd(pattern, i);
+            // A `]` in a later alternative could close this class.
+            if (close === -1)
+                return false;
+            i = close;
+        }
+        else if ('+@!?*'.includes(c) && pattern.charAt(i + 1) === '(') {
+            depth++;
+            i++;
+        }
+        else if (c === ')') {
+            if (!depth--)
+                return false;
+        }
+        else if (c === '|' && !depth) {
+            return false;
+        }
+    }
+    return !depth;
+};
+// The last path that Minimatch#match split, and its parts. A path is
+// often tested against many patterns in a row (such as a list of
+// ignore patterns), so this saves splitting it again. The parts are
+// never changed, so they can be shared.
+let lastSplit;
+// The last path that Minimatch#match checked before splitting it. If
+// the same path is checked again, it is being tested against many
+// patterns, so it is split and the parts are kept for the others.
+let lastChecked;
+// true if a pattern portion that is not ** matches a path portion.
+// An empty path portion only matches an empty pattern portion. A path
+// portion never has a `/`, so the Matcher does not need to check it.
+const portionMatch = (p, f) => typeof p === 'string' ? f === p : f !== '' && p.testUnchecked(f);
+// Where the last portion of a row matches in a path: the start of the
+// last portion of the path, or of the one before a trailing `/`. -1 if
+// it matches neither.
+const endIndex = (p, last, lastStart, prev, prevStart) => portionMatch(p, last) ? lastStart
+    : prev !== undefined && portionMatch(p, prev) ? prevStart
+        : -1;
+const isDots = (p) => p === '.' || p === '..';
+// a Windows drive letter portion, like `c:`
+const isDrive = (p) => typeof p === 'string' && /^[a-z]:$/i.test(p);
+// true for the `UNC` portion of a long UNC root, //?/UNC/host/share
+const isLongUNC = (p) => typeof p === 'string' && /^unc$/i.test(p);
+// The index of the host in a row or split path that starts with a
+// Windows UNC root: 2 for `//host/share`, and 4 for
+// `//?/UNC/host/share`. Otherwise -1. `//?/c:` is not one.
+const uncHost = (p) => {
+    if (p[0] !== '' || p[1] !== '')
+        return -1;
+    const h = p[2] !== '?' ? 2
+        : isLongUNC(p[3]) ? 4
+            : -1;
+    const host = p[h];
+    const share = p[h + 1];
+    return (h !== -1 &&
+        host !== undefined &&
+        host !== '' &&
+        host !== GLOBSTAR &&
+        share !== undefined &&
+        share !== '' &&
+        share !== GLOBSTAR) ?
+        h
+        : -1;
+};
+// true if ** can walk the path portion: not `.` or `..`, and not a
+// dotfile unless `dot` is set
+const walkable = (p, dot) => !isDots(p) && (dot || !p.startsWith('.'));
+// True if a portion of the path from `start` to `end` can not be
+// walked by **: one that starts with `.`, or with `dot`, one that is
+// `.` or `..`. `start` is the start of a portion, and `end` is the end
+// of the path, or just after a separator.
+const dotPortion = (f, start, end, dot, sep) => {
+    for (let k = start; k < end;) {
+        if (f.charCodeAt(k) === 46) {
+            if (!dot)
+                return true;
+            const n = f.charCodeAt(k + 1) === 46 ? k + 2 : k + 1;
+            if (n >= end || isSep(f.charCodeAt(n), sep))
+                return true;
+        }
+        // the start of the next portion, after any run of separators
+        const s = nextSep(f, k, sep);
+        if (s === -1)
+            return false;
+        k = s + 1;
+        while (k < end && isSep(f.charCodeAt(k), sep))
+            k++;
+    }
+    return false;
+};
+const isSep = (c, sep) => sep === '/' ? c === 47
+    : sep === '\\' ? c === 92
+        : c === 47 || c === 92;
+// the index of the first separator at or after `from`, or -1
+const nextSep = (f, from, sep) => {
+    if (sep !== 'both')
+        return f.indexOf(sep, from);
+    const s = f.indexOf('/', from);
+    const b = f.indexOf('\\', from);
+    return (s === -1 ? b
+        : b === -1 ? s
+            : Math.min(s, b));
+};
+// the index of the last separator at or before `from`, or -1
+const lastSep = (f, from, sep) => sep !== 'both' ?
+    f.lastIndexOf(sep, from)
+    : Math.max(f.lastIndexOf('/', from), f.lastIndexOf('\\', from));
+// What parse() returns in place of a Matcher while make() builds and
+// merges the rows. Most of the Matchers in rows that are merged would
+// never be used, so they are only made for the rows that are left.
+const PENDING = {};
 class Minimatch {
     options;
     set;
@@ -58788,24 +59833,45 @@ class Minimatch {
     platform;
     windowsNoMagicRoot;
     maxGlobstarRecursion;
-    regexp;
+    // the path can be checked against the last portion, and the string
+    // portions, of each row before it is split. See #canMatch.
+    #endCheck;
+    #literalCheck;
+    // level 2 resolves `.` and `..` portions in the path
+    #level2;
+    // the unicode normalization form, if any
+    #form;
+    // the string portions of each row in the set
+    #literals = [];
+    // the rows that #canMatch can match without splitting the path
+    #shapes = [];
+    // the rows whose last portion can be checked against the path's
+    #endRows = [];
+    // brace expansion can make the same portion in many rows, so they
+    // share one Matcher, and the states that it caches
+    #matchers = new Map();
+    // parse() returns PENDING in place of a Matcher
+    #pending = false;
+    // the char that marks numeric ranges in globSet, if any
+    #rangeMark;
+    // the GlobstarParts of each pattern row, by start index and partial
+    #globstarParts = new WeakMap();
     constructor(pattern, options = {}) {
         assertValidPattern(pattern);
         options = options || {};
         this.options = options;
-        this.maxGlobstarRecursion = options.maxGlobstarRecursion ?? 200;
+        this.maxGlobstarRecursion =
+            limit(options.maxGlobstarRecursion) ??
+                DEFAULT_GLOB_STAR_RECURSION_MAX;
         this.pattern = pattern;
         this.platform = options.platform || defaultPlatform;
         this.isWindows = this.platform === 'win32';
-        // avoid the annoying deprecation flag lol
-        const awe = ('allowWindow' + 'sEscape');
         this.windowsPathsNoEscape =
-            !!options.windowsPathsNoEscape || options[awe] === false;
+            !!options.windowsPathsNoEscape || options[AWE_KEY] === false;
         if (this.windowsPathsNoEscape) {
             this.pattern = this.pattern.replace(/\\/g, '/');
         }
         this.preserveMultipleSlashes = !!options.preserveMultipleSlashes;
-        this.regexp = null;
         this.negate = false;
         this.nonegate = !!options.nonegate;
         this.comment = false;
@@ -58819,8 +59885,81 @@ class Minimatch {
         this.globSet = [];
         this.globParts = [];
         this.set = [];
-        // make the set of regexps etc.
+        this.#endCheck = !this.preserveMultipleSlashes;
+        this.#level2 = (options.optimizationLevel ?? 1) >= 2;
+        const n = options.normalize;
+        this.#form = n === true ? 'NFC' : n || undefined;
+        // make the set of Matchers etc.
         this.make();
+        // On Windows, the portions of a row up to its drive letter or UNC
+        // share are skipped or compared without case, if the path has one
+        // too. So the checks only use the portions after it.
+        const drives = this.set.map(row => this.#rootIndex(row));
+        this.#endRows = this.set.map((row, r) => this.#endCheck && row.length - 1 > drives[r]);
+        // with the end check, the last portion is already checked
+        this.#literals = this.set.map((row, r) => {
+            const end = this.#endRows[r] ? row.length - 1 : row.length;
+            const lits = row
+                .slice(drives[r] + 1, end)
+                .filter((p) => typeof p === 'string' && !!p);
+            return [...new Set(lits)];
+        });
+        this.#literalCheck = this.#literals.some(l => l.length);
+        this.#shapes = this.set.map((row, r) => {
+            const [p0, p1, p2] = row;
+            if (this.#endRows[r] && row.length === 2) {
+                if (p0 === GLOBSTAR && p1 !== GLOBSTAR)
+                    return 'tail';
+            }
+            // the basename of a path that is split on / is its last portion,
+            // or the one before a trailing /, the same as the end check
+            if (this.#endRows[r] &&
+                options.matchBase &&
+                row.length === 1 &&
+                p0 !== GLOBSTAR &&
+                p0 !== '') {
+                return 'base';
+            }
+            // the portion must not be a root, or '', which can be a
+            // different portion on Windows (where //x paths get an extra '')
+            if (!this.#endCheck || drives[r] !== -1)
+                return undefined;
+            if (row.length === 3 &&
+                p0 === GLOBSTAR &&
+                p2 === GLOBSTAR &&
+                p1 !== GLOBSTAR &&
+                p1 !== '' &&
+                // the portion between is only matched below this limit
+                this.maxGlobstarRecursion > 0) {
+                return 'mid';
+            }
+            if (row.length === 2 &&
+                p1 === GLOBSTAR &&
+                p0 !== GLOBSTAR &&
+                p0 !== '') {
+                return 'head';
+            }
+            return undefined;
+        });
+    }
+    // a string portion of a pattern, normalized if the option is set
+    #norm(p) {
+        return this.#form ? p.normalize(this.#form) : p;
+    }
+    // On Windows, the index of the last root portion of a row, as
+    // #matchRow finds it: 0 for `c:/...`, 3 for `//?/c:/...` and
+    // `//host/share/...`, and 5 for `//?/UNC/host/share/...`. Otherwise
+    // -1.
+    #rootIndex(row) {
+        if (!this.isWindows)
+            return -1;
+        if (isDrive(row[0]))
+            return 0;
+        const uncDrive = row[0] === '' && row[1] === '' && row[2] === '?' && isDrive(row[3]);
+        if (uncDrive)
+            return 3;
+        const h = uncHost(row);
+        return h === -1 ? -1 : h + 1;
     }
     hasMagic() {
         if (this.options.magicalBraces && this.set.length > 1) {
@@ -58834,7 +59973,6 @@ class Minimatch {
         }
         return false;
     }
-    debug(..._) { }
     make() {
         const pattern = this.pattern;
         const options = this.options;
@@ -58850,46 +59988,45 @@ class Minimatch {
         // step 1: figure out negation, etc.
         this.parseNegate();
         // step 2: expand braces
-        this.globSet = [...new Set(this.braceExpand())];
-        if (options.debug) {
-            //oxlint-disable-next-line no-console
-            this.debug = (...args) => console.error(...args);
-        }
-        this.debug(this.pattern, this.globSet);
+        this.globSet = [...new Set(this.#expandBraces())];
         // step 3: now we have a set, so turn each one into a series of
         // path-portion matching patterns.
-        // These will be regexps, except in the case of "**", which is
+        // These will be Matchers, except in the case of "**", which is
         // set to the GLOBSTAR object for globstar behavior,
         // and will not contain any / characters
         //
         // First, we preprocess to make the glob pattern sets a bit simpler
         // and deduped.  There are some perf-killing patterns that can cause
         // problems with a glob walk, but we can simplify them down a bit.
-        const rawGlobParts = this.globSet.map(s => this.slashSplit(s));
+        const rawGlobParts = this.globSet.map(s => this.#slashSplit(s));
         this.globParts = this.preprocess(rawGlobParts);
-        this.debug(this.pattern, this.globParts);
-        // glob --> regexps
+        // glob --> Matchers
+        this.#pending = true;
         let set = this.globParts.map((s, _, __) => {
             if (this.isWindows && this.windowsNoMagicRoot) {
-                // check if it's a drive or unc path.
+                // check if it's a drive or unc path. The root of a long UNC
+                // path, //?/UNC/host/share, is 6 portions.
+                const n = s[2] === '?' && isLongUNC(s[3]) ? 6 : 4;
                 const isUNC = s[0] === '' &&
                     s[1] === '' &&
                     (s[2] === '?' || !globMagic.test(s[2])) &&
-                    !globMagic.test(s[3]);
+                    s.slice(3, n).every(p => !globMagic.test(p));
                 const isDrive = /^[a-z]:/i.test(s[0]);
                 if (isUNC) {
                     return [
-                        ...s.slice(0, 4),
-                        ...s.slice(4).map(ss => this.parse(ss)),
+                        ...s.slice(0, n).map(p => this.#norm(p)),
+                        ...s.slice(n).map(ss => this.parse(ss)),
                     ];
                 }
                 else if (isDrive) {
-                    return [s[0], ...s.slice(1).map(ss => this.parse(ss))];
+                    return [
+                        this.#norm(s[0]),
+                        ...s.slice(1).map(ss => this.parse(ss)),
+                    ];
                 }
             }
             return s.map(ss => this.parse(ss));
         });
-        this.debug(this.pattern, set);
         // filter out everything that didn't compile properly.
         this.set = set.filter(s => s.indexOf(false) === -1);
         // do not treat the ? in UNC paths as magic
@@ -58899,13 +60036,135 @@ class Minimatch {
                 if (p[0] === '' &&
                     p[1] === '' &&
                     this.globParts[i][2] === '?' &&
-                    typeof p[3] === 'string' &&
-                    /^[a-z]:$/i.test(p[3])) {
+                    (isDrive(p[3]) || isLongUNC(this.globParts[i][3]))) {
+                    if (isLongUNC(this.globParts[i][3]))
+                        p[3] = 'UNC';
                     p[2] = '?';
                 }
             }
         }
-        this.debug(this.pattern, this.set);
+        // with noext, `@(...)` would be literal
+        if (!options.noext)
+            this.mergeRows();
+        this.#pending = false;
+        this.set.forEach((row, i) => {
+            for (let k = 0; k < row.length; k++) {
+                if (row[k] === PENDING) {
+                    row[k] = this.parse(this.globParts[i][k]);
+                }
+            }
+        });
+    }
+    // Merge rows that only differ in one portion, where each of them
+    // is a Matcher, into one row that matches any of them with
+    // `@(a|b|...)`. Then a path is only walked once for all of them,
+    // for example with `**/*.{js,ts}`.
+    mergeRows() {
+        let merged = true;
+        while (merged) {
+            merged = false;
+            // a single row cannot be merged with anything
+            if (this.set.length < 2)
+                return;
+            let keys = this.#mergeKeys();
+            const len = Math.max(0, ...this.set.map(r => r.length));
+            for (let k = 0; k < len; k++) {
+                // the rows that are the same other than at portion k, keyed
+                // by the ids of the parts before k and the parts after k,
+                // which are at most the number of rows
+                const groups = new Map();
+                const R = this.set.length + 1;
+                this.set.forEach((row, i) => {
+                    if (!(row[k] instanceof Matcher || row[k] === PENDING) ||
+                        !extSafe(this.globParts[i][k])) {
+                        return;
+                    }
+                    const { pre, suf } = keys[i];
+                    const key = pre[k] * R + suf[k + 1];
+                    const g = groups.get(key);
+                    if (g)
+                        g.push(i);
+                    else
+                        groups.set(key, [i]);
+                });
+                const drop = new Set();
+                for (const g of groups.values()) {
+                    if (g.length < 2)
+                        continue;
+                    const [first, ...rest] = g;
+                    const alts = g.map(i => this.globParts[i][k]);
+                    const glob = `@(${alts.join('|')})`;
+                    // merging is only an optimization, so leave the rows as they
+                    // are if the merged portion would have too many extglobs
+                    if (extglobCount(glob) > MAX_EXTGLOBS)
+                        continue;
+                    this.globParts[first][k] = glob;
+                    this.set[first][k] = this.parse(glob);
+                    for (const i of rest)
+                        drop.add(i);
+                }
+                if (drop.size) {
+                    merged = true;
+                    this.set = this.set.filter((_, i) => !drop.has(i));
+                    this.globParts = this.globParts.filter((_, i) => !drop.has(i));
+                    // every merge drops a row, so this happens at most once per row
+                    if (this.set.length < 2)
+                        return;
+                    keys = this.#mergeKeys();
+                }
+            }
+        }
+    }
+    // For each row, number ids for its prefixes and suffixes, such that
+    // pre[k] identifies parts[0..k) and suf[k] identifies parts[k..n).
+    // Two rows are the same other than at portion k exactly when they
+    // have the same pre[k] and suf[k + 1]. This is linear in the size of
+    // the rows, where joining the whole row for every k was quadratic.
+    #mergeKeys() {
+        const partIds = new Map();
+        const ids = this.globParts.map(parts => parts.map(s => {
+            let id = partIds.get(s);
+            if (id === undefined)
+                partIds.set(s, (id = partIds.size));
+            return id;
+        }));
+        // ids are only compared at the same k, so they are numbered per
+        // portion, with 0 for the empty prefix or suffix. Then they are
+        // at most the number of rows, and id * P + part id is a safe
+        // integer key for any set that fits in memory.
+        const P = partIds.size;
+        const len = Math.max(0, ...ids.map(r => r.length));
+        const keys = ids.map(r => ({
+            pre: [0],
+            suf: new Array(r.length + 1).fill(0),
+        }));
+        for (let k = 0; k < len; k++) {
+            const m = new Map();
+            ids.forEach((r, i) => {
+                if (k >= r.length)
+                    return;
+                const { pre } = keys[i];
+                const key = pre[k] * P + r[k];
+                let id = m.get(key);
+                if (id === undefined)
+                    m.set(key, (id = m.size + 1));
+                pre.push(id);
+            });
+        }
+        for (let k = len - 1; k >= 0; k--) {
+            const m = new Map();
+            ids.forEach((r, i) => {
+                if (k >= r.length)
+                    return;
+                const { suf } = keys[i];
+                const key = suf[k + 1] * P + r[k];
+                let id = m.get(key);
+                if (id === undefined)
+                    m.set(key, (id = m.size + 1));
+                suf[k] = id;
+            });
+        }
+        return keys;
     }
     // various transforms to equivalent pattern sets that are
     // faster to process in a filesystem walk.  The goal is to
@@ -58958,13 +60217,19 @@ class Minimatch {
     // get rid of adjascent ** and resolve .. portions
     levelOneOptimize(globParts) {
         return globParts.map(parts => {
+            // .. can not remove the root of a Windows path
+            const root = this.#rootIndex(parts) + 1;
             parts = parts.reduce((set, part) => {
                 const prev = set[set.length - 1];
                 if (part === '**' && prev === '**') {
                     return set;
                 }
                 if (part === '..') {
-                    if (prev && prev !== '..' && prev !== '.' && prev !== '**') {
+                    if (set.length > root &&
+                        prev &&
+                        prev !== '..' &&
+                        prev !== '.' &&
+                        prev !== '**') {
                         set.pop();
                         return set;
                     }
@@ -58975,10 +60240,214 @@ class Minimatch {
             return parts.length === 0 ? [''] : parts;
         });
     }
-    levelTwoFileOptimize(parts) {
-        if (!Array.isArray(parts)) {
-            parts = this.slashSplit(parts);
+    // Check the path against each row before it is split. 'no' if no
+    // row can match, so it does not need to be split. 'yes' if a row of
+    // `**` and one more portion matches. 'maybe' if it must be split to
+    // know. None of this applies with partial, where the path can end
+    // before the row does.
+    //
+    // On Windows, `\` is a separator in the path too, and the portions of
+    // a row up to its drive letter or UNC share are not checked (see
+    // #rootIndex).
+    //
+    // Each string portion of a row must be a portion of the path, so the
+    // path must contain it. Level 2 can only take portions out of the
+    // path, so this is still true then.
+    //
+    // The last portion of a row must match the last portion of the path,
+    // or the one before a trailing `/` (as a/* and a/**/* match a/b/).
+    // This does not apply to rows that end in **, rows that end in a
+    // root, or preserveMultipleSlashes (which can leave more
+    // than one '' at the end). At level 2, it does not apply if that
+    // portion is `.` or `..`, which can be
+    // resolved away. Level 2 only takes other portions out of the
+    // middle of the path.
+    //
+    // A row of `**/x` then matches if the ** can walk the portions
+    // before the one that x matches, the same as #matchGlobstar. At
+    // level 2, this is only known if none of them are `.` or `..`, so
+    // that the path does not change when it is resolved.
+    #canMatch(f) {
+        const sep = !this.isWindows || !f.includes('\\') ? '/'
+            : f.includes('/') ? 'both'
+                : '\\';
+        // the portions that f.split(/\/+/) would end with, and where they
+        // start in f, found when a row needs them. `ends` is 0 until they
+        // are found, then 1, or -1 if they can not be used.
+        let ends = this.#endCheck ? 0 : -1;
+        let last = '';
+        let lastStart = 0;
+        let prev;
+        let prevStart = 0;
+        const dot = !!this.options.dot;
+        // A string compare is cheaper than includes(), and a Matcher test
+        // costs more, so the cheaper check goes first.
+        ROWS: for (let r = 0; r < this.set.length; r++) {
+            const row = this.set[r];
+            const p = row[row.length - 1];
+            let end = ends !== -1 && this.#endRows[r] && p !== GLOBSTAR;
+            if (end && ends === 0) {
+                const i = lastSep(f, f.length, sep);
+                lastStart = i + 1;
+                last = f.slice(lastStart);
+                if (last === '' && i >= 0) {
+                    let j = i;
+                    while (j > 0 && isSep(f.charCodeAt(j - 1), sep))
+                        j--;
+                    prevStart = j === 0 ? 0 : lastSep(f, j - 1, sep) + 1;
+                    prev = f.slice(prevStart, j);
+                }
+                const resolves = this.#level2 &&
+                    (isDots(last) ||
+                        (last === '' && prev !== undefined && isDots(prev)));
+                ends = resolves ? -1 : 1;
+                end = !resolves;
+            }
+            let tailStart = -1;
+            if (end && typeof p === 'string') {
+                tailStart = endIndex(p, last, lastStart, prev, prevStart);
+                if (tailStart === -1)
+                    continue;
+            }
+            if (this.#literalCheck) {
+                for (const l of this.#literals[r]) {
+                    if (!f.includes(l))
+                        continue ROWS;
+                }
+            }
+            if (end && typeof p === 'object') {
+                tailStart = endIndex(p, last, lastStart, prev, prevStart);
+                if (tailStart === -1)
+                    continue;
+            }
+            const shape = this.#shapes[r];
+            if (shape === 'base' && end)
+                return 'yes';
+            if (shape === 'tail' && end) {
+                if (this.#level2 && dotPortion(f, 0, tailStart, true, sep)) {
+                    return 'maybe';
+                }
+                if (!dotPortion(f, 0, tailStart, dot, sep))
+                    return 'yes';
+                continue;
+            }
+            if (shape === 'mid' || shape === 'head') {
+                const m = this.#walk(f, row, shape === 'head', dot, sep);
+                if (m !== 'no')
+                    return m;
+                continue;
+            }
+            return 'maybe';
         }
+        return 'no';
+    }
+    // Match a row of a known shape against the split path, the same as
+    // #matchGlobstar and #matchGlobStarBodySections do. None of these
+    // rows have a drive letter, so they start at the first portion.
+    #matchShape(file, row, shape) {
+        const dot = !!this.options.dot;
+        const n = file.length;
+        if (shape === 'head') {
+            // x, then at least one portion that ** can walk
+            if (n < 2 || !portionMatch(row[0], file[0])) {
+                return false;
+            }
+            for (let i = 1; i < n; i++)
+                if (!walkable(file[i], dot))
+                    return false;
+            return true;
+        }
+        const x = row[1];
+        if (shape === 'tail') {
+            // x is the last portion, or the one before a trailing ''
+            let t = n - 1;
+            if (!portionMatch(x, file[t])) {
+                if (file[t] !== '' || n === 1 || !portionMatch(x, file[--t])) {
+                    return false;
+                }
+            }
+            for (let i = 0; i < t; i++)
+                if (!walkable(file[i], dot))
+                    return false;
+            return true;
+        }
+        // mid: the first x that ** can walk to, with a portion after it,
+        // and ** can walk all of those
+        for (let k = 0; k < n; k++) {
+            if (portionMatch(x, file[k]) && k + 1 < n) {
+                let i = k + 1;
+                while (i < n && walkable(file[i], dot))
+                    i++;
+                if (i === n)
+                    return true;
+            }
+            if (!walkable(file[k], dot))
+                return false;
+        }
+        return false;
+    }
+    // Match a row of `**/x/**` or `x/**` against the path, the same as
+    // #matchGlobstar and #matchGlobStarBodySections do once it is split.
+    // x must match a portion (the first one, for `x/**`), the ** before
+    // it must be able to walk the portions before that one, and there
+    // must be a portion after it, which the ** after it can walk. At
+    // level 2, this is only known if no portion is `.` or `..`.
+    #walk(f, row, head, dot, sep) {
+        if (this.#level2 && dotPortion(f, 0, f.length, true, sep))
+            return 'maybe';
+        const x = row[head ? 0 : 1];
+        // the last portion has none after it, so it can not be x
+        let s = 0;
+        for (let e = nextSep(f, s, sep); e !== -1; e = nextSep(f, s, sep)) {
+            // the start of the next portion
+            let next = e + 1;
+            while (next < f.length && isSep(f.charCodeAt(next), sep))
+                next++;
+            const hit = typeof x === 'string' ?
+                e - s === x.length && f.startsWith(x, s)
+                : e > s && x.testUnchecked(f.slice(s, e));
+            if (hit && !dotPortion(f, next, f.length, dot, sep))
+                return 'yes';
+            if (head || dotPortion(f, s, next, dot, sep))
+                return 'no';
+            s = next;
+        }
+        return 'no';
+    }
+    // the last split, if it was the same path with the same split
+    // settings
+    #cachedSplit(f) {
+        const last = lastSplit;
+        return (last?.f === f &&
+            last.isWindows === this.isWindows &&
+            last.preserveMultipleSlashes === this.preserveMultipleSlashes &&
+            last.normalize === this.#form) ?
+            last
+            : undefined;
+    }
+    // split a path for match(), and keep the parts for the next call
+    #split(f) {
+        const { isWindows, preserveMultipleSlashes } = this;
+        // windows: need to use /, not \
+        let parts = this.#slashSplit(isWindows ? f.split('\\').join('/') : f);
+        // normalize each portion, so that a char that normalizes to `/`
+        // does not make a new portion
+        const normalize = this.#form;
+        if (normalize)
+            parts = parts.map(p => p.normalize(normalize));
+        lastSplit = {
+            f,
+            isWindows,
+            preserveMultipleSlashes,
+            normalize,
+            parts,
+        };
+        return lastSplit;
+    }
+    // resolve `.` and `..` portions of a path, for level 2
+    #levelTwoFileOptimize(file) {
+        // work on a copy, so that the cached parts do not change
+        const parts = [...file];
         let didSomething = false;
         do {
             didSomething = false;
@@ -59003,17 +60472,15 @@ class Minimatch {
                 }
             }
             // <pre>/<p>/../<rest> -> <pre>/<rest>
-            let dd = 0;
+            // .. can not remove the root of a Windows path
+            const root = this.#rootIndex(parts) + 1;
+            let dd = root;
             while (-1 !== (dd = parts.indexOf('..', dd + 1))) {
                 const p = parts[dd - 1];
-                if (p &&
-                    p !== '.' &&
-                    p !== '..' &&
-                    p !== '**' &&
-                    !(this.isWindows && /^[a-z]:$/i.test(p))) {
+                if (p && p !== '.' && p !== '..' && p !== '**') {
                     didSomething = true;
                     parts.splice(dd - 1, 2);
-                    dd -= 2;
+                    dd = Math.max(dd - 2, root);
                 }
             }
         } while (didSomething);
@@ -59038,6 +60505,13 @@ class Minimatch {
     // **/*/<rest> -> */**/<rest> <== not valid because ** doesn't follow
     // this WOULD be allowed if ** did follow symlinks, or * didn't
     firstPhasePreProcess(globParts) {
+        // each **/.. split doubles the patterns, and adds a copy of the
+        // whole pattern. Throw if either gets too large. A partial split
+        // would match some paths and not others, depending on which rows
+        // the pass reached first.
+        const braceExpandMax = limit(this.options.braceExpandMax) ?? DEFAULT_BRACE_EXPAND_MAX;
+        let splitCells = 0;
+        const maxSplitCells = 1_000_000;
         let didSomething = false;
         do {
             didSomething = false;
@@ -59068,11 +60542,18 @@ class Minimatch {
                         p2 === '..') {
                         continue;
                     }
+                    // Check before changing parts or allocating the new row.
+                    const addedCells = parts.length - 1;
+                    if (globParts.length >= braceExpandMax ||
+                        splitCells + addedCells > maxSplitCells) {
+                        throw new RangeError(`optimizationLevel 2: too many patterns from '**/..'`);
+                    }
                     didSomething = true;
                     // edit parts in place, and push the new one
                     parts.splice(gs, 1);
                     const other = parts.slice(0);
                     other[gs] = '**';
+                    splitCells += addedCells;
                     globParts.push(other);
                     gs--;
                 }
@@ -59097,7 +60578,9 @@ class Minimatch {
                     }
                 }
                 // <pre>/<p>/../<rest> -> <pre>/<rest>
-                let dd = 0;
+                // .. can not remove the root of a Windows path
+                const root = this.#rootIndex(parts) + 1;
+                let dd = root;
                 while (-1 !== (dd = parts.indexOf('..', dd + 1))) {
                     const p = parts[dd - 1];
                     if (p && p !== '.' && p !== '..' && p !== '**') {
@@ -59107,7 +60590,7 @@ class Minimatch {
                         parts.splice(dd - 1, 2, ...splin);
                         if (parts.length === 0)
                             parts.push('');
-                        dd -= 2;
+                        dd = Math.max(dd - 2, root);
                     }
                 }
             }
@@ -59115,73 +60598,59 @@ class Minimatch {
         return globParts;
     }
     // second phase: multi-pattern dedupes
-    // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
     // {<pre>/<rest>,<pre>/<rest>} -> <pre>/<rest>
-    // {<pre>/**/<rest>,<pre>/<rest>} -> <pre>/**/<rest>
-    //
-    // {<pre>/**/<rest>,<pre>/**/<p>/<rest>} -> <pre>/**/<rest>
-    // ^-- not valid because ** doens't follow symlinks
+    // {<pre>/*/<rest>,<pre>/<p>/<rest>} -> <pre>/*/<rest>
     secondPhasePreProcess(globParts) {
-        for (let i = 0; i < globParts.length - 1; i++) {
-            for (let j = i + 1; j < globParts.length; j++) {
-                const matched = this.partsMatch(globParts[i], globParts[j], !this.preserveMultipleSlashes);
-                if (matched) {
-                    globParts[i] = [];
-                    globParts[j] = matched;
-                    break;
-                }
-            }
-        }
-        return globParts.filter(gs => gs.length);
-    }
-    partsMatch(a, b, emptyGSMatch = false) {
-        let ai = 0;
-        let bi = 0;
-        let result = [];
-        let which = '';
-        while (ai < a.length && bi < b.length) {
-            if (a[ai] === b[bi]) {
-                result.push(which === 'b' ? b[bi] : a[ai]);
-                ai++;
-                bi++;
-            }
-            else if (emptyGSMatch && a[ai] === '**' && b[bi] === a[ai + 1]) {
-                result.push(a[ai]);
-                ai++;
-            }
-            else if (emptyGSMatch && b[bi] === '**' && a[ai] === b[bi + 1]) {
-                result.push(b[bi]);
-                bi++;
-            }
-            else if (a[ai] === '*' &&
-                b[bi] &&
-                (this.options.dot || !b[bi].startsWith('.')) &&
-                b[bi] !== '**') {
-                if (which === 'b')
-                    return false;
-                which = 'a';
-                result.push(a[ai]);
-                ai++;
-                bi++;
-            }
-            else if (b[bi] === '*' &&
-                a[ai] &&
-                (this.options.dot || !a[ai].startsWith('.')) &&
-                a[ai] !== '**') {
-                if (which === 'a')
-                    return false;
-                which = 'b';
-                result.push(b[bi]);
-                ai++;
-                bi++;
-            }
-            else {
+        const keys = new Set();
+        const rows = globParts.filter(parts => {
+            const key = parts.join('/');
+            if (keys.has(key))
                 return false;
+            keys.add(key);
+            return true;
+        });
+        // A row is covered by another row that has `*` at some positions,
+        // and is the same at all others. Collect each distinct set of `*`
+        // positions, then look up each row with `*` put at those positions.
+        const stars = new Map();
+        for (const parts of rows) {
+            const s = [];
+            for (let i = 0; i < parts.length; i++) {
+                if (parts[i] === '*')
+                    s.push(i);
             }
+            if (s.length)
+                stars.set(s.join(','), s);
         }
-        // if we fall out of the loop, it means they two are identical
-        // as long as their lengths match
-        return a.length === b.length && result;
+        // Each row is checked against each set of `*` positions, so skip
+        // this if there are too many. The patterns match the same paths
+        // either way.
+        if (!stars.size || rows.length * stars.size > 100_000)
+            return rows;
+        const { dot } = this.options;
+        return rows.filter(parts => {
+            for (const s of stars.values()) {
+                if (s[s.length - 1] >= parts.length)
+                    continue;
+                const c = [...parts];
+                let ok = true;
+                let changed = false;
+                for (const i of s) {
+                    const p = parts[i];
+                    if (p === '*')
+                        continue;
+                    if (!p || p === '**' || (!dot && p.startsWith('.'))) {
+                        ok = false;
+                        break;
+                    }
+                    c[i] = '*';
+                    changed = true;
+                }
+                if (ok && changed && keys.has(c.join('/')))
+                    return false;
+            }
+            return true;
+        });
     }
     parseNegate() {
         if (this.nonegate)
@@ -59197,18 +60666,36 @@ class Minimatch {
             this.pattern = pattern.slice(negateOffset);
         this.negate = negate;
     }
-    // set partial to true to test if, for example,
-    // "/a/b" matches the start of "/*/b/*/d"
-    // Partial means, if you run out of file before you run
-    // out of pattern, then that's fine, as long as all
-    // the parts match.
-    matchOne(file, pattern, partial = false) {
+    // Match the parts of a path against one row of the set. `resolved`
+    // is the parts after level 2 resolves `.` and `..` in them, or the
+    // same parts below level 2. Set partial to true to test if, for
+    // example, "/a/b" matches the start of "/*/b/*/d". Partial means, if
+    // you run out of file before you run out of pattern, then that's
+    // fine, as long as all the parts match.
+    #matchRow(file, resolved, pattern, partial) {
         let fileStartIndex = 0;
         let patternStartIndex = 0;
-        // UNC paths like //?/X:/... can match X:/... and vice versa
-        // Drive letters in absolute drive or unc paths are always compared
-        // case-insensitively.
-        if (this.isWindows) {
+        // UNC paths like //?/X:/... can match X:/... and vice versa, and
+        // //?/UNC/host/share/... can match //host/share/... and vice versa.
+        // Drive letters in absolute drive or unc paths, and the host and
+        // share of UNC paths, are always compared case-insensitively.
+        const fh = this.isWindows ? uncHost(resolved) : -1;
+        const ph = fh === -1 ? -1 : uncHost(pattern);
+        if (ph !== -1) {
+            const host = pattern[ph];
+            const share = pattern[ph + 1];
+            if (typeof host !== 'string' || typeof share !== 'string') {
+                // a host or share with magic is matched as usual
+                fileStartIndex = fh;
+                patternStartIndex = ph;
+            }
+            else if (resolved[fh].toLowerCase() === host.toLowerCase() &&
+                resolved[fh + 1].toLowerCase() === share.toLowerCase()) {
+                fileStartIndex = fh + 2;
+                patternStartIndex = ph + 2;
+            }
+        }
+        else if (this.isWindows) {
             const fileDrive = typeof file[0] === 'string' && /^[a-z]:$/i.test(file[0]);
             const fileUNC = !fileDrive &&
                 file[0] === '' &&
@@ -59233,47 +60720,27 @@ class Minimatch {
                     file[fdi],
                     pattern[pdi],
                 ];
-                // start matching at the drive letter index of each
+                // the drives match, so start matching after them
                 if (fd.toLowerCase() === pd.toLowerCase()) {
-                    pattern[pdi] = fd;
-                    patternStartIndex = pdi;
-                    fileStartIndex = fdi;
+                    patternStartIndex = pdi + 1;
+                    fileStartIndex = fdi + 1;
                 }
             }
         }
-        // resolve and reduce . and .. portions in the file as well.
-        // don't need to do the second phase, because it's only one string[]
-        const { optimizationLevel = 1 } = this.options;
-        if (optimizationLevel >= 2) {
-            file = this.levelTwoFileOptimize(file);
-        }
+        // the drive letters are found in the parts before level 2 resolves
+        // them, and the match uses the resolved parts
+        file = resolved;
         if (pattern.includes(GLOBSTAR)) {
             return this.#matchGlobstar(file, pattern, partial, fileStartIndex, patternStartIndex);
         }
         return this.#matchOne(file, pattern, partial, fileStartIndex, patternStartIndex);
     }
     #matchGlobstar(file, pattern, partial, fileIndex, patternIndex) {
-        // split the pattern into head, tail, and middle of ** delimited parts
-        const firstgs = pattern.indexOf(GLOBSTAR, patternIndex);
-        const lastgs = pattern.lastIndexOf(GLOBSTAR);
-        // split the pattern up into globstar-delimited sections
-        // the tail has to be at the end, and the others just have
-        // to be found in order from the head.
-        const [head, body, tail] = partial ?
-            [
-                pattern.slice(patternIndex, firstgs),
-                pattern.slice(firstgs + 1),
-                [],
-            ]
-            : [
-                pattern.slice(patternIndex, firstgs),
-                pattern.slice(firstgs + 1, lastgs),
-                pattern.slice(lastgs + 1),
-            ];
+        const { head, body, tail, segments } = this.#getGlobstarParts(pattern, partial, patternIndex);
         // check the head, from the current file/pattern index.
         if (head.length) {
-            const fileHead = file.slice(fileIndex, fileIndex + head.length);
-            if (!this.#matchOne(fileHead, head, partial, 0, 0)) {
+            const headEnd = fileIndex + head.length;
+            if (!this.#matchOne(file, head, partial, fileIndex, 0, headEnd)) {
                 return false;
             }
             fileIndex += head.length;
@@ -59331,36 +60798,67 @@ class Minimatch {
         // now we know that there's one or more body sections, which can
         // be matched anywhere from the 0 index (because the head was pruned)
         // through to the length-fileTailMatch index.
-        // split the body up into sections, and note the minimum index it can
-        // be found at (start with the length of all previous segments)
-        // [section, before, after]
-        const bodySegments = [[[], 0]];
-        let currentBody = bodySegments[0];
+        return !!this.#matchGlobStarBodySections(file, segments, file.length - fileTailMatch, fileIndex, 0, partial, 0, !!fileTailMatch, new Array(segments.length).fill(-1));
+    }
+    // Split the pattern into head, tail, and middle of ** delimited
+    // parts. The tail has to be at the end, and the others just have to
+    // be found in order from the head. These only depend on the pattern
+    // row, so they are kept for the next path.
+    #getGlobstarParts(pattern, partial, patternIndex) {
+        let byStart = this.#globstarParts.get(pattern);
+        if (!byStart) {
+            byStart = [];
+            this.#globstarParts.set(pattern, byStart);
+        }
+        const key = patternIndex * 2 + (partial ? 1 : 0);
+        const found = byStart[key];
+        if (found)
+            return found;
+        const firstgs = pattern.indexOf(GLOBSTAR, patternIndex);
+        const lastgs = pattern.lastIndexOf(GLOBSTAR);
+        const head = pattern.slice(patternIndex, firstgs);
+        const body = pattern.slice(firstgs + 1, partial ? undefined : lastgs);
+        const tail = partial ? [] : pattern.slice(lastgs + 1);
+        // split the body up into sections, and note the number of
+        // portions that must come after the start of each one
+        const segments = [[[], 0]];
+        let current = segments[0];
         let nonGsParts = 0;
         const nonGsPartsSums = [0];
         for (const b of body) {
             if (b === GLOBSTAR) {
                 nonGsPartsSums.push(nonGsParts);
-                currentBody = [[], 0];
-                bodySegments.push(currentBody);
+                current = [[], 0];
+                segments.push(current);
             }
             else {
-                currentBody[0].push(b);
+                current[0].push(b);
                 nonGsParts++;
             }
         }
-        let i = bodySegments.length - 1;
-        const fileLength = file.length - fileTailMatch;
-        for (const b of bodySegments) {
-            b[1] = fileLength - (nonGsPartsSums[i--] + b[0].length);
-        }
-        return !!this.#matchGlobStarBodySections(file, bodySegments, fileIndex, 0, partial, 0, !!fileTailMatch);
+        // the portions in this section and the ones after it
+        segments.forEach((b, i) => {
+            b[1] = nonGsParts - nonGsPartsSums[i];
+        });
+        const parts = { head, body, tail, segments };
+        byStart[key] = parts;
+        return parts;
     }
     // return false for "nope, not matching"
     // return null for "not matching, cannot keep trying"
     #matchGlobStarBodySections(file, 
-    // pattern section, last possible position for it
-    bodySegments, fileIndex, bodyIndex, partial, globStarDepth, sawTail) {
+    // pattern section, and the portions that it and the rest need
+    bodySegments, 
+    // the end of the file portions that the body can match
+    fileLength, fileIndex, bodyIndex, partial, globStarDepth, sawTail, 
+    // for each body segment, the last file index that a walk has
+    // already tried it at, or -1. A walk from a place does the same no
+    // matter how it got there, and it only comes back if it found no
+    // match, so a walk that gets to one stops. The walks of a segment
+    // only go forward: each walk of the one before it tries it at
+    // later places, and starts after the places that walk tried. So
+    // the places it was tried at are the ones up to this index.
+    tried) {
         // take the first body segment, and walk from fileIndex to its "after"
         // value at the end
         // If it doesn't match at that position, we increment, until we hit
@@ -59372,8 +60870,16 @@ class Minimatch {
         // can't possibly be a valid matching condition.
         const bs = bodySegments[bodyIndex];
         if (!bs) {
-            // just make sure that there's no bad dots
-            for (let i = fileIndex; i < file.length; i++) {
+            // with partial, the body is the rest of the pattern, so it
+            // matches if no portions are left, or only the '' of a trailing
+            // / (as a/* matches a/b/). A ** at the end walks them as its own
+            // empty section.
+            if (partial) {
+                return (fileIndex >= fileLength ||
+                    (fileIndex === fileLength - 1 && file[fileIndex] === ''));
+            }
+            // just make sure that there's no bad dots before the tail
+            for (let i = fileIndex; i < fileLength; i++) {
                 sawTail = true;
                 const f = file[i];
                 if (f === '.' ||
@@ -59384,19 +60890,28 @@ class Minimatch {
             }
             return sawTail;
         }
-        // have a non-globstar body section to test
-        const [body, after] = bs;
+        // have a non-globstar body section to test, up to the last index
+        // where it can start
+        const [body, need] = bs;
+        // with partial, the path can end before the body does
+        const after = partial ? fileLength : fileLength - need;
         while (fileIndex <= after) {
-            const m = this.#matchOne(file.slice(0, fileIndex + body.length), body, partial, fileIndex, 0);
+            if (fileIndex <= tried[bodyIndex])
+                return false;
+            tried[bodyIndex] = fileIndex;
+            const m = this.#matchOne(file, body, partial, fileIndex, 0, fileIndex + body.length);
             // if limit exceeded, no match. intentional false negative,
             // acceptable break in correctness for security.
             if (m && globStarDepth < this.maxGlobstarRecursion) {
                 // match! see if the rest match. if so, we're done!
-                const sub = this.#matchGlobStarBodySections(file, bodySegments, fileIndex + body.length, bodyIndex + 1, partial, globStarDepth + 1, sawTail);
+                const sub = this.#matchGlobStarBodySections(file, bodySegments, fileLength, fileIndex + body.length, bodyIndex + 1, partial, globStarDepth + 1, sawTail, tried);
                 if (sub !== false) {
                     return sub;
                 }
             }
+            // the ** does not walk past the last place the body can start
+            if (fileIndex === after)
+                break;
             const f = file[fileIndex];
             if (f === '.' ||
                 f === '..' ||
@@ -59408,39 +60923,27 @@ class Minimatch {
         // walked off. no point continuing
         return partial || null;
     }
-    #matchOne(file, pattern, partial, fileIndex, patternIndex) {
+    #matchOne(file, pattern, partial, fileIndex, patternIndex, 
+    // only match the file portions before this index
+    fileEnd = file.length) {
         let fi;
         let pi;
         let pl;
         let fl;
         for (fi = fileIndex,
             pi = patternIndex,
-            fl = file.length,
+            fl = Math.min(fileEnd, file.length),
             pl = pattern.length; fi < fl && pi < pl; fi++, pi++) {
-            this.debug('matchOne loop');
             let p = pattern[pi];
             let f = file[fi];
-            this.debug(pattern, p, f);
-            // should be impossible.
-            // some invalid regexp stuff in the set.
-            /* c8 ignore start */
+            // ubq: not measured: should be impossible
             if (p === false || p === GLOBSTAR) {
                 return false;
             }
-            /* c8 ignore stop */
             // something other than **
             // non-magic patterns just have to match exactly
-            // patterns with magic have been turned into regexps.
-            let hit;
-            if (typeof p === 'string') {
-                hit = f === p;
-                this.debug('string match', p, f, hit);
-            }
-            else {
-                hit = p.test(f);
-                this.debug('pattern match', p, f, hit);
-            }
-            if (!hit)
+            // patterns with magic have been turned into Matchers.
+            if (!portionMatch(p, f))
                 return false;
         }
         // Note: ending in / means that we'll get a final ""
@@ -59449,9 +60952,8 @@ class Minimatch {
         // If the file ends in /, then it can only match a
         // a pattern that ends in /, unless the pattern just
         // doesn't have any more for it. But, a/b/ should *not*
-        // match "a/b/*", even though "" matches against the
-        // [^/]*? pattern, except in partial mode, where it might
-        // simply not be reached yet.
+        // match "a/b/*", even though * can match "", except in
+        // partial mode, where it might simply not be reached yet.
         // However, a/b/ should still satisfy a/*
         // now either we fell off the end of the pattern, or we're done.
         if (fi === fl && pi === pl) {
@@ -59471,16 +60973,57 @@ class Minimatch {
             // empty segment of a file with a trailing slash.
             // a/* should match a/b/
             return fi === fl - 1 && file[fi] === '';
-            /* c8 ignore start */
         }
         else {
-            // should be unreachable.
+            // ubq: not measured: should be unreachable
             throw new Error('wtf?');
         }
-        /* c8 ignore stop */
     }
     braceExpand() {
         return braceExpand(this.pattern, this.options);
+    }
+    // Expand braces, except numeric ranges such as {0..999} with at
+    // least RANGE_MIN values. Each of those stays in its pattern as
+    // `<mark>0..999<mark>`, for the Matcher to test. If a range might
+    // be inside a [...] class, expand all of them instead.
+    #expandBraces() {
+        const { pattern } = this;
+        if (this.options.nobrace)
+            return this.braceExpand();
+        let code = 0xe000;
+        while (pattern.includes(String.fromCharCode(code))) {
+            if (++code > 0xf8ff)
+                return this.braceExpand();
+        }
+        const mark = String.fromCharCode(code);
+        let found = false;
+        const marked = pattern.replace(rangeRe, (m, lo, hi) => {
+            const a = Number(lo);
+            const b = Number(hi);
+            if (!Number.isSafeInteger(a) ||
+                !Number.isSafeInteger(b) ||
+                Math.abs(a - b) + 1 < RANGE_MIN) {
+                return m;
+            }
+            found = true;
+            return `${mark}${lo}..${hi}${mark}`;
+        });
+        if (!found)
+            return this.braceExpand();
+        const set = braceExpand(marked, this.options);
+        for (const p of set) {
+            for (const portion of p.split('/')) {
+                const c = portion.indexOf('[');
+                if (c !== -1 && c < portion.lastIndexOf(mark)) {
+                    return this.braceExpand();
+                }
+                if (!this.options.noext && inRepeatOrNegExt(portion, mark)) {
+                    return this.braceExpand();
+                }
+            }
+        }
+        this.#rangeMark = mark;
+        return set;
     }
     parse(pattern) {
         assertValidPattern(pattern);
@@ -59490,139 +61033,37 @@ class Minimatch {
             return GLOBSTAR;
         if (pattern === '')
             return '';
-        // far and away, the most common glob pattern parts are
-        // *, *.*, and *.<ext>  Add a fast check method for those.
-        let m;
-        let fastTest = null;
-        if ((m = pattern.match(starRE))) {
-            fastTest = options.dot ? starTestDot : starTest;
+        const { nocase, nocaseMagicOnly, noext = false, dot, normalize, } = options;
+        const rangeMark = this.#rangeMark;
+        const lit = rangeMark && pattern.includes(rangeMark) ?
+            undefined
+            : literal(pattern, noext);
+        // in nocase mode, a literal with cased chars still needs a
+        // Matcher, unless nocaseMagicOnly is set.
+        if (lit !== undefined &&
+            !(nocase &&
+                !nocaseMagicOnly &&
+                pattern.toUpperCase() !== pattern.toLowerCase())) {
+            return this.#norm(lit);
         }
-        else if ((m = pattern.match(starDotExtRE))) {
-            fastTest = (options.nocase ?
-                options.dot ?
-                    starDotExtTestNocaseDot
-                    : starDotExtTestNocase
-                : options.dot ? starDotExtTestDot
-                    : starDotExtTest)(m[1]);
-        }
-        else if ((m = pattern.match(qmarksRE))) {
-            fastTest = (options.nocase ?
-                options.dot ?
-                    qmarksTestNocaseDot
-                    : qmarksTestNocase
-                : options.dot ? qmarksTestDot
-                    : qmarksTest)(m);
-        }
-        else if ((m = pattern.match(starDotStarRE))) {
-            fastTest = options.dot ? starDotStarTestDot : starDotStarTest;
-        }
-        else if ((m = pattern.match(dotStarRE))) {
-            fastTest = dotStarTest;
-        }
-        const re = AST.fromGlob(pattern, this.options).toMMPattern();
-        if (fastTest && typeof re === 'object') {
-            // Avoids overriding in frozen environments
-            Reflect.defineProperty(re, 'test', { value: fastTest });
-        }
-        return re;
-    }
-    makeRe() {
-        if (this.regexp || this.regexp === false)
-            return this.regexp;
-        // at this point, this.set is a 2d array of partial
-        // pattern strings, or "**".
-        //
-        // It's better to use .match().  This function shouldn't
-        // be used, really, but it's pretty convenient sometimes,
-        // when you just want to work with a regex.
-        const set = this.set;
-        if (!set.length) {
-            this.regexp = false;
-            return this.regexp;
-        }
-        const options = this.options;
-        const twoStar = options.noglobstar ? esm_star
-            : options.dot ? twoStarDot
-                : twoStarNoDot;
-        const flags = new Set(options.nocase ? ['i'] : []);
-        // regexpify non-globstar patterns
-        // if ** is only item, then we just do one twoStar
-        // if ** is first, and there are more, prepend (\/|twoStar\/)? to next
-        // if ** is last, append (\/twoStar|) to previous
-        // if ** is in the middle, append (\/|\/twoStar\/) to previous
-        // then filter out GLOBSTAR symbols
-        let re = set
-            .map(pattern => {
-            const pp = pattern.map(p => {
-                if (p instanceof RegExp) {
-                    for (const f of p.flags.split(''))
-                        flags.add(f);
-                }
-                return (typeof p === 'string' ? esm_regExpEscape(p)
-                    : p === GLOBSTAR ? GLOBSTAR
-                        : p._src);
+        if (this.#pending)
+            return PENDING;
+        let m = this.#matchers.get(pattern);
+        if (!m) {
+            if (!noext)
+                assertValidExtglobs(pattern);
+            m = new Matcher(pattern, {
+                nocase,
+                noext,
+                dot,
+                normalize,
+                ...(rangeMark && { rangeMark }),
             });
-            pp.forEach((p, i) => {
-                const next = pp[i + 1];
-                const prev = pp[i - 1];
-                if (p !== GLOBSTAR || prev === GLOBSTAR) {
-                    return;
-                }
-                if (prev === undefined) {
-                    if (next !== undefined && next !== GLOBSTAR) {
-                        pp[i + 1] = '(?:\\/|' + twoStar + '\\/)?' + next;
-                    }
-                    else {
-                        pp[i] = twoStar;
-                    }
-                }
-                else if (next === undefined) {
-                    pp[i - 1] = prev + '(?:\\/|\\/' + twoStar + ')?';
-                }
-                else if (next !== GLOBSTAR) {
-                    pp[i - 1] = prev + '(?:\\/|\\/' + twoStar + '\\/)' + next;
-                    pp[i + 1] = GLOBSTAR;
-                }
-            });
-            const filtered = pp.filter(p => p !== GLOBSTAR);
-            // For partial matches, we need to make the pattern match
-            // any prefix of the full path. We do this by generating
-            // alternative patterns that match progressively longer prefixes.
-            if (this.partial && filtered.length >= 1) {
-                const prefixes = [];
-                for (let i = 1; i <= filtered.length; i++) {
-                    prefixes.push(filtered.slice(0, i).join('/'));
-                }
-                return '(?:' + prefixes.join('|') + ')';
-            }
-            return filtered.join('/');
-        })
-            .join('|');
-        // need to wrap in parens if we had more than one thing with |,
-        // otherwise only the first will be anchored to ^ and the last to $
-        const [open, close] = set.length > 1 ? ['(?:', ')'] : ['', ''];
-        // must match entire pattern
-        // ending in a * or ** will make it less strict.
-        re = '^' + open + re + close + '$';
-        // In partial mode, '/' should always match as it's a valid prefix for any pattern
-        if (this.partial) {
-            re = '^(?:\\/|' + open + re.slice(1, -1) + close + ')$';
+            this.#matchers.set(pattern, m);
         }
-        // can match anything, as long as it's not this.
-        if (this.negate)
-            re = '^(?!' + re + ').+$';
-        try {
-            this.regexp = new RegExp(re, [...flags].join(''));
-            /* c8 ignore start */
-        }
-        catch {
-            // should be impossible
-            this.regexp = false;
-        }
-        /* c8 ignore stop */
-        return this.regexp;
+        return m;
     }
-    slashSplit(p) {
+    #slashSplit(p) {
         // if p starts with // on windows, we preserve that
         // so that UNC paths aren't broken.  Otherwise, any number of
         // / characters are coalesced into one, unless
@@ -59639,7 +61080,6 @@ class Minimatch {
         }
     }
     match(f, partial = this.partial) {
-        this.debug('match', f, this.pattern);
         // short-circuit in the case of busted things.
         // comments, etc.
         if (this.comment) {
@@ -59652,19 +61092,36 @@ class Minimatch {
             return true;
         }
         const options = this.options;
-        // windows: need to use /, not \
-        if (this.isWindows) {
-            f = f.split('\\').join('/');
+        // treat the test path as a set of pathparts. If it was not just
+        // split or checked, check that it can match before splitting it.
+        let split = this.#cachedSplit(f);
+        if (!split) {
+            // the checks look at the path as given, so not if it is
+            // normalized
+            if (!partial &&
+                !this.#form &&
+                (this.#endCheck || this.#literalCheck) &&
+                lastChecked !== f) {
+                lastChecked = f;
+                const can = this.#canMatch(f);
+                if (can === 'no')
+                    return options.flipNegate ? false : this.negate;
+                if (can === 'yes')
+                    return options.flipNegate ? true : !this.negate;
+            }
+            split = this.#split(f);
         }
-        // treat the test path as a set of pathparts.
-        const ff = this.slashSplit(f);
-        this.debug(this.pattern, 'split', ff);
+        const ff = split.parts;
+        // the parts after level 2 resolves them, kept for the next pattern
+        // that tests the same path
+        const resolved = this.#level2 ?
+            (split.resolved ??= this.#levelTwoFileOptimize(ff))
+            : ff;
         // just ONE of the pattern sets in this.set needs to match
         // in order for it to be valid.  If negating, then just one
         // match means that we have failed.
         // Either way, return on the first hit.
         const set = this.set;
-        this.debug(this.pattern, 'set', set);
         // Find the basename of the path by looking for the last non-empty segment
         let filename = ff[ff.length - 1];
         if (!filename) {
@@ -59672,12 +61129,16 @@ class Minimatch {
                 filename = ff[i];
             }
         }
-        for (const pattern of set) {
-            let file = ff;
-            if (options.matchBase && pattern.length === 1) {
-                file = [filename];
-            }
-            const hit = this.matchOne(file, pattern, partial);
+        for (let r = 0; r < set.length; r++) {
+            const pattern = set[r];
+            const shape = partial ? undefined : this.#shapes[r];
+            // level 2 does not change a path of one portion
+            const hit = shape === 'base' ?
+                portionMatch(pattern[0], filename)
+                : shape ? this.#matchShape(resolved, pattern, shape)
+                    : options.matchBase && pattern.length === 1 ?
+                        this.#matchRow([filename], [filename], pattern, partial)
+                        : this.#matchRow(ff, resolved, pattern, partial);
             if (hit) {
                 if (options.flipNegate) {
                     return true;
@@ -59696,1098 +61157,75 @@ class Minimatch {
         return minimatch.defaults(def).Minimatch;
     }
 }
-/* c8 ignore start */
 
 
-
-/* c8 ignore stop */
-minimatch.AST = AST;
 minimatch.Minimatch = Minimatch;
 minimatch.escape = escape_escape;
 minimatch.unescape = unescape_unescape;
 //# sourceMappingURL=index.js.map
-// EXTERNAL MODULE: external "node:url"
-var external_node_url_ = __nccwpck_require__(3136);
-// EXTERNAL MODULE: external "node:diagnostics_channel"
-var external_node_diagnostics_channel_ = __nccwpck_require__(3053);
-;// CONCATENATED MODULE: ./node_modules/lru-cache/dist/esm/node/index.min.js
-var S=(0,external_node_diagnostics_channel_.channel)("lru-cache:metrics"),W=(0,external_node_diagnostics_channel_.tracingChannel)("lru-cache");var L=typeof performance=="object"&&performance&&typeof performance.now=="function"?performance:Date;var R=()=>S.hasSubscribers||W.hasSubscribers,U=new Set,M=typeof process=="object"&&process?process:{},k=(d,e,t,i)=>{typeof M.emitWarning=="function"?M.emitWarning(d,e,t,i):console.error(`[${t}] ${e}: ${d}`)},H=d=>!U.has(d);var T=d=>!!d&&d===Math.floor(d)&&d>0&&isFinite(d),j=d=>T(d)?d<=Math.pow(2,8)?Uint8Array:d<=Math.pow(2,16)?Uint16Array:d<=Math.pow(2,32)?Uint32Array:d<=Number.MAX_SAFE_INTEGER?O:null:null,O=class extends Array{constructor(e){super(e),this.fill(0)}},x=class d{heap;length;static#o=!1;static create(e){let t=j(e);if(!t)return[];d.#o=!0;let i=new d(e,t);return d.#o=!1,i}constructor(e,t){if(!d.#o)throw new TypeError("instantiate Stack using Stack.create(n)");this.heap=new t(e),this.length=0}push(e){this.heap[this.length++]=e}pop(){return this.heap[--this.length]}},I=class d{#o;#c;#S;#O;#w;#M;#I;#m;get perf(){return this.#m}ttl;ttlResolution;ttlAutopurge;updateAgeOnGet;updateAgeOnHas;allowStale;noDisposeOnSet;noUpdateTTL;maxEntrySize;sizeCalculation;noDeleteOnFetchRejection;noDeleteOnStaleGet;allowStaleOnFetchAbort;allowStaleOnFetchRejection;ignoreFetchAbort;backgroundFetchSize;#n;#b;#s;#i;#t;#l;#u;#a;#h;#y;#r;#_;#F;#d;#g;#T;#U;#f;#D;static unsafeExposeInternals(e){return{starts:e.#F,ttls:e.#d,autopurgeTimers:e.#g,sizes:e.#_,keyMap:e.#s,keyList:e.#i,valList:e.#t,next:e.#l,prev:e.#u,get head(){return e.#a},get tail(){return e.#h},free:e.#y,isBackgroundFetch:t=>e.#e(t),backgroundFetch:(t,i,s,n)=>e.#P(t,i,s,n),moveToTail:t=>e.#L(t),indexes:t=>e.#A(t),rindexes:t=>e.#z(t),isStale:t=>e.#p(t)}}get max(){return this.#o}get maxSize(){return this.#c}get calculatedSize(){return this.#b}get size(){return this.#n}get fetchMethod(){return this.#M}get memoMethod(){return this.#I}get dispose(){return this.#S}get onInsert(){return this.#O}get disposeAfter(){return this.#w}constructor(e){let{max:t=0,ttl:i,ttlResolution:s=1,ttlAutopurge:n,updateAgeOnGet:o,updateAgeOnHas:l,allowStale:h,dispose:r,onInsert:c,disposeAfter:m,noDisposeOnSet:_,noUpdateTTL:u,maxSize:g=0,maxEntrySize:f=0,sizeCalculation:y,fetchMethod:a,memoMethod:w,noDeleteOnFetchRejection:F,noDeleteOnStaleGet:b,allowStaleOnFetchRejection:p,allowStaleOnFetchAbort:A,ignoreFetchAbort:z,backgroundFetchSize:C=1,perf:E}=e;if(this.backgroundFetchSize=C,E!==void 0&&typeof E?.now!="function")throw new TypeError("perf option must have a now() method if specified");if(this.#m=E??L,t!==0&&!T(t))throw new TypeError("max option must be a nonnegative integer");let v=t?j(t):Array;if(!v)throw new Error("invalid max value: "+t);if(this.#o=t,this.#c=g,this.maxEntrySize=f||this.#c,this.sizeCalculation=y,this.sizeCalculation){if(!this.#c&&!this.maxEntrySize)throw new TypeError("cannot set sizeCalculation without setting maxSize or maxEntrySize");if(typeof this.sizeCalculation!="function")throw new TypeError("sizeCalculation set to non-function")}if(w!==void 0&&typeof w!="function")throw new TypeError("memoMethod must be a function if defined");if(this.#I=w,a!==void 0&&typeof a!="function")throw new TypeError("fetchMethod must be a function if specified");if(this.#M=a,this.#U=!!a,this.#s=new Map,this.#i=Array.from({length:t}).fill(void 0),this.#t=Array.from({length:t}).fill(void 0),this.#l=new v(t),this.#u=new v(t),this.#a=0,this.#h=0,this.#y=x.create(t),this.#n=0,this.#b=0,typeof r=="function"&&(this.#S=r),typeof c=="function"&&(this.#O=c),typeof m=="function"?(this.#w=m,this.#r=[]):(this.#w=void 0,this.#r=void 0),this.#T=!!this.#S,this.#D=!!this.#O,this.#f=!!this.#w,this.noDisposeOnSet=!!_,this.noUpdateTTL=!!u,this.noDeleteOnFetchRejection=!!F,this.allowStaleOnFetchRejection=!!p,this.allowStaleOnFetchAbort=!!A,this.ignoreFetchAbort=!!z,this.maxEntrySize!==0){if(this.#c!==0&&!T(this.#c))throw new TypeError("maxSize must be a positive integer if specified");if(!T(this.maxEntrySize))throw new TypeError("maxEntrySize must be a positive integer if specified");this.#X()}if(this.allowStale=!!h,this.noDeleteOnStaleGet=!!b,this.updateAgeOnGet=!!o,this.updateAgeOnHas=!!l,this.ttlResolution=T(s)||s===0?s:1,this.ttlAutopurge=!!n,this.ttl=i||0,this.ttl){if(!T(this.ttl))throw new TypeError("ttl must be a positive integer if specified");this.#k()}if(this.#o===0&&this.ttl===0&&this.#c===0)throw new TypeError("At least one of max, maxSize, or ttl is required");if(!this.ttlAutopurge&&!this.#o&&!this.#c){let D="LRU_CACHE_UNBOUNDED";H(D)&&(U.add(D),k("TTL caching without ttlAutopurge, max, or maxSize can result in unbounded memory consumption.","UnboundedCacheWarning",D,d))}}getRemainingTTL(e){return this.#s.has(e)?1/0:0}#k(){let e=new O(this.#o),t=new O(this.#o);this.#d=e,this.#F=t;let i=this.ttlAutopurge?Array.from({length:this.#o}):void 0;this.#g=i,this.#H=(h,r,c=this.#m.now())=>{t[h]=r!==0?c:0,e[h]=r,s(h,r)},this.#R=h=>{t[h]=e[h]!==0?this.#m.now():0,s(h,e[h])};let s=this.ttlAutopurge?(h,r)=>{if(i?.[h]&&(clearTimeout(i[h]),i[h]=void 0),r&&r!==0&&i){let c=setTimeout(()=>{this.#p(h)?(this.#E(this.#i[h],"expire"),i[h]=void 0):s(h,l(h))},r+1);c.unref&&c.unref(),i[h]=c}}:()=>{};this.#v=(h,r)=>{if(e[r]){let c=e[r],m=t[r];if(!c||!m)return;h.ttl=c,h.start=m,h.now=n||o();let _=h.now-m;h.remainingTTL=c-_}};let n=0,o=()=>{let h=this.#m.now();if(this.ttlResolution>0){n=h;let r=setTimeout(()=>n=0,this.ttlResolution);r.unref&&r.unref()}return h};this.getRemainingTTL=h=>{let r=this.#s.get(h);return r===void 0?0:l(r)};let l=h=>{let r=e[h],c=t[h];if(!r||!c)return 1/0;let m=(n||o())-c;return r-m};this.#p=h=>{let r=t[h],c=e[h];return!!c&&!!r&&(n||o())-r>c}}#R=()=>{};#v=()=>{};#H=()=>{};#p=()=>!1;#X(){let e=new O(this.#o);this.#b=0,this.#_=e,this.#x=t=>{this.#b-=e[t],e[t]=0},this.#N=(t,i,s,n)=>{if(!T(s)){if(this.#e(i))return this.backgroundFetchSize;if(n){if(typeof n!="function")throw new TypeError("sizeCalculation must be a function");if(s=n(i,t),!T(s))throw new TypeError("sizeCalculation return invalid (expect positive integer)")}else throw new TypeError("invalid size value (must be positive integer). When maxSize or maxEntrySize is used, sizeCalculation or size must be set.")}return s},this.#j=(t,i,s)=>{if(e[t]=i,this.#c){let n=this.#c-e[t];for(;this.#b>n;)this.#G(!0)}this.#b+=e[t],s&&(s.entrySize=i,s.totalCalculatedSize=this.#b)}}#x=e=>{};#j=(e,t,i)=>{};#N=(e,t,i,s)=>{if(i||s)throw new TypeError("cannot set size without setting maxSize or maxEntrySize on cache");return 0};*#A({allowStale:e=this.allowStale}={}){if(this.#n)for(let t=this.#h;this.#V(t)&&((e||!this.#p(t))&&(yield t),t!==this.#a);)t=this.#u[t]}*#z({allowStale:e=this.allowStale}={}){if(this.#n)for(let t=this.#a;this.#V(t)&&((e||!this.#p(t))&&(yield t),t!==this.#h);)t=this.#l[t]}#V(e){return e!==void 0&&this.#s.get(this.#i[e])===e}*entries(){for(let e of this.#A())this.#t[e]!==void 0&&this.#i[e]!==void 0&&!this.#e(this.#t[e])&&(yield[this.#i[e],this.#t[e]])}*rentries(){for(let e of this.#z())this.#t[e]!==void 0&&this.#i[e]!==void 0&&!this.#e(this.#t[e])&&(yield[this.#i[e],this.#t[e]])}*keys(){for(let e of this.#A()){let t=this.#i[e];t!==void 0&&!this.#e(this.#t[e])&&(yield t)}}*rkeys(){for(let e of this.#z()){let t=this.#i[e];t!==void 0&&!this.#e(this.#t[e])&&(yield t)}}*values(){for(let e of this.#A())this.#t[e]!==void 0&&!this.#e(this.#t[e])&&(yield this.#t[e])}*rvalues(){for(let e of this.#z())this.#t[e]!==void 0&&!this.#e(this.#t[e])&&(yield this.#t[e])}[Symbol.iterator](){return this.entries()}[Symbol.toStringTag]="LRUCache";find(e,t={}){for(let i of this.#A()){let s=this.#t[i],n=this.#e(s)?s.__staleWhileFetching:s;if(n!==void 0&&e(n,this.#i[i],this))return this.#C(this.#i[i],t)}}forEach(e,t=this){for(let i of this.#A()){let s=this.#t[i],n=this.#e(s)?s.__staleWhileFetching:s;n!==void 0&&e.call(t,n,this.#i[i],this)}}rforEach(e,t=this){for(let i of this.#z()){let s=this.#t[i],n=this.#e(s)?s.__staleWhileFetching:s;n!==void 0&&e.call(t,n,this.#i[i],this)}}purgeStale(){let e=!1;for(let t of this.#z({allowStale:!0}))this.#p(t)&&(this.#E(this.#i[t],"expire"),e=!0);return e}info(e){let t=this.#s.get(e);if(t===void 0)return;let i=this.#t[t],s=this.#e(i)?i.__staleWhileFetching:i;if(s===void 0)return;let n={value:s};if(this.#d&&this.#F){let o=this.#d[t],l=this.#F[t];if(o&&l){let h=o-(this.#m.now()-l);n.ttl=h,n.start=Date.now()}}return this.#_&&(n.size=this.#_[t]),n}dump(){let e=[];for(let t of this.#A({allowStale:!0})){let i=this.#i[t],s=this.#t[t],n=this.#e(s)?s.__staleWhileFetching:s;if(n===void 0||i===void 0)continue;let o={value:n};if(this.#d&&this.#F){o.ttl=this.#d[t];let l=this.#m.now()-this.#F[t];o.start=Math.floor(Date.now()-l)}this.#_&&(o.size=this.#_[t]),e.unshift([i,o])}return e}load(e){this.clear();for(let[t,i]of e){if(i.start){let s=Date.now()-i.start;i.start=this.#m.now()-s}this.#W(t,i.value,i)}}set(e,t,i={}){let{status:s=S.hasSubscribers?{}:void 0}=i;i.status=s,s&&(s.op="set",s.key=e,t!==void 0&&(s.value=t),s.cache=this);let n=this.#W(e,t,i);return s&&S.hasSubscribers&&S.publish(s),n}#W(e,t,i,s){let{ttl:n=this.ttl,start:o,noDisposeOnSet:l=this.noDisposeOnSet,sizeCalculation:h=this.sizeCalculation,status:r}=i,c=this.#e(t);if(t===void 0)return r&&(r.set="deleted"),this.delete(e),this;let{noUpdateTTL:m=this.noUpdateTTL}=i;r&&!c&&(r.value=t);let _=this.#N(e,t,i.size||0,h,r);if(this.maxEntrySize&&_>this.maxEntrySize)return this.#E(e,"set"),r&&(r.set="miss",r.maxEntrySizeExceeded=!0),this;let u=this.#n===0?void 0:this.#s.get(e);if(u===void 0)u=this.#n===0?this.#h:this.#y.length!==0?this.#y.pop():this.#n===this.#o?this.#G(!1):this.#n,this.#i[u]=e,this.#t[u]=t,this.#s.set(e,u),this.#l[this.#h]=u,this.#u[u]=this.#h,this.#h=u,this.#n++,this.#j(u,_,r),r&&(r.set="add"),m=!1,this.#D&&!c&&this.#O?.(t,e,"add");else{this.#L(u);let g=this.#t[u];if(t!==g){if(!l)if(this.#e(g)){g!==s&&g.__abortController.abort(new Error("replaced"));let{__staleWhileFetching:f}=g;f!==void 0&&f!==t&&(this.#T&&this.#S?.(f,e,"set"),this.#f&&this.#r?.push([f,e,"set"]))}else this.#T&&this.#S?.(g,e,"set"),this.#f&&this.#r?.push([g,e,"set"]);if(this.#x(u),this.#j(u,_,r),this.#t[u]=t,!c){let f=g&&this.#e(g)?g.__staleWhileFetching:g,y=f===void 0?"add":t!==f?"replace":"update";r&&(r.set=y,f!==void 0&&(r.oldValue=f)),this.#D&&this.onInsert?.(t,e,y)}}else c||(r&&(r.set="update"),this.#D&&this.onInsert?.(t,e,"update"))}if(n!==0&&!this.#d&&this.#k(),this.#d&&(m||this.#H(u,n,o),r&&this.#v(r,u)),!l&&this.#f&&this.#r){let g=this.#r,f;for(;f=g?.shift();)this.#w?.(...f)}return this}pop(){try{for(;this.#n;){let e=this.#t[this.#a];if(this.#G(!0),this.#e(e)){if(e.__staleWhileFetching)return e.__staleWhileFetching}else if(e!==void 0)return e}}finally{if(this.#f&&this.#r){let e=this.#r,t;for(;t=e?.shift();)this.#w?.(...t)}}}#G(e){let t=this.#a,i=this.#i[t],s=this.#t[t],n=this.#e(s);n&&s.__abortController.abort(new Error("evicted"));let o=n?s.__staleWhileFetching:s;return(this.#T||this.#f)&&o!==void 0&&(this.#T&&this.#S?.(o,i,"evict"),this.#f&&this.#r?.push([o,i,"evict"])),this.#x(t),this.#g?.[t]&&(clearTimeout(this.#g[t]),this.#g[t]=void 0),e&&(this.#i[t]=void 0,this.#t[t]=void 0,this.#y.push(t)),this.#n===1?(this.#a=this.#h=0,this.#y.length=0):this.#a=this.#l[t],this.#s.delete(i),this.#n--,t}has(e,t={}){let{status:i=S.hasSubscribers?{}:void 0}=t;t.status=i,i&&(i.op="has",i.key=e,i.cache=this);let s=this.#Y(e,t);return S.hasSubscribers&&S.publish(i),s}#Y(e,t={}){let{updateAgeOnHas:i=this.updateAgeOnHas,status:s}=t,n=this.#s.get(e);if(n!==void 0){let o=this.#t[n];if(this.#e(o)&&o.__staleWhileFetching===void 0)return!1;if(this.#p(n))s&&(s.has="stale",this.#v(s,n));else return i&&this.#R(n),s&&(s.has="hit",this.#v(s,n)),!0}else s&&(s.has="miss");return!1}peek(e,t={}){let{status:i=R()?{}:void 0}=t;i&&(i.op="peek",i.key=e,i.cache=this),t.status=i;let s=this.#J(e,t);return S.hasSubscribers&&S.publish(i),s}#J(e,t){let{status:i,allowStale:s=this.allowStale}=t,n=this.#s.get(e);if(n===void 0||!s&&this.#p(n)){i&&(i.peek=n===void 0?"miss":"stale");return}let o=this.#t[n],l=this.#e(o)?o.__staleWhileFetching:o;return i&&(l!==void 0?(i.peek="hit",i.value=l):i.peek="miss"),l}#P(e,t,i,s){let n=t===void 0?void 0:this.#t[t];if(this.#e(n))return n;let o=new AbortController,{signal:l}=i;l?.addEventListener("abort",()=>o.abort(l.reason),{signal:o.signal});let h={signal:o.signal,options:i,context:s},r=(f,y=!1)=>{let{aborted:a}=o.signal,w=i.ignoreFetchAbort&&f!==void 0,F=i.ignoreFetchAbort||!!(i.allowStaleOnFetchAbort&&f!==void 0);if(i.status&&(a&&!y?(i.status.fetchAborted=!0,i.status.fetchError=o.signal.reason,w&&(i.status.fetchAbortIgnored=!0)):i.status.fetchResolved=!0),a&&!w&&!y)return m(o.signal.reason,F);let b=u,p=this.#t[t];return(p===u||p===void 0&&w&&y)&&(f===void 0?b.__staleWhileFetching!==void 0?this.#t[t]=b.__staleWhileFetching:this.#E(e,"fetch"):(i.status&&(i.status.fetchUpdated=!0),this.#W(e,f,h.options,b))),f},c=f=>(i.status&&(i.status.fetchRejected=!0,i.status.fetchError=f),m(f,!1)),m=(f,y)=>{let{aborted:a}=o.signal,w=a&&i.allowStaleOnFetchAbort,F=w||i.allowStaleOnFetchRejection,b=F||i.noDeleteOnFetchRejection,p=u;if(this.#t[t]===u&&(!b||!y&&p.__staleWhileFetching===void 0?this.#E(e,"fetch"):w||(this.#t[t]=p.__staleWhileFetching)),F)return i.status&&p.__staleWhileFetching!==void 0&&(i.status.returnedStale=!0),p.__staleWhileFetching;if(p.__returned===p)throw f},_=(f,y)=>{let a=this.#M?.(e,n,h);o.signal.addEventListener("abort",()=>{(!i.ignoreFetchAbort||i.allowStaleOnFetchAbort)&&(f(void 0),i.allowStaleOnFetchAbort&&(f=w=>r(w,!0)))}),a&&a instanceof Promise?a.then(w=>f(w===void 0?void 0:w),y):a!==void 0&&f(a)};i.status&&(i.status.fetchDispatched=!0);let u=new Promise(_).then(r,c),g=Object.assign(u,{__abortController:o,__staleWhileFetching:n,__returned:void 0});return t===void 0?(this.#W(e,g,{...h.options,status:void 0}),t=this.#s.get(e)):this.#t[t]=g,g}#e(e){if(!this.#U)return!1;let t=e;return!!t&&t instanceof Promise&&t.hasOwnProperty("__staleWhileFetching")&&t.__abortController instanceof AbortController}fetch(e,t={}){let i=W.hasSubscribers,{status:s=R()?{}:void 0}=t;t.status=s,s&&t.context&&(s.context=t.context);let n=this.#B(e,t);return s&&i&&(s.trace=!0,W.tracePromise(()=>n,s).catch(()=>{})),n}async#B(e,t={}){let{allowStale:i=this.allowStale,updateAgeOnGet:s=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,ttl:o=this.ttl,noDisposeOnSet:l=this.noDisposeOnSet,size:h=0,sizeCalculation:r=this.sizeCalculation,noUpdateTTL:c=this.noUpdateTTL,noDeleteOnFetchRejection:m=this.noDeleteOnFetchRejection,allowStaleOnFetchRejection:_=this.allowStaleOnFetchRejection,ignoreFetchAbort:u=this.ignoreFetchAbort,allowStaleOnFetchAbort:g=this.allowStaleOnFetchAbort,context:f,forceRefresh:y=!1,status:a,signal:w}=t;if(a&&(a.op="fetch",a.key=e,y&&(a.forceRefresh=!0),a.cache=this),!this.#U)return a&&(a.fetch="get"),this.#C(e,{allowStale:i,updateAgeOnGet:s,noDeleteOnStaleGet:n,status:a});let F={allowStale:i,updateAgeOnGet:s,noDeleteOnStaleGet:n,ttl:o,noDisposeOnSet:l,size:h,sizeCalculation:r,noUpdateTTL:c,noDeleteOnFetchRejection:m,allowStaleOnFetchRejection:_,allowStaleOnFetchAbort:g,ignoreFetchAbort:u,status:a,signal:w},b=this.#s.get(e);if(b===void 0){a&&(a.fetch="miss");let p=this.#P(e,b,F,f);return p.__returned=p}else{let p=this.#t[b];if(this.#e(p)){let v=i&&p.__staleWhileFetching!==void 0;return a&&(a.fetch="inflight",v&&(a.returnedStale=!0)),v?p.__staleWhileFetching:p.__returned=p}let A=this.#p(b);if(!y&&!A)return a&&(a.fetch="hit"),this.#L(b),s&&this.#R(b),a&&this.#v(a,b),p;let z=this.#P(e,b,F,f),E=z.__staleWhileFetching!==void 0&&i;return a&&(a.fetch=A?"stale":"refresh",E&&A&&(a.returnedStale=!0)),E?z.__staleWhileFetching:z.__returned=z}}forceFetch(e,t={}){let i=W.hasSubscribers,{status:s=R()?{}:void 0}=t;t.status=s,s&&t.context&&(s.context=t.context);let n=this.#K(e,t);return s&&i&&(s.trace=!0,W.tracePromise(()=>n,s).catch(()=>{})),n}async#K(e,t={}){let i=await this.#B(e,t);if(i===void 0)throw new Error("fetch() returned undefined");return i}memo(e,t={}){let{status:i=S.hasSubscribers?{}:void 0}=t;t.status=i,i&&(i.op="memo",i.key=e,t.context&&(i.context=t.context),i.cache=this);let s=this.#Q(e,t);return i&&(i.value=s),S.hasSubscribers&&S.publish(i),s}#Q(e,t={}){let i=this.#I;if(!i)throw new Error("no memoMethod provided to constructor");let{context:s,status:n,forceRefresh:o,...l}=t;n&&o&&(n.forceRefresh=!0);let h=this.#C(e,l),r=o||h===void 0;if(n&&(n.memo=r?"miss":"hit",r||(n.value=h)),!r)return h;let c=i(e,h,{options:l,context:s});return n&&(n.value=c),this.#W(e,c,l),c}get(e,t={}){let{status:i=S.hasSubscribers?{}:void 0}=t;t.status=i,i&&(i.op="get",i.key=e,i.cache=this);let s=this.#C(e,t);return i&&(s!==void 0&&(i.value=s),S.hasSubscribers&&S.publish(i)),s}#C(e,t={}){let{allowStale:i=this.allowStale,updateAgeOnGet:s=this.updateAgeOnGet,noDeleteOnStaleGet:n=this.noDeleteOnStaleGet,status:o}=t,l=this.#s.get(e);if(l===void 0){o&&(o.get="miss");return}let h=this.#t[l],r=this.#e(h);return o&&this.#v(o,l),this.#p(l)?r?(o&&(o.get="stale-fetching"),i&&h.__staleWhileFetching!==void 0?(o&&(o.returnedStale=!0),h.__staleWhileFetching):void 0):(n||this.#E(e,"expire"),o&&(o.get="stale"),i?(o&&(o.returnedStale=!0),h):void 0):(o&&(o.get=r?"fetching":"hit"),this.#L(l),s&&this.#R(l),r?h.__staleWhileFetching:h)}#$(e,t){this.#u[t]=e,this.#l[e]=t}#L(e){e!==this.#h&&(e===this.#a?this.#a=this.#l[e]:this.#$(this.#u[e],this.#l[e]),this.#$(this.#h,e),this.#h=e)}delete(e){return this.#E(e,"delete")}#E(e,t){S.hasSubscribers&&S.publish({op:"delete",delete:t,key:e,cache:this});let i=!1;if(this.#n!==0){let s=this.#s.get(e);if(s!==void 0)if(this.#g?.[s]&&(clearTimeout(this.#g[s]),this.#g[s]=void 0),i=!0,this.#n===1)this.#q(t);else{this.#x(s);let n=this.#t[s];if(this.#e(n)?n.__abortController.abort(new Error("deleted")):(this.#T||this.#f)&&(this.#T&&this.#S?.(n,e,t),this.#f&&this.#r?.push([n,e,t])),this.#s.delete(e),this.#i[s]=void 0,this.#t[s]=void 0,s===this.#h)this.#h=this.#u[s];else if(s===this.#a)this.#a=this.#l[s];else{let o=this.#u[s];this.#l[o]=this.#l[s];let l=this.#l[s];this.#u[l]=this.#u[s]}this.#n--,this.#y.push(s)}}if(this.#f&&this.#r?.length){let s=this.#r,n;for(;n=s?.shift();)this.#w?.(...n)}return i}clear(){return this.#q("delete")}#q(e){for(let t of this.#z({allowStale:!0})){let i=this.#t[t];if(this.#e(i))i.__abortController.abort(new Error("deleted"));else{let s=this.#i[t];this.#T&&this.#S?.(i,s,e),this.#f&&this.#r?.push([i,s,e])}}if(this.#s.clear(),this.#t.fill(void 0),this.#i.fill(void 0),this.#d&&this.#F){this.#d.fill(0),this.#F.fill(0);for(let t of this.#g??[])t!==void 0&&clearTimeout(t);this.#g?.fill(void 0)}if(this.#_&&this.#_.fill(0),this.#a=0,this.#h=0,this.#y.length=0,this.#b=0,this.#n=0,this.#f&&this.#r){let t=this.#r,i;for(;i=t?.shift();)this.#w?.(...i)}}};
-//# sourceMappingURL=index.min.js.map
+;// external "node:url"
 
-// EXTERNAL MODULE: external "node:path"
-var external_node_path_ = __nccwpck_require__(6760);
-;// CONCATENATED MODULE: external "node:fs"
-const external_node_fs_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:fs");
-var external_node_fs_namespaceObject_0 = /*#__PURE__*/__nccwpck_require__.t(external_node_fs_namespaceObject, 2);
-// EXTERNAL MODULE: external "node:fs/promises"
-var promises_ = __nccwpck_require__(1455);
-// EXTERNAL MODULE: external "node:events"
-var external_node_events_ = __nccwpck_require__(8474);
-// EXTERNAL MODULE: external "node:stream"
-var external_node_stream_ = __nccwpck_require__(7075);
-;// CONCATENATED MODULE: external "node:string_decoder"
-const external_node_string_decoder_namespaceObject = __WEBPACK_EXTERNAL_createRequire(import.meta.url)("node:string_decoder");
-;// CONCATENATED MODULE: ./node_modules/minipass/dist/esm/index.js
-const proc = typeof process === 'object' && process
-    ? process
-    : {
-        stdout: null,
-        stderr: null,
-    };
+;// external "node:path"
 
+;// external "node:fs"
+const external_node_fs_namespaceObject = __WEBPACK_EXTERNAL_MODULE_node_fs_75ed2103__;
+;// external "node:fs/promises"
 
-
-/**
- * Return true if the argument is a Minipass stream, Node stream, or something
- * else that Minipass can interact with.
- */
-const isStream = (s) => !!s &&
-    typeof s === 'object' &&
-    (s instanceof Minipass ||
-        s instanceof external_node_stream_ ||
-        isReadable(s) ||
-        isWritable(s));
-/**
- * Return true if the argument is a valid {@link Minipass.Readable}
- */
-const isReadable = (s) => !!s &&
-    typeof s === 'object' &&
-    s instanceof external_node_events_.EventEmitter &&
-    typeof s.pipe === 'function' &&
-    // node core Writable streams have a pipe() method, but it throws
-    s.pipe !== external_node_stream_.Writable.prototype.pipe;
-/**
- * Return true if the argument is a valid {@link Minipass.Writable}
- */
-const isWritable = (s) => !!s &&
-    typeof s === 'object' &&
-    s instanceof external_node_events_.EventEmitter &&
-    typeof s.write === 'function' &&
-    typeof s.end === 'function';
-const EOF = Symbol('EOF');
-const MAYBE_EMIT_END = Symbol('maybeEmitEnd');
-const EMITTED_END = Symbol('emittedEnd');
-const EMITTING_END = Symbol('emittingEnd');
-const EMITTED_ERROR = Symbol('emittedError');
-const CLOSED = Symbol('closed');
-const READ = Symbol('read');
-const FLUSH = Symbol('flush');
-const FLUSHCHUNK = Symbol('flushChunk');
-const ENCODING = Symbol('encoding');
-const DECODER = Symbol('decoder');
-const FLOWING = Symbol('flowing');
-const PAUSED = Symbol('paused');
-const RESUME = Symbol('resume');
-const BUFFER = Symbol('buffer');
-const PIPES = Symbol('pipes');
-const BUFFERLENGTH = Symbol('bufferLength');
-const BUFFERPUSH = Symbol('bufferPush');
-const BUFFERSHIFT = Symbol('bufferShift');
-const OBJECTMODE = Symbol('objectMode');
-// internal event when stream is destroyed
-const DESTROYED = Symbol('destroyed');
-// internal event when stream has an error
-const ERROR = Symbol('error');
-const EMITDATA = Symbol('emitData');
-const EMITEND = Symbol('emitEnd');
-const EMITEND2 = Symbol('emitEnd2');
-const ASYNC = Symbol('async');
-const ABORT = Symbol('abort');
-const ABORTED = Symbol('aborted');
-const SIGNAL = Symbol('signal');
-const DATALISTENERS = Symbol('dataListeners');
-const DISCARDED = Symbol('discarded');
-const defer = (fn) => Promise.resolve().then(fn);
-const nodefer = (fn) => fn();
-const isEndish = (ev) => ev === 'end' || ev === 'finish' || ev === 'prefinish';
-const isArrayBufferLike = (b) => b instanceof ArrayBuffer ||
-    (!!b &&
-        typeof b === 'object' &&
-        b.constructor &&
-        b.constructor.name === 'ArrayBuffer' &&
-        b.byteLength >= 0);
-const isArrayBufferView = (b) => !Buffer.isBuffer(b) && ArrayBuffer.isView(b);
-/**
- * Internal class representing a pipe to a destination stream.
- *
- * @internal
- */
-class Pipe {
-    src;
-    dest;
-    opts;
-    ondrain;
-    constructor(src, dest, opts) {
-        this.src = src;
-        this.dest = dest;
-        this.opts = opts;
-        this.ondrain = () => src[RESUME]();
-        this.dest.on('drain', this.ondrain);
-    }
-    unpipe() {
-        this.dest.removeListener('drain', this.ondrain);
-    }
-    // only here for the prototype
-    /* c8 ignore start */
-    proxyErrors(_er) { }
-    /* c8 ignore stop */
-    end() {
-        this.unpipe();
-        if (this.opts.end)
-            this.dest.end();
-    }
-}
-/**
- * Internal class representing a pipe to a destination stream where
- * errors are proxied.
- *
- * @internal
- */
-class PipeProxyErrors extends Pipe {
-    unpipe() {
-        this.src.removeListener('error', this.proxyErrors);
-        super.unpipe();
-    }
-    constructor(src, dest, opts) {
-        super(src, dest, opts);
-        this.proxyErrors = (er) => this.dest.emit('error', er);
-        src.on('error', this.proxyErrors);
-    }
-}
-const isObjectModeOptions = (o) => !!o.objectMode;
-const isEncodingOptions = (o) => !o.objectMode && !!o.encoding && o.encoding !== 'buffer';
-/**
- * Main export, the Minipass class
- *
- * `RType` is the type of data emitted, defaults to Buffer
- *
- * `WType` is the type of data to be written, if RType is buffer or string,
- * then any {@link Minipass.ContiguousData} is allowed.
- *
- * `Events` is the set of event handler signatures that this object
- * will emit, see {@link Minipass.Events}
- */
-class Minipass extends external_node_events_.EventEmitter {
-    [FLOWING] = false;
-    [PAUSED] = false;
-    [PIPES] = [];
-    [BUFFER] = [];
-    [OBJECTMODE];
-    [ENCODING];
-    [ASYNC];
-    [DECODER];
-    [EOF] = false;
-    [EMITTED_END] = false;
-    [EMITTING_END] = false;
-    [CLOSED] = false;
-    [EMITTED_ERROR] = null;
-    [BUFFERLENGTH] = 0;
-    [DESTROYED] = false;
-    [SIGNAL];
-    [ABORTED] = false;
-    [DATALISTENERS] = 0;
-    [DISCARDED] = false;
-    /**
-     * true if the stream can be written
-     */
-    writable = true;
-    /**
-     * true if the stream can be read
-     */
-    readable = true;
-    /**
-     * If `RType` is Buffer, then options do not need to be provided.
-     * Otherwise, an options object must be provided to specify either
-     * {@link Minipass.SharedOptions.objectMode} or
-     * {@link Minipass.SharedOptions.encoding}, as appropriate.
-     */
-    constructor(...args) {
-        const options = (args[0] ||
-            {});
-        super();
-        if (options.objectMode && typeof options.encoding === 'string') {
-            throw new TypeError('Encoding and objectMode may not be used together');
-        }
-        if (isObjectModeOptions(options)) {
-            this[OBJECTMODE] = true;
-            this[ENCODING] = null;
-        }
-        else if (isEncodingOptions(options)) {
-            this[ENCODING] = options.encoding;
-            this[OBJECTMODE] = false;
-        }
-        else {
-            this[OBJECTMODE] = false;
-            this[ENCODING] = null;
-        }
-        this[ASYNC] = !!options.async;
-        this[DECODER] = this[ENCODING]
-            ? new external_node_string_decoder_namespaceObject.StringDecoder(this[ENCODING])
-            : null;
-        //@ts-ignore - private option for debugging and testing
-        if (options && options.debugExposeBuffer === true) {
-            Object.defineProperty(this, 'buffer', { get: () => this[BUFFER] });
-        }
-        //@ts-ignore - private option for debugging and testing
-        if (options && options.debugExposePipes === true) {
-            Object.defineProperty(this, 'pipes', { get: () => this[PIPES] });
-        }
-        const { signal } = options;
-        if (signal) {
-            this[SIGNAL] = signal;
-            if (signal.aborted) {
-                this[ABORT]();
-            }
-            else {
-                signal.addEventListener('abort', () => this[ABORT]());
-            }
-        }
-    }
-    /**
-     * The amount of data stored in the buffer waiting to be read.
-     *
-     * For Buffer strings, this will be the total byte length.
-     * For string encoding streams, this will be the string character length,
-     * according to JavaScript's `string.length` logic.
-     * For objectMode streams, this is a count of the items waiting to be
-     * emitted.
-     */
-    get bufferLength() {
-        return this[BUFFERLENGTH];
-    }
-    /**
-     * The `BufferEncoding` currently in use, or `null`
-     */
-    get encoding() {
-        return this[ENCODING];
-    }
-    /**
-     * @deprecated - This is a read only property
-     */
-    set encoding(_enc) {
-        throw new Error('Encoding must be set at instantiation time');
-    }
-    /**
-     * @deprecated - Encoding may only be set at instantiation time
-     */
-    setEncoding(_enc) {
-        throw new Error('Encoding must be set at instantiation time');
-    }
-    /**
-     * True if this is an objectMode stream
-     */
-    get objectMode() {
-        return this[OBJECTMODE];
-    }
-    /**
-     * @deprecated - This is a read-only property
-     */
-    set objectMode(_om) {
-        throw new Error('objectMode must be set at instantiation time');
-    }
-    /**
-     * true if this is an async stream
-     */
-    get ['async']() {
-        return this[ASYNC];
-    }
-    /**
-     * Set to true to make this stream async.
-     *
-     * Once set, it cannot be unset, as this would potentially cause incorrect
-     * behavior.  Ie, a sync stream can be made async, but an async stream
-     * cannot be safely made sync.
-     */
-    set ['async'](a) {
-        this[ASYNC] = this[ASYNC] || !!a;
-    }
-    // drop everything and get out of the flow completely
-    [ABORT]() {
-        this[ABORTED] = true;
-        this.emit('abort', this[SIGNAL]?.reason);
-        this.destroy(this[SIGNAL]?.reason);
-    }
-    /**
-     * True if the stream has been aborted.
-     */
-    get aborted() {
-        return this[ABORTED];
-    }
-    /**
-     * No-op setter. Stream aborted status is set via the AbortSignal provided
-     * in the constructor options.
-     */
-    set aborted(_) { }
-    write(chunk, encoding, cb) {
-        if (this[ABORTED])
-            return false;
-        if (this[EOF])
-            throw new Error('write after end');
-        if (this[DESTROYED]) {
-            this.emit('error', Object.assign(new Error('Cannot call write after a stream was destroyed'), { code: 'ERR_STREAM_DESTROYED' }));
-            return true;
-        }
-        if (typeof encoding === 'function') {
-            cb = encoding;
-            encoding = 'utf8';
-        }
-        if (!encoding)
-            encoding = 'utf8';
-        const fn = this[ASYNC] ? defer : nodefer;
-        // convert array buffers and typed array views into buffers
-        // at some point in the future, we may want to do the opposite!
-        // leave strings and buffers as-is
-        // anything is only allowed if in object mode, so throw
-        if (!this[OBJECTMODE] && !Buffer.isBuffer(chunk)) {
-            if (isArrayBufferView(chunk)) {
-                //@ts-ignore - sinful unsafe type changing
-                chunk = Buffer.from(chunk.buffer, chunk.byteOffset, chunk.byteLength);
-            }
-            else if (isArrayBufferLike(chunk)) {
-                //@ts-ignore - sinful unsafe type changing
-                chunk = Buffer.from(chunk);
-            }
-            else if (typeof chunk !== 'string') {
-                throw new Error('Non-contiguous data written to non-objectMode stream');
-            }
-        }
-        // handle object mode up front, since it's simpler
-        // this yields better performance, fewer checks later.
-        if (this[OBJECTMODE]) {
-            // maybe impossible?
-            /* c8 ignore start */
-            if (this[FLOWING] && this[BUFFERLENGTH] !== 0)
-                this[FLUSH](true);
-            /* c8 ignore stop */
-            if (this[FLOWING])
-                this.emit('data', chunk);
-            else
-                this[BUFFERPUSH](chunk);
-            if (this[BUFFERLENGTH] !== 0)
-                this.emit('readable');
-            if (cb)
-                fn(cb);
-            return this[FLOWING];
-        }
-        // at this point the chunk is a buffer or string
-        // don't buffer it up or send it to the decoder
-        if (!chunk.length) {
-            if (this[BUFFERLENGTH] !== 0)
-                this.emit('readable');
-            if (cb)
-                fn(cb);
-            return this[FLOWING];
-        }
-        // fast-path writing strings of same encoding to a stream with
-        // an empty buffer, skipping the buffer/decoder dance
-        if (typeof chunk === 'string' &&
-            // unless it is a string already ready for us to use
-            !(encoding === this[ENCODING] && !this[DECODER]?.lastNeed)) {
-            //@ts-ignore - sinful unsafe type change
-            chunk = Buffer.from(chunk, encoding);
-        }
-        if (Buffer.isBuffer(chunk) && this[ENCODING]) {
-            //@ts-ignore - sinful unsafe type change
-            chunk = this[DECODER].write(chunk);
-        }
-        // Note: flushing CAN potentially switch us into not-flowing mode
-        if (this[FLOWING] && this[BUFFERLENGTH] !== 0)
-            this[FLUSH](true);
-        if (this[FLOWING])
-            this.emit('data', chunk);
-        else
-            this[BUFFERPUSH](chunk);
-        if (this[BUFFERLENGTH] !== 0)
-            this.emit('readable');
-        if (cb)
-            fn(cb);
-        return this[FLOWING];
-    }
-    /**
-     * Low-level explicit read method.
-     *
-     * In objectMode, the argument is ignored, and one item is returned if
-     * available.
-     *
-     * `n` is the number of bytes (or in the case of encoding streams,
-     * characters) to consume. If `n` is not provided, then the entire buffer
-     * is returned, or `null` is returned if no data is available.
-     *
-     * If `n` is greater that the amount of data in the internal buffer,
-     * then `null` is returned.
-     */
-    read(n) {
-        if (this[DESTROYED])
-            return null;
-        this[DISCARDED] = false;
-        if (this[BUFFERLENGTH] === 0 ||
-            n === 0 ||
-            (n && n > this[BUFFERLENGTH])) {
-            this[MAYBE_EMIT_END]();
-            return null;
-        }
-        if (this[OBJECTMODE])
-            n = null;
-        if (this[BUFFER].length > 1 && !this[OBJECTMODE]) {
-            // not object mode, so if we have an encoding, then RType is string
-            // otherwise, must be Buffer
-            this[BUFFER] = [
-                (this[ENCODING]
-                    ? this[BUFFER].join('')
-                    : Buffer.concat(this[BUFFER], this[BUFFERLENGTH])),
-            ];
-        }
-        const ret = this[READ](n || null, this[BUFFER][0]);
-        this[MAYBE_EMIT_END]();
-        return ret;
-    }
-    [READ](n, chunk) {
-        if (this[OBJECTMODE])
-            this[BUFFERSHIFT]();
-        else {
-            const c = chunk;
-            if (n === c.length || n === null)
-                this[BUFFERSHIFT]();
-            else if (typeof c === 'string') {
-                this[BUFFER][0] = c.slice(n);
-                chunk = c.slice(0, n);
-                this[BUFFERLENGTH] -= n;
-            }
-            else {
-                this[BUFFER][0] = c.subarray(n);
-                chunk = c.subarray(0, n);
-                this[BUFFERLENGTH] -= n;
-            }
-        }
-        this.emit('data', chunk);
-        if (!this[BUFFER].length && !this[EOF])
-            this.emit('drain');
-        return chunk;
-    }
-    end(chunk, encoding, cb) {
-        if (typeof chunk === 'function') {
-            cb = chunk;
-            chunk = undefined;
-        }
-        if (typeof encoding === 'function') {
-            cb = encoding;
-            encoding = 'utf8';
-        }
-        if (chunk !== undefined)
-            this.write(chunk, encoding);
-        if (cb)
-            this.once('end', cb);
-        this[EOF] = true;
-        this.writable = false;
-        // if we haven't written anything, then go ahead and emit,
-        // even if we're not reading.
-        // we'll re-emit if a new 'end' listener is added anyway.
-        // This makes MP more suitable to write-only use cases.
-        if (this[FLOWING] || !this[PAUSED])
-            this[MAYBE_EMIT_END]();
-        return this;
-    }
-    // don't let the internal resume be overwritten
-    [RESUME]() {
-        if (this[DESTROYED])
-            return;
-        if (!this[DATALISTENERS] && !this[PIPES].length) {
-            this[DISCARDED] = true;
-        }
-        this[PAUSED] = false;
-        this[FLOWING] = true;
-        this.emit('resume');
-        if (this[BUFFER].length)
-            this[FLUSH]();
-        else if (this[EOF])
-            this[MAYBE_EMIT_END]();
-        else
-            this.emit('drain');
-    }
-    /**
-     * Resume the stream if it is currently in a paused state
-     *
-     * If called when there are no pipe destinations or `data` event listeners,
-     * this will place the stream in a "discarded" state, where all data will
-     * be thrown away. The discarded state is removed if a pipe destination or
-     * data handler is added, if pause() is called, or if any synchronous or
-     * asynchronous iteration is started.
-     */
-    resume() {
-        return this[RESUME]();
-    }
-    /**
-     * Pause the stream
-     */
-    pause() {
-        this[FLOWING] = false;
-        this[PAUSED] = true;
-        this[DISCARDED] = false;
-    }
-    /**
-     * true if the stream has been forcibly destroyed
-     */
-    get destroyed() {
-        return this[DESTROYED];
-    }
-    /**
-     * true if the stream is currently in a flowing state, meaning that
-     * any writes will be immediately emitted.
-     */
-    get flowing() {
-        return this[FLOWING];
-    }
-    /**
-     * true if the stream is currently in a paused state
-     */
-    get paused() {
-        return this[PAUSED];
-    }
-    [BUFFERPUSH](chunk) {
-        if (this[OBJECTMODE])
-            this[BUFFERLENGTH] += 1;
-        else
-            this[BUFFERLENGTH] += chunk.length;
-        this[BUFFER].push(chunk);
-    }
-    [BUFFERSHIFT]() {
-        if (this[OBJECTMODE])
-            this[BUFFERLENGTH] -= 1;
-        else
-            this[BUFFERLENGTH] -= this[BUFFER][0].length;
-        return this[BUFFER].shift();
-    }
-    [FLUSH](noDrain = false) {
-        do { } while (this[FLUSHCHUNK](this[BUFFERSHIFT]()) &&
-            this[BUFFER].length);
-        if (!noDrain && !this[BUFFER].length && !this[EOF])
-            this.emit('drain');
-    }
-    [FLUSHCHUNK](chunk) {
-        this.emit('data', chunk);
-        return this[FLOWING];
-    }
-    /**
-     * Pipe all data emitted by this stream into the destination provided.
-     *
-     * Triggers the flow of data.
-     */
-    pipe(dest, opts) {
-        if (this[DESTROYED])
-            return dest;
-        this[DISCARDED] = false;
-        const ended = this[EMITTED_END];
-        opts = opts || {};
-        if (dest === proc.stdout || dest === proc.stderr)
-            opts.end = false;
-        else
-            opts.end = opts.end !== false;
-        opts.proxyErrors = !!opts.proxyErrors;
-        // piping an ended stream ends immediately
-        if (ended) {
-            if (opts.end)
-                dest.end();
-        }
-        else {
-            // "as" here just ignores the WType, which pipes don't care about,
-            // since they're only consuming from us, and writing to the dest
-            this[PIPES].push(!opts.proxyErrors
-                ? new Pipe(this, dest, opts)
-                : new PipeProxyErrors(this, dest, opts));
-            if (this[ASYNC])
-                defer(() => this[RESUME]());
-            else
-                this[RESUME]();
-        }
-        return dest;
-    }
-    /**
-     * Fully unhook a piped destination stream.
-     *
-     * If the destination stream was the only consumer of this stream (ie,
-     * there are no other piped destinations or `'data'` event listeners)
-     * then the flow of data will stop until there is another consumer or
-     * {@link Minipass#resume} is explicitly called.
-     */
-    unpipe(dest) {
-        const p = this[PIPES].find(p => p.dest === dest);
-        if (p) {
-            if (this[PIPES].length === 1) {
-                if (this[FLOWING] && this[DATALISTENERS] === 0) {
-                    this[FLOWING] = false;
-                }
-                this[PIPES] = [];
-            }
-            else
-                this[PIPES].splice(this[PIPES].indexOf(p), 1);
-            p.unpipe();
-        }
-    }
-    /**
-     * Alias for {@link Minipass#on}
-     */
-    addListener(ev, handler) {
-        return this.on(ev, handler);
-    }
-    /**
-     * Mostly identical to `EventEmitter.on`, with the following
-     * behavior differences to prevent data loss and unnecessary hangs:
-     *
-     * - Adding a 'data' event handler will trigger the flow of data
-     *
-     * - Adding a 'readable' event handler when there is data waiting to be read
-     *   will cause 'readable' to be emitted immediately.
-     *
-     * - Adding an 'endish' event handler ('end', 'finish', etc.) which has
-     *   already passed will cause the event to be emitted immediately and all
-     *   handlers removed.
-     *
-     * - Adding an 'error' event handler after an error has been emitted will
-     *   cause the event to be re-emitted immediately with the error previously
-     *   raised.
-     */
-    on(ev, handler) {
-        const ret = super.on(ev, handler);
-        if (ev === 'data') {
-            this[DISCARDED] = false;
-            this[DATALISTENERS]++;
-            if (!this[PIPES].length && !this[FLOWING]) {
-                this[RESUME]();
-            }
-        }
-        else if (ev === 'readable' && this[BUFFERLENGTH] !== 0) {
-            super.emit('readable');
-        }
-        else if (isEndish(ev) && this[EMITTED_END]) {
-            super.emit(ev);
-            this.removeAllListeners(ev);
-        }
-        else if (ev === 'error' && this[EMITTED_ERROR]) {
-            const h = handler;
-            if (this[ASYNC])
-                defer(() => h.call(this, this[EMITTED_ERROR]));
-            else
-                h.call(this, this[EMITTED_ERROR]);
-        }
-        return ret;
-    }
-    /**
-     * Alias for {@link Minipass#off}
-     */
-    removeListener(ev, handler) {
-        return this.off(ev, handler);
-    }
-    /**
-     * Mostly identical to `EventEmitter.off`
-     *
-     * If a 'data' event handler is removed, and it was the last consumer
-     * (ie, there are no pipe destinations or other 'data' event listeners),
-     * then the flow of data will stop until there is another consumer or
-     * {@link Minipass#resume} is explicitly called.
-     */
-    off(ev, handler) {
-        const ret = super.off(ev, handler);
-        // if we previously had listeners, and now we don't, and we don't
-        // have any pipes, then stop the flow, unless it's been explicitly
-        // put in a discarded flowing state via stream.resume().
-        if (ev === 'data') {
-            this[DATALISTENERS] = this.listeners('data').length;
-            if (this[DATALISTENERS] === 0 &&
-                !this[DISCARDED] &&
-                !this[PIPES].length) {
-                this[FLOWING] = false;
-            }
-        }
-        return ret;
-    }
-    /**
-     * Mostly identical to `EventEmitter.removeAllListeners`
-     *
-     * If all 'data' event handlers are removed, and they were the last consumer
-     * (ie, there are no pipe destinations), then the flow of data will stop
-     * until there is another consumer or {@link Minipass#resume} is explicitly
-     * called.
-     */
-    removeAllListeners(ev) {
-        const ret = super.removeAllListeners(ev);
-        if (ev === 'data' || ev === undefined) {
-            this[DATALISTENERS] = 0;
-            if (!this[DISCARDED] && !this[PIPES].length) {
-                this[FLOWING] = false;
-            }
-        }
-        return ret;
-    }
-    /**
-     * true if the 'end' event has been emitted
-     */
-    get emittedEnd() {
-        return this[EMITTED_END];
-    }
-    [MAYBE_EMIT_END]() {
-        if (!this[EMITTING_END] &&
-            !this[EMITTED_END] &&
-            !this[DESTROYED] &&
-            this[BUFFER].length === 0 &&
-            this[EOF]) {
-            this[EMITTING_END] = true;
-            this.emit('end');
-            this.emit('prefinish');
-            this.emit('finish');
-            if (this[CLOSED])
-                this.emit('close');
-            this[EMITTING_END] = false;
-        }
-    }
-    /**
-     * Mostly identical to `EventEmitter.emit`, with the following
-     * behavior differences to prevent data loss and unnecessary hangs:
-     *
-     * If the stream has been destroyed, and the event is something other
-     * than 'close' or 'error', then `false` is returned and no handlers
-     * are called.
-     *
-     * If the event is 'end', and has already been emitted, then the event
-     * is ignored. If the stream is in a paused or non-flowing state, then
-     * the event will be deferred until data flow resumes. If the stream is
-     * async, then handlers will be called on the next tick rather than
-     * immediately.
-     *
-     * If the event is 'close', and 'end' has not yet been emitted, then
-     * the event will be deferred until after 'end' is emitted.
-     *
-     * If the event is 'error', and an AbortSignal was provided for the stream,
-     * and there are no listeners, then the event is ignored, matching the
-     * behavior of node core streams in the presense of an AbortSignal.
-     *
-     * If the event is 'finish' or 'prefinish', then all listeners will be
-     * removed after emitting the event, to prevent double-firing.
-     */
-    emit(ev, ...args) {
-        const data = args[0];
-        // error and close are only events allowed after calling destroy()
-        if (ev !== 'error' &&
-            ev !== 'close' &&
-            ev !== DESTROYED &&
-            this[DESTROYED]) {
-            return false;
-        }
-        else if (ev === 'data') {
-            return !this[OBJECTMODE] && !data
-                ? false
-                : this[ASYNC]
-                    ? (defer(() => this[EMITDATA](data)), true)
-                    : this[EMITDATA](data);
-        }
-        else if (ev === 'end') {
-            return this[EMITEND]();
-        }
-        else if (ev === 'close') {
-            this[CLOSED] = true;
-            // don't emit close before 'end' and 'finish'
-            if (!this[EMITTED_END] && !this[DESTROYED])
-                return false;
-            const ret = super.emit('close');
-            this.removeAllListeners('close');
-            return ret;
-        }
-        else if (ev === 'error') {
-            this[EMITTED_ERROR] = data;
-            super.emit(ERROR, data);
-            const ret = !this[SIGNAL] || this.listeners('error').length
-                ? super.emit('error', data)
-                : false;
-            this[MAYBE_EMIT_END]();
-            return ret;
-        }
-        else if (ev === 'resume') {
-            const ret = super.emit('resume');
-            this[MAYBE_EMIT_END]();
-            return ret;
-        }
-        else if (ev === 'finish' || ev === 'prefinish') {
-            const ret = super.emit(ev);
-            this.removeAllListeners(ev);
-            return ret;
-        }
-        // Some other unknown event
-        const ret = super.emit(ev, ...args);
-        this[MAYBE_EMIT_END]();
-        return ret;
-    }
-    [EMITDATA](data) {
-        for (const p of this[PIPES]) {
-            if (p.dest.write(data) === false)
-                this.pause();
-        }
-        const ret = this[DISCARDED] ? false : super.emit('data', data);
-        this[MAYBE_EMIT_END]();
-        return ret;
-    }
-    [EMITEND]() {
-        if (this[EMITTED_END])
-            return false;
-        this[EMITTED_END] = true;
-        this.readable = false;
-        return this[ASYNC]
-            ? (defer(() => this[EMITEND2]()), true)
-            : this[EMITEND2]();
-    }
-    [EMITEND2]() {
-        if (this[DECODER]) {
-            const data = this[DECODER].end();
-            if (data) {
-                for (const p of this[PIPES]) {
-                    p.dest.write(data);
-                }
-                if (!this[DISCARDED])
-                    super.emit('data', data);
-            }
-        }
-        for (const p of this[PIPES]) {
-            p.end();
-        }
-        const ret = super.emit('end');
-        this.removeAllListeners('end');
-        return ret;
-    }
-    /**
-     * Return a Promise that resolves to an array of all emitted data once
-     * the stream ends.
-     */
-    async collect() {
-        const buf = Object.assign([], {
-            dataLength: 0,
-        });
-        if (!this[OBJECTMODE])
-            buf.dataLength = 0;
-        // set the promise first, in case an error is raised
-        // by triggering the flow here.
-        const p = this.promise();
-        this.on('data', c => {
-            buf.push(c);
-            if (!this[OBJECTMODE])
-                buf.dataLength += c.length;
-        });
-        await p;
-        return buf;
-    }
-    /**
-     * Return a Promise that resolves to the concatenation of all emitted data
-     * once the stream ends.
-     *
-     * Not allowed on objectMode streams.
-     */
-    async concat() {
-        if (this[OBJECTMODE]) {
-            throw new Error('cannot concat in objectMode');
-        }
-        const buf = await this.collect();
-        return (this[ENCODING]
-            ? buf.join('')
-            : Buffer.concat(buf, buf.dataLength));
-    }
-    /**
-     * Return a void Promise that resolves once the stream ends.
-     */
-    async promise() {
-        return new Promise((resolve, reject) => {
-            this.on(DESTROYED, () => reject(new Error('stream destroyed')));
-            this.on('error', er => reject(er));
-            this.on('end', () => resolve());
-        });
-    }
-    /**
-     * Asynchronous `for await of` iteration.
-     *
-     * This will continue emitting all chunks until the stream terminates.
-     */
-    [Symbol.asyncIterator]() {
-        // set this up front, in case the consumer doesn't call next()
-        // right away.
-        this[DISCARDED] = false;
-        let stopped = false;
-        const stop = async () => {
-            this.pause();
-            stopped = true;
-            return { value: undefined, done: true };
-        };
-        const next = () => {
-            if (stopped)
-                return stop();
-            const res = this.read();
-            if (res !== null)
-                return Promise.resolve({ done: false, value: res });
-            if (this[EOF])
-                return stop();
-            let resolve;
-            let reject;
-            const onerr = (er) => {
-                this.off('data', ondata);
-                this.off('end', onend);
-                this.off(DESTROYED, ondestroy);
-                stop();
-                reject(er);
-            };
-            const ondata = (value) => {
-                this.off('error', onerr);
-                this.off('end', onend);
-                this.off(DESTROYED, ondestroy);
-                this.pause();
-                resolve({ value, done: !!this[EOF] });
-            };
-            const onend = () => {
-                this.off('error', onerr);
-                this.off('data', ondata);
-                this.off(DESTROYED, ondestroy);
-                stop();
-                resolve({ done: true, value: undefined });
-            };
-            const ondestroy = () => onerr(new Error('stream destroyed'));
-            return new Promise((res, rej) => {
-                reject = rej;
-                resolve = res;
-                this.once(DESTROYED, ondestroy);
-                this.once('error', onerr);
-                this.once('end', onend);
-                this.once('data', ondata);
-            });
-        };
-        return {
-            next,
-            throw: stop,
-            return: stop,
-            [Symbol.asyncIterator]() {
-                return this;
-            },
-            [Symbol.asyncDispose]: async () => { },
-        };
-    }
-    /**
-     * Synchronous `for of` iteration.
-     *
-     * The iteration will terminate when the internal buffer runs out, even
-     * if the stream has not yet terminated.
-     */
-    [Symbol.iterator]() {
-        // set this up front, in case the consumer doesn't call next()
-        // right away.
-        this[DISCARDED] = false;
-        let stopped = false;
-        const stop = () => {
-            this.pause();
-            this.off(ERROR, stop);
-            this.off(DESTROYED, stop);
-            this.off('end', stop);
-            stopped = true;
-            return { done: true, value: undefined };
-        };
-        const next = () => {
-            if (stopped)
-                return stop();
-            const value = this.read();
-            return value === null ? stop() : { done: false, value };
-        };
-        this.once('end', stop);
-        this.once(ERROR, stop);
-        this.once(DESTROYED, stop);
-        return {
-            next,
-            throw: stop,
-            return: stop,
-            [Symbol.iterator]() {
-                return this;
-            },
-            [Symbol.dispose]: () => { },
-        };
-    }
-    /**
-     * Destroy a stream, preventing it from being used for any further purpose.
-     *
-     * If the stream has a `close()` method, then it will be called on
-     * destruction.
-     *
-     * After destruction, any attempt to write data, read data, or emit most
-     * events will be ignored.
-     *
-     * If an error argument is provided, then it will be emitted in an
-     * 'error' event.
-     */
-    destroy(er) {
-        if (this[DESTROYED]) {
-            if (er)
-                this.emit('error', er);
-            else
-                this.emit(DESTROYED);
-            return this;
-        }
-        this[DESTROYED] = true;
-        this[DISCARDED] = true;
-        // throw away all buffered data, it's never coming out
-        this[BUFFER].length = 0;
-        this[BUFFERLENGTH] = 0;
-        const wc = this;
-        if (typeof wc.close === 'function' && !this[CLOSED])
-            wc.close();
-        if (er)
-            this.emit('error', er);
-        // if no error to emit, still reject pending promises
-        else
-            this.emit(DESTROYED);
-        return this;
-    }
-    /**
-     * Alias for {@link isStream}
-     *
-     * Former export location, maintained for backwards compatibility.
-     *
-     * @deprecated
-     */
-    static get isStream() {
-        return isStream;
-    }
-}
-//# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/path-scurry/dist/esm/index.js
+;// ./node_modules/path-scurry/dist/esm/index.js
 
 
 
 
-
-const realpathSync = external_fs_namespaceObject.realpathSync.native;
+const realpathSync = __WEBPACK_EXTERNAL_MODULE_fs_realpathSync__.native;
 // TODO: test perf of fs/promises realpath vs realpathCB,
 // since the promises one uses realpath.native
 
-
 const defaultFS = {
-    lstatSync: external_fs_namespaceObject.lstatSync,
-    readdir: external_fs_namespaceObject.readdir,
-    readdirSync: external_fs_namespaceObject.readdirSync,
-    readlinkSync: external_fs_namespaceObject.readlinkSync,
+    lstatSync: __WEBPACK_EXTERNAL_MODULE_fs_lstatSync__,
+    readdir: __WEBPACK_EXTERNAL_MODULE_fs_readdir__,
+    readdirSync: __WEBPACK_EXTERNAL_MODULE_fs_readdirSync__,
+    readlinkSync: __WEBPACK_EXTERNAL_MODULE_fs_readlinkSync__,
     realpathSync,
     promises: {
-        lstat: promises_.lstat,
-        readdir: promises_.readdir,
-        readlink: promises_.readlink,
-        realpath: promises_.realpath,
+        lstat: __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_lstat__,
+        readdir: __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readdir__,
+        readlink: __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_readlink__,
+        realpath: __WEBPACK_EXTERNAL_MODULE_node_fs_promises_4a3ebc43_realpath__,
     },
 };
 // if they just gave us require('fs') then use our default
-const fsFromOption = (fsOption) => !fsOption || fsOption === defaultFS || fsOption === external_node_fs_namespaceObject_0 ?
-    defaultFS
+const fsFromOption = (fsOption) => !fsOption || fsOption === defaultFS || fsOption === external_node_fs_namespaceObject
+    ? defaultFS
     : {
         ...defaultFS,
         ...fsOption,
         promises: {
             ...defaultFS.promises,
-            ...(fsOption.promises || {}),
+            ...fsOption.promises,
         },
     };
-// turn something like //?/c:/ into c:\
+// turn something like //?/c:/ into c:\, and //?/UNC/host/share/ or
+// //host/share into \\host\share\
 const uncDriveRegexp = /^\\\\\?\\([a-z]:)\\?$/i;
-const uncToDrive = (rootPath) => rootPath.replace(/\//g, '\\').replace(uncDriveRegexp, '$1\\');
+const uncLongRegexp = /^\\\\\?\\UNC\\([^\\]+\\[^\\]+)\\?$/i;
+const uncShareRegexp = /^\\\\[^\\?]+\\[^\\]+$/;
+const uncToDrive = (rootPath) => rootPath
+    .replace(/\//g, '\\')
+    .replace(uncDriveRegexp, '$1\\')
+    .replace(uncLongRegexp, '\\\\$1\\')
+    .replace(uncShareRegexp, '$&\\');
+// path.win32.parse() only finds the //?/UNC/ of a long UNC root
+const longUncRoot = /^[\\/]{2}\?[\\/]unc[\\/][^\\/]+[\\/][^\\/]+(?:[\\/]|$)/i;
+// //?/c:/x is the same path as c:/x
+const longDrivePrefix = /^[\\/]{2}\?[\\/](?=[a-z]:)/i;
+// //?/UNC/host/share/x is the same path as //host/share/x. This
+// matches up to the / after UNC, which with a \ in front of it is
+// the // in front of the host.
+const longUncPrefix = /^[\\/]{2}\?[\\/]unc(?=[\\/][^\\/]+[\\/][^\\/])/i;
 // windows paths are separated by either / or \
-const eitherSep = /[\\\/]/;
+const eitherSep = /[\\/]/;
+// A drive letter without a following separator is relative to that drive.
+const driveRelative = /^[a-z]:(?:$|[^\\/])/i;
 const UNKNOWN = 0; // may not even exist, for all we know
 const IFIFO = 0b0001;
 const IFCHR = 0b0010;
@@ -60815,67 +61253,76 @@ const ENOREADLINK = 0b0001_0000_0000;
 const ENOREALPATH = 0b0010_0000_0000;
 const ENOCHILD = ENOTDIR | ENOENT | ENOREALPATH;
 const TYPEMASK = 0b0011_1111_1111;
-const entToType = (s) => s.isFile() ? IFREG
-    : s.isDirectory() ? IFDIR
-        : s.isSymbolicLink() ? IFLNK
-            : s.isCharacterDevice() ? IFCHR
-                : s.isBlockDevice() ? IFBLK
-                    : s.isSocket() ? IFSOCK
-                        : s.isFIFO() ? IFIFO
+const entToType = (s) => s.isFile()
+    ? IFREG
+    : s.isDirectory()
+        ? IFDIR
+        : s.isSymbolicLink()
+            ? IFLNK
+            : s.isCharacterDevice()
+                ? IFCHR
+                : s.isBlockDevice()
+                    ? IFBLK
+                    : s.isSocket()
+                        ? IFSOCK
+                        : s.isFIFO()
+                            ? IFIFO
                             : UNKNOWN;
-// normalize unicode path names
-const normalizeCache = new I({ max: 2 ** 12 });
-const normalize = (s) => {
-    const c = normalizeCache.get(s);
-    if (c)
-        return c;
-    const n = s.normalize('NFKD');
-    normalizeCache.set(s, n);
-    return n;
+// normalize unicode path names. NFKD does not change ASCII strings.
+const nonAscii = /[^\x00-\x7f]/;
+const esm_normalize = (s) => nonAscii.test(s) ? s.normalize('NFKD') : s;
+const normalizeNocase = (s) => esm_normalize(s.toLowerCase());
+// max count of resolve() results to keep for each PathScurry
+const RESOLVE_CACHE_MAX = 256;
+const resolveCacheSet = (cache, key, value) => {
+    if (cache.size >= RESOLVE_CACHE_MAX)
+        cache.clear();
+    cache.set(key, value);
 };
-const normalizeNocaseCache = new I({ max: 2 ** 12 });
-const normalizeNocase = (s) => {
-    const c = normalizeNocaseCache.get(s);
-    if (c)
-        return c;
-    const n = normalize(s.toLowerCase());
-    normalizeNocaseCache.set(s, n);
-    return n;
-};
-/**
- * An LRUCache for storing resolved path strings or Path objects.
- * @internal
- */
-class ResolveCache extends I {
-    constructor() {
-        super({ max: 256 });
-    }
-}
 // In order to prevent blowing out the js heap by allocating hundreds of
-// thousands of Path entries when walking extremely large trees, the "children"
-// in this tree are represented by storing an array of Path entries in an
-// LRUCache, indexed by the parent.  At any time, Path.children() may return an
-// empty array, indicating that it doesn't know about any of its children, and
-// thus has to rebuild that cache.  This is fine, it just means that we don't
-// benefit as much from having the cached entries, but huge directory walks
-// don't blow out the stack, and smaller ones are still as fast as possible.
+// thousands of Path entries when walking extremely large trees, a Path
+// only keeps its array of child entries while it is in the
+// ChildrenCache.  At any time, Path.children() may return an empty
+// array, indicating that it doesn't know about any of its children, and
+// thus has to rebuild that list.  This is fine, it just means that we
+// don't benefit as much from having the cached entries, but huge
+// directory walks don't blow out the heap, and smaller ones are still as
+// fast as possible.
 //
-//It does impose some complexity when building up the readdir data, because we
-//need to pass a reference to the children array that we started with.
+// It does impose some complexity when building up the readdir data,
+// because we need to pass a reference to the children array that we
+// started with.
 /**
- * an LRUCache for storing child entries.
+ * Tracks which Path objects keep their child entries.
+ *
+ * Paths are held in two generations. A Path joins the young generation
+ * when its children are created or used. When the young generation
+ * holds more than `max` Paths, the old generation drops its children,
+ * and the young generation becomes the old one. Thus, the `max` most
+ * recently used directories always keep their children, and no more
+ * than `2 * max` do.
+ *
  * @internal
  */
-class ChildrenCache extends I {
-    constructor(maxSize = 16 * 1024) {
-        super({
-            maxSize,
-            // parent + children
-            sizeCalculation: a => a.length + 1,
-        });
+class ChildrenCache {
+    max;
+    gen = 1;
+    young = [];
+    old = [];
+    constructor(max = 16 * 1024) {
+        this.max = max;
     }
 }
+const noChildren = () => Object.assign([], { provisional: 0 });
+// count of child entries where a lookup by name uses the index
+const INDEX_MIN = 16;
 const setAsCwd = Symbol('PathScurry setAsCwd');
+const makeEntry = Symbol('PathScurry makeEntry');
+/**
+ * The number of entries that {@link PathScurryBase.iterate} holds before
+ * it waits for the consumer to take some.
+ */
+const ITERATE_BUFFER = 1024;
 /**
  * Path objects are sort of like a super-powered
  * {@link https://nodejs.org/docs/latest/api/fs.html#class-fsdirent fs.Dirent}
@@ -60901,107 +61348,72 @@ class PathBase {
      */
     name;
     /**
-     * the Path entry corresponding to the path root.
-     *
-     * @internal
-     */
-    root;
-    /**
-     * All roots found within the current PathScurry family
-     *
-     * @internal
-     */
-    roots;
-    /**
      * a reference to the parent path, or undefined in the case of root entries
      *
      * @internal
      */
     parent;
     /**
-     * boolean indicating whether paths are compared case-insensitively
-     * @internal
-     */
-    nocase;
-    /**
      * boolean indicating that this path is the current working directory
      * of the PathScurry collection that contains it.
      */
     isCWD = false;
-    // potential default fs override
-    #fs;
-    // Stats fields
-    #dev;
+    #ctx;
+    // the result of the most recent successful lstat()
+    #stat;
     get dev() {
-        return this.#dev;
+        return this.#stat?.dev;
     }
-    #mode;
     get mode() {
-        return this.#mode;
+        return this.#stat?.mode;
     }
-    #nlink;
     get nlink() {
-        return this.#nlink;
+        return this.#stat?.nlink;
     }
-    #uid;
     get uid() {
-        return this.#uid;
+        return this.#stat?.uid;
     }
-    #gid;
     get gid() {
-        return this.#gid;
+        return this.#stat?.gid;
     }
-    #rdev;
     get rdev() {
-        return this.#rdev;
+        return this.#stat?.rdev;
     }
-    #blksize;
     get blksize() {
-        return this.#blksize;
+        return this.#stat?.blksize;
     }
-    #ino;
     get ino() {
-        return this.#ino;
+        return this.#stat?.ino;
     }
-    #size;
     get size() {
-        return this.#size;
+        return this.#stat?.size;
     }
-    #blocks;
     get blocks() {
-        return this.#blocks;
+        return this.#stat?.blocks;
     }
-    #atimeMs;
     get atimeMs() {
-        return this.#atimeMs;
+        return this.#stat?.atimeMs;
     }
-    #mtimeMs;
     get mtimeMs() {
-        return this.#mtimeMs;
+        return this.#stat?.mtimeMs;
     }
-    #ctimeMs;
     get ctimeMs() {
-        return this.#ctimeMs;
+        return this.#stat?.ctimeMs;
     }
-    #birthtimeMs;
     get birthtimeMs() {
-        return this.#birthtimeMs;
+        return this.#stat?.birthtimeMs;
     }
-    #atime;
     get atime() {
-        return this.#atime;
+        return this.#stat?.atime;
     }
-    #mtime;
     get mtime() {
-        return this.#mtime;
+        return this.#stat?.mtime;
     }
-    #ctime;
     get ctime() {
-        return this.#ctime;
+        return this.#stat?.ctime;
     }
-    #birthtime;
     get birthtime() {
-        return this.#birthtime;
+        return this.#stat?.birthtime;
     }
     #matchName;
     #depth;
@@ -61010,7 +61422,8 @@ class PathBase {
     #relative;
     #relativePosix;
     #type;
-    #children;
+    #kids;
+    #kidsGen = 0;
     #linkTarget;
     #realpath;
     /**
@@ -61022,7 +61435,6 @@ class PathBase {
     get parentPath() {
         return (this.parent || this).fullpath();
     }
-    /* c8 ignore start */
     /**
      * Deprecated alias for Dirent['parentPath'] Somewhat counterintuitively,
      * this property refers to the *parent* path, not the path object itself.
@@ -61030,33 +61442,67 @@ class PathBase {
      * @deprecated
      */
     get path() {
+        // ubq: not measured: a deprecated alias of parentPath
         return this.parentPath;
     }
-    /* c8 ignore stop */
     /**
      * Do not create new Path objects directly.  They should always be accessed
      * via the PathScurry class or other methods on the Path class.
      *
      * @internal
      */
-    constructor(name, type = UNKNOWN, root, roots, nocase, children, opts) {
+    constructor(name, type, from, fullpath) {
         this.name = name;
-        this.#matchName = nocase ? normalizeNocase(name) : normalize(name);
         this.#type = type & TYPEMASK;
-        this.nocase = nocase;
-        this.roots = roots;
-        this.root = root || this;
-        this.#children = children;
-        this.#fullpath = opts.fullpath;
-        this.#relative = opts.relative;
-        this.#relativePosix = opts.relativePosix;
-        this.parent = opts.parent;
-        if (this.parent) {
-            this.#fs = this.parent.#fs;
+        this.#fullpath = fullpath;
+        if (#ctx in from) {
+            this.parent = from;
+            this.#ctx = from.#ctx;
         }
         else {
-            this.#fs = fsFromOption(opts.fs);
+            this.#ctx = {
+                root: this,
+                roots: from.roots,
+                nocase: from.nocase,
+                children: from.children,
+                fs: from.fs,
+            };
         }
+        this.#matchName = this.#ctx.nocase
+            ? normalizeNocase(name)
+            : esm_normalize(name);
+    }
+    /**
+     * the Path entry corresponding to the path root.
+     *
+     * @internal
+     */
+    get root() {
+        return this.#ctx.root;
+    }
+    /**
+     * All roots found within the current PathScurry family
+     *
+     * @internal
+     */
+    get roots() {
+        return this.#ctx.roots;
+    }
+    /**
+     * boolean indicating whether paths are compared case-insensitively
+     * @internal
+     */
+    get nocase() {
+        return this.#ctx.nocase;
+    }
+    /**
+     * The file system methods that this Path uses, for a new root on
+     * another drive or UNC share.
+     *
+     * @internal
+     */
+    get fs() {
+        return this.#ctx.fs;
     }
     /**
      * Returns the depth of the Path object from its root.
@@ -61071,12 +61517,6 @@ class PathBase {
         return (this.#depth = this.parent.depth() + 1);
     }
     /**
-     * @internal
-     */
-    childrenCache() {
-        return this.#children;
-    }
-    /**
      * Get the Path object referenced by the string path, resolved from this Path
      */
     resolve(path) {
@@ -61086,12 +61526,14 @@ class PathBase {
         const rootPath = this.getRootString(path);
         const dir = path.substring(rootPath.length);
         const dirParts = dir.split(this.splitSep);
-        const result = rootPath ?
-            this.getRoot(rootPath).#resolveParts(dirParts)
+        const result = rootPath
+            ? this.getRoot(rootPath).#resolveParts(dirParts)
             : this.#resolveParts(dirParts);
         return result;
     }
     #resolveParts(dirParts) {
+        // p is a cursor that starts at this Path, not an alias for it.
+        // oxlint-disable-next-line typescript/no-this-alias
         let p = this;
         for (const part of dirParts) {
             p = p.child(part);
@@ -61107,14 +61549,39 @@ class PathBase {
      * @internal
      */
     children() {
-        const cached = this.#children.get(this);
+        const children = this.#children();
+        if (children.holes)
+            this.#fill(children);
+        return children;
+    }
+    // the children array, which can have entries with no Path object
+    #children() {
+        const cached = this.#kids;
         if (cached) {
+            if (this.#kidsGen !== this.#ctx.children.gen)
+                this.#keepChildren();
             return cached;
         }
-        const children = Object.assign([], { provisional: 0 });
-        this.#children.set(this, children);
+        const children = [];
+        children.provisional = 0;
+        this.#kids = children;
         this.#type &= ~READDIR_CALLED;
+        this.#keepChildren();
         return children;
+    }
+    // add to the young generation of the ChildrenCache
+    #keepChildren() {
+        const cache = this.#ctx.children;
+        this.#kidsGen = cache.gen;
+        if (cache.young.push(this) > cache.max) {
+            for (const p of cache.old) {
+                if (p.#kidsGen !== cache.gen)
+                    p.#kids = undefined;
+            }
+            cache.old = cache.young;
+            cache.young = [];
+            cache.gen++;
+        }
     }
     /**
      * Resolves a path portion and returns or creates the child Path.
@@ -61138,28 +61605,46 @@ class PathBase {
         }
         // find the child
         const children = this.children();
-        const name = this.nocase ? normalizeNocase(pathPart) : normalize(pathPart);
-        for (const p of children) {
-            if (p.#matchName === name) {
+        const name = this.#ctx.nocase
+            ? normalizeNocase(pathPart)
+            : esm_normalize(pathPart);
+        let index = children.index;
+        if (!index && children.length >= INDEX_MIN) {
+            index = children.index = new Map();
+            for (const p of children)
+                index.set(p.#matchName, p);
+        }
+        if (index) {
+            const p = index.get(name);
+            if (p)
                 return p;
+        }
+        else {
+            for (const p of children) {
+                if (p.#matchName === name) {
+                    return p;
+                }
             }
         }
         // didn't find it, create provisional child, since it might not
         // actually exist.  If we know the parent isn't a dir, then
         // in fact it CAN'T exist.
         const s = this.parent ? this.sep : '';
-        const fullpath = this.#fullpath ? this.#fullpath + s + pathPart : undefined;
-        const pchild = this.newChild(pathPart, UNKNOWN, {
-            ...opts,
-            parent: this,
-            fullpath,
-        });
+        const fullpath = this.#fullpath
+            ? this.#fullpath + s + pathPart
+            : undefined;
+        const pchild = this.newChild(pathPart, UNKNOWN, fullpath);
+        if (opts) {
+            pchild.#relative = opts.relative;
+            pchild.#relativePosix = opts.relativePosix;
+        }
         if (!this.canReaddir()) {
             pchild.#type |= ENOENT;
         }
         // don't have to update provisional, because if we have real children,
         // then provisional is set to children.length, otherwise a lower number
         children.push(pchild);
+        index?.set(name, pchild);
         return pchild;
     }
     /**
@@ -61230,12 +61715,7 @@ class PathBase {
             return (this.#fullpathPosix = this.fullpath());
         if (!this.parent) {
             const p = this.fullpath().replace(/\\/g, '/');
-            if (/^[a-z]:\//i.test(p)) {
-                return (this.#fullpathPosix = `//?/${p}`);
-            }
-            else {
-                return (this.#fullpathPosix = p);
-            }
+            return (this.#fullpathPosix = /^[a-z]:\//i.test(p) ? `//?/${p}` : p);
         }
         const p = this.parent;
         const pfpp = p.fullpathPosix();
@@ -61256,16 +61736,24 @@ class PathBase {
         return this[`is${type}`]();
     }
     getType() {
-        return (this.isUnknown() ? 'Unknown'
-            : this.isDirectory() ? 'Directory'
-                : this.isFile() ? 'File'
-                    : this.isSymbolicLink() ? 'SymbolicLink'
-                        : this.isFIFO() ? 'FIFO'
-                            : this.isCharacterDevice() ? 'CharacterDevice'
-                                : this.isBlockDevice() ? 'BlockDevice'
-                                    : /* c8 ignore start */ this.isSocket() ? 'Socket'
-                                        : 'Unknown');
-        /* c8 ignore stop */
+        return this.isUnknown()
+            ? 'Unknown'
+            : this.isDirectory()
+                ? 'Directory'
+                : this.isFile()
+                    ? 'File'
+                    : this.isSymbolicLink()
+                        ? 'SymbolicLink'
+                        : this.isFIFO()
+                            ? 'FIFO'
+                            : this.isCharacterDevice()
+                                ? 'CharacterDevice'
+                                : this.isBlockDevice()
+                                    ? 'BlockDevice'
+                                    : this.isSocket()
+                                        ? 'Socket'
+                                        : // ubq: not measured: isUnknown() is the first check
+                                            'Unknown';
     }
     /**
      * Is the Path a regular file?
@@ -61350,8 +61838,58 @@ class PathBase {
      * readdir() has been called recently enough to still be valid.
      */
     readdirCached() {
-        const children = this.children();
-        return children.slice(0, children.provisional);
+        return this.#entries(this.children());
+    }
+    // the Path objects of the entries that a readdir gave
+    #entries(c) {
+        if (c.holes)
+            this.#fill(c);
+        return c.slice(0, c.provisional);
+    }
+    // make the Path object of each entry that does not have one
+    #fill(c) {
+        const n = c.names.length;
+        for (let i = 0; i < n; i++) {
+            if (!c[i])
+                this[makeEntry](c, i);
+        }
+    }
+    /**
+     * Make the Path object for entry `i` of a children array that
+     * has no Path object for it.
+     *
+     * @internal
+     */
+    [makeEntry](c, i) {
+        const child = this.#newEntry(c.names[i], c.types[i]);
+        c[i] = child;
+        c.holes--;
+        return child;
+    }
+    // a new child with the name and type that a readdir gave
+    #newEntry(name, type) {
+        const child = this.newChild(name, type);
+        if (type !== IFDIR && type !== IFLNK && type !== UNKNOWN) {
+            child.#type |= ENOTDIR;
+        }
+        return child;
+    }
+    // The object that gives the entries of a children array. If the
+    // array does not have the names of its entries, then it has a Path
+    // object for each of them, so get the names from those.
+    #dirEntries(c) {
+        const n = c.provisional;
+        if (c.names?.length !== n) {
+            const names = (c.names = new Array(n));
+            const types = (c.types = new Array(n));
+            for (let i = 0; i < n; i++) {
+                const p = c[i];
+                names[i] = p.name;
+                types[i] = p.#type & IFMT;
+            }
+            c.holes = 0;
+        }
+        return new DirEntries(this, c, this.#ctx.nocase);
     }
     /**
      * Return true if it's worth trying to readlink.  Ie, we don't (yet) have
@@ -61398,8 +61936,8 @@ class PathBase {
      * directly.
      */
     isNamed(n) {
-        return !this.nocase ?
-            this.#matchName === normalize(n)
+        return !this.#ctx.nocase
+            ? this.#matchName === esm_normalize(n)
             : this.#matchName === normalizeNocase(n);
     }
     /**
@@ -61418,14 +61956,12 @@ class PathBase {
         if (!this.canReadlink()) {
             return undefined;
         }
-        /* c8 ignore start */
-        // already covered by the canReadlink test, here for ts grumples
+        // ubq: not measured: canReadlink() is false for a root
         if (!this.parent) {
             return undefined;
         }
-        /* c8 ignore stop */
         try {
-            const read = await this.#fs.promises.readlink(this.fullpath());
+            const read = await this.#ctx.fs.promises.readlink(this.fullpath());
             const linkTarget = (await this.parent.realpath())?.resolve(read);
             if (linkTarget) {
                 return (this.#linkTarget = linkTarget);
@@ -61447,14 +61983,12 @@ class PathBase {
         if (!this.canReadlink()) {
             return undefined;
         }
-        /* c8 ignore start */
-        // already covered by the canReadlink test, here for ts grumples
+        // ubq: not measured: canReadlink() is false for a root
         if (!this.parent) {
             return undefined;
         }
-        /* c8 ignore stop */
         try {
-            const read = this.#fs.readlinkSync(this.fullpath());
+            const read = this.#ctx.fs.readlinkSync(this.fullpath());
             const linkTarget = this.parent.realpathSync()?.resolve(read);
             if (linkTarget) {
                 return (this.#linkTarget = linkTarget);
@@ -61500,10 +62034,9 @@ class PathBase {
         // this *should* be impossible, since any children created
         // after it's been marked ENOTDIR should be marked ENOENT,
         // so it won't even get to this point.
-        /* c8 ignore start */
+        // ubq: not measured: the entry is ENOENT before this point
         if (this.#type & ENOTDIR)
             return;
-        /* c8 ignore stop */
         let t = this.#type;
         // this could happen if we stat a dir, then delete it,
         // then try to read it or one of its children.
@@ -61525,15 +62058,13 @@ class PathBase {
         }
     }
     #lstatFail(code = '') {
-        // Windows just raises ENOENT in this case, disable for win CI
-        /* c8 ignore start */
+        // ubq: not measured: Windows gives ENOENT in this case
         if (code === 'ENOTDIR') {
             // already know it has a parent by this point
             const p = this.parent;
             p.#markENOTDIR();
         }
         else if (code === 'ENOENT') {
-            /* c8 ignore stop */
             this.#markENOENT();
         }
     }
@@ -61549,58 +62080,75 @@ class PathBase {
             ter &= IFMT_UNKNOWN;
         }
         this.#type = ter;
-        // windows just gets ENOENT in this case.  We do cover the case,
-        // just disabled because it's impossible on Windows CI
-        /* c8 ignore start */
+        // ubq: not measured: Windows gives ENOENT in this case
         if (code === 'ENOTDIR' && this.parent) {
             this.parent.#markENOTDIR();
         }
-        /* c8 ignore stop */
     }
-    #readdirAddChild(e, c) {
-        return (this.#readdirMaybePromoteChild(e, c) ||
-            this.#readdirAddNewChild(e, c));
-    }
-    #readdirAddNewChild(e, c) {
-        // alloc new entry at head, so it's never provisional
-        const type = entToType(e);
-        const child = this.newChild(e.name, type, { parent: this });
-        const ifmt = child.#type & IFMT;
-        if (ifmt !== IFDIR && ifmt !== IFLNK && ifmt !== UNKNOWN) {
-            child.#type |= ENOTDIR;
+    // add the entries that a readdir gave
+    #readdirEntries(entries, c) {
+        // another read of the directory got the entries first
+        if (c.provisional)
+            return;
+        if (c.provisional < c.length) {
+            this.#readdirPromote(entries, c);
         }
-        c.unshift(child);
-        c.provisional++;
-        return child;
+        else {
+            for (const e of entries)
+                this.#readdirAddNewChild(e, c);
+        }
+        this.#readdirSuccess(c);
     }
-    #readdirMaybePromoteChild(e, c) {
-        for (let p = c.provisional; p < c.length; p++) {
-            const pchild = c[p];
-            const name = this.nocase ? normalizeNocase(e.name) : normalize(e.name);
-            if (name !== pchild.#matchName) {
+    // Add entries when the list has provisional children. An entry with
+    // the name of a provisional child makes that child real.
+    #readdirPromote(entries, c) {
+        const provisional = new Map();
+        for (let i = c.provisional; i < c.length; i++) {
+            const p = c[i];
+            provisional.set(p.#matchName, p);
+        }
+        c.length = c.provisional;
+        for (const e of entries) {
+            const name = this.#ctx.nocase
+                ? normalizeNocase(e.name)
+                : esm_normalize(e.name);
+            const p = provisional.get(name);
+            if (!p) {
+                this.#readdirAddNewChild(e, c);
                 continue;
             }
-            return this.#readdirPromoteChild(e, pchild, p, c);
-        }
-    }
-    #readdirPromoteChild(e, p, index, c) {
-        const v = p.name;
-        // retain any other flags, but set ifmt from dirent
-        p.#type = (p.#type & IFMT_UNKNOWN) | entToType(e);
-        // case sensitivity fixing when we learn the true name.
-        if (v !== e.name)
+            provisional.delete(name);
+            // retain any other flags, but set ifmt from dirent
+            p.#type = (p.#type & IFMT_UNKNOWN) | entToType(e);
+            // case sensitivity fixing when we learn the true name.
             p.name = e.name;
-        // just advance provisional index (potentially off the list),
-        // otherwise we have to splice/pop it out and re-insert at head
-        if (index !== c.provisional) {
-            if (index === c.length - 1)
-                c.pop();
-            else
-                c.splice(index, 1);
-            c.unshift(p);
+            c.provisional = c.push(p);
         }
-        c.provisional++;
-        return p;
+        // the remaining provisional children go after the real ones
+        for (const p of provisional.values())
+            c.push(p);
+    }
+    // only called when the list has no provisional children
+    #readdirAddNewChild(e, c) {
+        const child = this.#newEntry(e.name, entToType(e));
+        c.provisional = c.push(child);
+        c.index?.set(child.#matchName, child);
+    }
+    // Keep the names and types that a readdir gave, and make no Path
+    // objects. A list that has provisional children gets Path objects.
+    #readdirLazy(entries, c) {
+        if (c.length)
+            return this.#readdirEntries(entries, c);
+        const n = entries.length;
+        const names = (c.names = new Array(n));
+        const types = (c.types = new Array(n));
+        for (let i = 0; i < n; i++) {
+            const e = entries[i];
+            names[i] = e.name;
+            types[i] = entToType(e);
+        }
+        c.length = c.provisional = c.holes = n;
+        this.#readdirSuccess(c);
     }
     /**
      * Call lstat() on this Path, and update all known information that can be
@@ -61620,7 +62168,7 @@ class PathBase {
     async lstat() {
         if ((this.#type & ENOENT) === 0) {
             try {
-                this.#applyStat(await this.#fs.promises.lstat(this.fullpath()));
+                this.#applyStat(await this.#ctx.fs.promises.lstat(this.fullpath()));
                 return this;
             }
             catch (er) {
@@ -61634,7 +62182,7 @@ class PathBase {
     lstatSync() {
         if ((this.#type & ENOENT) === 0) {
             try {
-                this.#applyStat(this.#fs.lstatSync(this.fullpath()));
+                this.#applyStat(this.#ctx.fs.lstatSync(this.fullpath()));
                 return this;
             }
             catch (er) {
@@ -61643,25 +62191,7 @@ class PathBase {
         }
     }
     #applyStat(st) {
-        const { atime, atimeMs, birthtime, birthtimeMs, blksize, blocks, ctime, ctimeMs, dev, gid, ino, mode, mtime, mtimeMs, nlink, rdev, size, uid, } = st;
-        this.#atime = atime;
-        this.#atimeMs = atimeMs;
-        this.#birthtime = birthtime;
-        this.#birthtimeMs = birthtimeMs;
-        this.#blksize = blksize;
-        this.#blocks = blocks;
-        this.#ctime = ctime;
-        this.#ctimeMs = ctimeMs;
-        this.#dev = dev;
-        this.#gid = gid;
-        this.#ino = ino;
-        this.#mode = mode;
-        this.#mtime = mtime;
-        this.#mtimeMs = mtimeMs;
-        this.#nlink = nlink;
-        this.#rdev = rdev;
-        this.#size = size;
-        this.#uid = uid;
+        this.#stat = st;
         const ifmt = entToType(st);
         // retain any other flags, but set the ifmt
         this.#type = (this.#type & IFMT_UNKNOWN) | ifmt | LSTAT_CALLED;
@@ -61669,13 +62199,15 @@ class PathBase {
             this.#type |= ENOTDIR;
         }
     }
-    #onReaddirCB = [];
-    #readdirCBInFlight = false;
+    // Callbacks for the readdirCB() or readdirLazyCB() call in flight,
+    // if there is one. Each gets the children array.
+    #onReaddirCB;
     #callOnReaddirCB(children) {
-        this.#readdirCBInFlight = false;
-        const cbs = this.#onReaddirCB.slice();
-        this.#onReaddirCB.length = 0;
-        cbs.forEach(cb => cb(null, children));
+        const cbs = this.#onReaddirCB;
+        this.#onReaddirCB = undefined;
+        // @ts-expect-error: always set while a readdirCB() is in flight
+        for (const cb of cbs)
+            cb(children);
     }
     /**
      * Standard node-style callback interface to get list of directory entries.
@@ -61694,45 +62226,49 @@ class PathBase {
      * zalgo at your peril, the dark pony lord is devious and unforgiving.
      */
     readdirCB(cb, allowZalgo = false) {
-        if (!this.canReaddir()) {
+        this.#readdirCB(c => cb(null, this.#entries(c)), allowZalgo, false);
+    }
+    /**
+     * The same as {@link PathBase.readdirCB}, but the callback gets a
+     * {@link DirEntries} object, and no error argument.
+     *
+     * It does not make a Path object for each entry, so it is faster
+     * when most of the entries only need a test of their name or type.
+     */
+    readdirLazyCB(cb, allowZalgo = false) {
+        this.#readdirCB(c => cb(this.#dirEntries(c)), allowZalgo, true);
+    }
+    #readdirCB(cb, allowZalgo, lazy) {
+        const readable = this.canReaddir();
+        const children = readable ? this.#children() : noChildren();
+        if (!readable || this.calledReaddir()) {
             if (allowZalgo)
-                cb(null, []);
+                cb(children);
             else
-                queueMicrotask(() => cb(null, []));
-            return;
-        }
-        const children = this.children();
-        if (this.calledReaddir()) {
-            const c = children.slice(0, children.provisional);
-            if (allowZalgo)
-                cb(null, c);
-            else
-                queueMicrotask(() => cb(null, c));
+                queueMicrotask(() => cb(children));
             return;
         }
         // don't have to worry about zalgo at this point.
-        this.#onReaddirCB.push(cb);
-        if (this.#readdirCBInFlight) {
+        if (this.#onReaddirCB) {
+            this.#onReaddirCB.push(cb);
             return;
         }
-        this.#readdirCBInFlight = true;
+        this.#onReaddirCB = [cb];
         // else read the directory, fill up children
         // de-provisionalize any provisional children.
         const fullpath = this.fullpath();
-        this.#fs.readdir(fullpath, { withFileTypes: true }, (er, entries) => {
+        this.#ctx.fs.readdir(fullpath, { withFileTypes: true }, (er, entries) => {
             if (er) {
                 this.#readdirFail(er.code);
                 children.provisional = 0;
             }
-            else {
-                // if we didn't get an error, we always get entries.
-                //@ts-ignore
-                for (const e of entries) {
-                    this.#readdirAddChild(e, children);
-                }
-                this.#readdirSuccess(children);
+            else if (lazy) {
+                this.#readdirLazy(entries, children);
             }
-            this.#callOnReaddirCB(children.slice(0, children.provisional));
+            else {
+                this.#readdirEntries(entries, children);
+            }
+            this.#callOnReaddirCB(children);
             return;
         });
     }
@@ -61752,7 +62288,7 @@ class PathBase {
         }
         const children = this.children();
         if (this.calledReaddir()) {
-            return children.slice(0, children.provisional);
+            return this.#entries(children);
         }
         // else read the directory, fill up children
         // de-provisionalize any provisional children.
@@ -61761,17 +62297,13 @@ class PathBase {
             await this.#asyncReaddirInFlight;
         }
         else {
-            /* c8 ignore start */
+            // ubq: not measured: the Promise below replaces this function
             let resolve = () => { };
-            /* c8 ignore stop */
             this.#asyncReaddirInFlight = new Promise(res => (resolve = res));
             try {
-                for (const e of await this.#fs.promises.readdir(fullpath, {
+                this.#readdirEntries(await this.#ctx.fs.promises.readdir(fullpath, {
                     withFileTypes: true,
-                })) {
-                    this.#readdirAddChild(e, children);
-                }
-                this.#readdirSuccess(children);
+                }), children);
             }
             catch (er) {
                 this.#readdirFail(er.code);
@@ -61780,7 +62312,7 @@ class PathBase {
             this.#asyncReaddirInFlight = undefined;
             resolve();
         }
-        return children.slice(0, children.provisional);
+        return this.#entries(children);
     }
     /**
      * synchronous {@link PathBase.readdir}
@@ -61791,41 +62323,57 @@ class PathBase {
         }
         const children = this.children();
         if (this.calledReaddir()) {
-            return children.slice(0, children.provisional);
+            return this.#entries(children);
         }
         // else read the directory, fill up children
         // de-provisionalize any provisional children.
         const fullpath = this.fullpath();
         try {
-            for (const e of this.#fs.readdirSync(fullpath, {
-                withFileTypes: true,
-            })) {
-                this.#readdirAddChild(e, children);
-            }
-            this.#readdirSuccess(children);
+            this.#readdirEntries(this.#ctx.fs.readdirSync(fullpath, { withFileTypes: true }), children);
         }
         catch (er) {
             this.#readdirFail(er.code);
             children.provisional = 0;
         }
-        return children.slice(0, children.provisional);
+        return this.#entries(children);
+    }
+    /**
+     * The same as {@link PathBase.readdirSync}, but returns a
+     * {@link DirEntries} object.
+     *
+     * It does not make a Path object for each entry, so it is faster
+     * when most of the entries only need a test of their name or type.
+     */
+    readdirLazySync() {
+        const readable = this.canReaddir();
+        const children = readable ? this.#children() : noChildren();
+        if (readable && !this.calledReaddir()) {
+            try {
+                this.#readdirLazy(this.#ctx.fs.readdirSync(this.fullpath(), {
+                    withFileTypes: true,
+                }), children);
+            }
+            catch (er) {
+                this.#readdirFail(er.code);
+                children.provisional = 0;
+            }
+        }
+        return this.#dirEntries(children);
     }
     canReaddir() {
         if (this.#type & ENOCHILD)
             return false;
         const ifmt = IFMT & this.#type;
-        // we always set ENOTDIR when setting IFMT, so should be impossible
-        /* c8 ignore start */
+        // ubq: not measured: ENOTDIR is always set with IFMT
         if (!(ifmt === UNKNOWN || ifmt === IFDIR || ifmt === IFLNK)) {
             return false;
         }
-        /* c8 ignore stop */
         return true;
     }
     shouldWalk(dirs, walkFilter) {
         return ((this.#type & IFDIR) === IFDIR &&
             !(this.#type & ENOCHILD) &&
-            !dirs.has(this) &&
+            !dirs?.has(this) &&
             (!walkFilter || walkFilter(this)));
     }
     /**
@@ -61843,10 +62391,10 @@ class PathBase {
         if ((ENOREALPATH | ENOREADLINK | ENOENT) & this.#type)
             return undefined;
         try {
-            const rp = await this.#fs.promises.realpath(this.fullpath());
+            const rp = await this.#ctx.fs.promises.realpath(this.fullpath());
             return (this.#realpath = this.resolve(rp));
         }
-        catch (_) {
+        catch {
             this.#markENOREALPATH();
         }
     }
@@ -61859,10 +62407,10 @@ class PathBase {
         if ((ENOREALPATH | ENOREADLINK | ENOENT) & this.#type)
             return undefined;
         try {
-            const rp = this.#fs.realpathSync(this.fullpath());
+            const rp = this.#ctx.fs.realpathSync(this.fullpath());
             return (this.#realpath = this.resolve(rp));
         }
-        catch (_) {
+        catch {
             this.#markENOREALPATH();
         }
     }
@@ -61879,8 +62427,10 @@ class PathBase {
         this.isCWD = true;
         const changed = new Set([]);
         let rp = [];
+        // p is a cursor that starts at this Path, not an alias for it.
+        // oxlint-disable-next-line typescript/no-this-alias
         let p = this;
-        while (p && p.parent) {
+        while (p.parent) {
             changed.add(p);
             p.#relative = rp.join(this.sep);
             p.#relativePosix = rp.join('/');
@@ -61889,11 +62439,120 @@ class PathBase {
         }
         // now un-memoize parents of old cwd
         p = oldCwd;
-        while (p && p.parent && !changed.has(p)) {
+        while (p.parent && !changed.has(p)) {
             p.#relative = undefined;
             p.#relativePosix = undefined;
             p = p.parent;
         }
+    }
+}
+/**
+ * The entries of a directory, from {@link PathBase.readdirLazySync} or
+ * {@link PathBase.readdirLazyCB}.
+ *
+ * Entry `i` is any integer from 0 up to, but not including, `length`.
+ * The object makes the Path object of an entry on the first call to
+ * {@link DirEntries.path} for it. The other methods give the same
+ * answer as the method of that name on the Path object, and do not
+ * make it.
+ */
+class DirEntries {
+    /**
+     * The directory that has the entries.
+     */
+    dir;
+    #children;
+    #names;
+    #types;
+    #nocase;
+    // the last name that isNamed() got, and its normalized form
+    #named;
+    #matchNamed;
+    /**
+     * The count of entries in the directory.
+     */
+    length;
+    /**
+     * Do not create new DirEntries objects directly.
+     *
+     * @internal
+     */
+    constructor(dir, children, nocase) {
+        this.dir = dir;
+        this.#children = children;
+        this.#names = children.names;
+        this.#types = children.types;
+        this.#nocase = nocase;
+        this.length = children.provisional;
+    }
+    /**
+     * The name of entry `i`.
+     *
+     * To test if the entry has a given name, use
+     * {@link DirEntries.isNamed}.
+     */
+    name(i) {
+        return this.#names[i];
+    }
+    /**
+     * The Path object of entry `i`.
+     */
+    path(i) {
+        return this.#children[i] ?? this.dir[makeEntry](this.#children, i);
+    }
+    /**
+     * The Path object of entry `i`, if it has one.
+     */
+    cached(i) {
+        return this.#children[i];
+    }
+    /**
+     * See {@link PathBase.isNamed}
+     */
+    isNamed(i, n) {
+        const p = this.#children[i];
+        if (p)
+            return p.isNamed(n);
+        const name = this.#names[i];
+        if (name === n)
+            return true;
+        if (n !== this.#named) {
+            this.#named = n;
+            this.#matchNamed = this.#nocase ? normalizeNocase(n) : esm_normalize(n);
+        }
+        return ((this.#nocase ? normalizeNocase(name) : esm_normalize(name)) ===
+            this.#matchNamed);
+    }
+    /**
+     * See {@link PathBase.isUnknown}
+     */
+    isUnknown(i) {
+        const p = this.#children[i];
+        return p ? p.isUnknown() : this.#types[i] === UNKNOWN;
+    }
+    /**
+     * See {@link PathBase.isDirectory}
+     */
+    isDirectory(i) {
+        const p = this.#children[i];
+        return p ? p.isDirectory() : this.#types[i] === IFDIR;
+    }
+    /**
+     * See {@link PathBase.isSymbolicLink}
+     */
+    isSymbolicLink(i) {
+        const p = this.#children[i];
+        return p ? p.isSymbolicLink() : this.#types[i] === IFLNK;
+    }
+    /**
+     * See {@link PathBase.canReaddir}
+     */
+    canReaddir(i) {
+        const p = this.#children[i];
+        if (p)
+            return p.canReaddir();
+        const t = this.#types[i];
+        return t === IFDIR || t === IFLNK || t === UNKNOWN;
     }
 }
 /**
@@ -61906,38 +62565,43 @@ class PathWin32 extends PathBase {
     /**
      * Separator for generating path strings.
      */
-    sep = '\\';
+    get sep() {
+        return '\\';
+    }
     /**
      * Separator for parsing path strings.
      */
-    splitSep = eitherSep;
-    /**
-     * Do not create new Path objects directly.  They should always be accessed
-     * via the PathScurry class or other methods on the Path class.
-     *
-     * @internal
-     */
-    constructor(name, type = UNKNOWN, root, roots, nocase, children, opts) {
-        super(name, type, root, roots, nocase, children, opts);
+    get splitSep() {
+        return eitherSep;
     }
     /**
      * @internal
      */
-    newChild(name, type = UNKNOWN, opts = {}) {
-        return new PathWin32(name, type, this.root, this.roots, this.nocase, this.childrenCache(), opts);
+    newChild(name, type = UNKNOWN, fullpath) {
+        return new PathWin32(name, type, this, fullpath);
+    }
+    /** Resolve drive-relative paths before looking up the canonical root. */
+    resolve(path) {
+        if (path && driveRelative.test(path)) {
+            path = this.sameRoot(path.slice(0, 2) + this.sep)
+                ? '.' + this.sep + path.slice(2)
+                : __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.resolve(this.fullpath(), path);
+        }
+        return super.resolve(path);
     }
     /**
      * @internal
      */
     getRootString(path) {
-        return external_node_path_.win32.parse(path).root;
+        return longUncRoot.exec(path)?.[0] ?? __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.parse(path).root;
     }
     /**
      * @internal
      */
     getRoot(rootPath) {
         rootPath = uncToDrive(rootPath.toUpperCase());
-        if (rootPath === this.root.name) {
+        // a root with no drive or UNC host is the root of this path
+        if (rootPath === this.root.name || /^[\\/]$/.test(rootPath)) {
             return this.root;
         }
         // ok, not that one, check if it matches another we know about
@@ -61947,7 +62611,10 @@ class PathWin32 extends PathBase {
             }
         }
         // otherwise, have to create a new one.
-        return (this.roots[rootPath] = new PathScurryWin32(rootPath, this).root);
+        return (this.roots[rootPath] = new PathScurryWin32(rootPath, {
+            nocase: this.nocase,
+            fs: this.fs,
+        }).root);
     }
     /**
      * @internal
@@ -61956,11 +62623,7 @@ class PathWin32 extends PathBase {
         // windows can (rarely) have case-sensitive filesystem, but
         // UNC and drive letters are always case-insensitive, and canonically
         // represented uppercase.
-        rootPath = rootPath
-            .toUpperCase()
-            .replace(/\//g, '\\')
-            .replace(uncDriveRegexp, '$1\\');
-        return rootPath === compare;
+        return uncToDrive(rootPath.toUpperCase()) === compare;
     }
 }
 /**
@@ -61972,19 +62635,14 @@ class PathPosix extends PathBase {
     /**
      * separator for parsing path strings
      */
-    splitSep = '/';
+    get splitSep() {
+        return '/';
+    }
     /**
      * separator for generating path strings
      */
-    sep = '/';
-    /**
-     * Do not create new Path objects directly.  They should always be accessed
-     * via the PathScurry class or other methods on the Path class.
-     *
-     * @internal
-     */
-    constructor(name, type = UNKNOWN, root, roots, nocase, children, opts) {
-        super(name, type, root, roots, nocase, children, opts);
+    get sep() {
+        return '/';
     }
     /**
      * @internal
@@ -62001,8 +62659,8 @@ class PathPosix extends PathBase {
     /**
      * @internal
      */
-    newChild(name, type = UNKNOWN, opts = {}) {
-        return new PathPosix(name, type, this.root, this.roots, this.nocase, this.childrenCache(), opts);
+    newChild(name, type = UNKNOWN, fullpath) {
+        return new PathPosix(name, type, this, fullpath);
     }
 }
 /**
@@ -62030,8 +62688,8 @@ class PathScurryBase {
      * The Path entry corresponding to this PathScurry's current working directory.
      */
     cwd;
-    #resolveCache;
-    #resolvePosixCache;
+    #resolveCache = new Map();
+    #resolvePosixCache = new Map();
     #children;
     /**
      * Perform path comparisons case-insensitively.
@@ -62050,42 +62708,35 @@ class PathScurryBase {
     constructor(cwd = process.cwd(), pathImpl, sep, { nocase, childrenCacheSize = 16 * 1024, fs = defaultFS, } = {}) {
         this.#fs = fsFromOption(fs);
         if (cwd instanceof URL || cwd.startsWith('file://')) {
-            cwd = (0,external_node_url_.fileURLToPath)(cwd);
+            cwd = __WEBPACK_EXTERNAL_MODULE_node_url_da953c0c_fileURLToPath__(cwd);
         }
         // resolve and split root, and then add to the store.
-        // this is the only time we call path.resolve()
+        // Resolve the initial cwd with the platform path implementation.
         const cwdPath = pathImpl.resolve(cwd);
         this.roots = Object.create(null);
         this.rootPath = this.parseRootPath(cwdPath);
-        this.#resolveCache = new ResolveCache();
-        this.#resolvePosixCache = new ResolveCache();
         this.#children = new ChildrenCache(childrenCacheSize);
         const split = cwdPath.substring(this.rootPath.length).split(sep);
         // resolve('/') leaves '', splits to [''], we don't want that.
         if (split.length === 1 && !split[0]) {
             split.pop();
         }
-        /* c8 ignore start */
+        // ubq: not measured: each subclass gives nocase
         if (nocase === undefined) {
             throw new TypeError('must provide nocase setting to PathScurryBase ctor');
         }
-        /* c8 ignore stop */
         this.nocase = nocase;
         this.root = this.newRoot(this.#fs);
         this.roots[this.rootPath] = this.root;
         let prev = this.root;
         let len = split.length - 1;
         const joinSep = pathImpl.sep;
-        let abs = this.rootPath;
-        let sawFirst = false;
         for (const part of split) {
             const l = len--;
             prev = prev.child(part, {
                 relative: new Array(l).fill('..').join(joinSep),
                 relativePosix: new Array(l).fill('..').join('/'),
-                fullpath: (abs += (sawFirst ? '' : joinSep) + part),
             });
-            sawFirst = true;
         }
         this.cwd = prev;
     }
@@ -62134,7 +62785,7 @@ class PathScurryBase {
             return cached;
         }
         const result = this.cwd.resolve(r).fullpath();
-        this.#resolveCache.set(r, result);
+        resolveCacheSet(this.#resolveCache, r, result);
         return result;
     }
     /**
@@ -62166,7 +62817,7 @@ class PathScurryBase {
             return cached;
         }
         const result = this.cwd.resolve(r).fullpathPosix();
-        this.#resolvePosixCache.set(r, result);
+        resolveCacheSet(this.#resolvePosixCache, r, result);
         return result;
     }
     /**
@@ -62235,7 +62886,7 @@ class PathScurryBase {
             opts = entry;
             entry = this.cwd;
         }
-        const { withFileTypes = true } = opts;
+        const { withFileTypes } = opts;
         if (!entry.canReaddir()) {
             return [];
         }
@@ -62341,50 +62992,56 @@ class PathScurryBase {
         if (!filter || filter(entry)) {
             results.push(withFileTypes ? entry : entry.fullpath());
         }
-        const dirs = new Set();
+        // a directory can only be found two times by way of a link
+        const dirs = follow ? new Set() : undefined;
         const walk = (dir, cb) => {
-            dirs.add(dir);
+            dirs?.add(dir);
             dir.readdirCB((er, entries) => {
-                /* c8 ignore start */
-                if (er) {
-                    return cb(er);
-                }
-                /* c8 ignore stop */
-                let len = entries.length;
-                if (!len)
-                    return cb();
-                const next = () => {
-                    if (--len === 0) {
-                        cb();
+                try {
+                    // ubq: not measured: readdirCB gives no error
+                    if (er) {
+                        return cb(er);
                     }
-                };
-                for (const e of entries) {
-                    if (!filter || filter(e)) {
-                        results.push(withFileTypes ? e : e.fullpath());
-                    }
-                    if (follow && e.isSymbolicLink()) {
-                        e.realpath()
-                            .then(r => (r?.isUnknown() ? r.lstat() : r))
-                            .then(r => r?.shouldWalk(dirs, walkFilter) ? walk(r, next) : next());
-                    }
-                    else {
-                        if (e.shouldWalk(dirs, walkFilter)) {
-                            walk(e, next);
+                    let len = entries.length;
+                    if (!len)
+                        return cb();
+                    const next = (er) => {
+                        if (er)
+                            return cb(er);
+                        if (--len === 0) {
+                            cb();
+                        }
+                    };
+                    for (const e of entries) {
+                        if (!filter || filter(e)) {
+                            results.push(withFileTypes ? e : e.fullpath());
+                        }
+                        if (follow && e.isSymbolicLink()) {
+                            e.realpath()
+                                .then(r => (r?.isUnknown() ? r.lstat() : r))
+                                .then(r => r?.shouldWalk(dirs, walkFilter) ? walk(r, next) : next())
+                                .catch(next);
                         }
                         else {
-                            next();
+                            if (e.shouldWalk(dirs, walkFilter)) {
+                                walk(e, next);
+                            }
+                            else {
+                                next();
+                            }
                         }
                     }
+                }
+                catch (er) {
+                    cb(er);
                 }
             }, true); // zalgooooooo
         };
         const start = entry;
         return new Promise((res, rej) => {
             walk(start, er => {
-                /* c8 ignore start */
                 if (er)
                     return rej(er);
-                /* c8 ignore stop */
                 res(results);
             });
         });
@@ -62402,8 +63059,10 @@ class PathScurryBase {
         if (!filter || filter(entry)) {
             results.push(withFileTypes ? entry : entry.fullpath());
         }
-        const dirs = new Set([entry]);
-        for (const dir of dirs) {
+        // a directory can only be found two times by way of a link
+        const dirs = follow ? new Set([entry]) : undefined;
+        const queue = [entry];
+        for (const dir of queue) {
             const entries = dir.readdirSync();
             for (const e of entries) {
                 if (!filter || filter(e)) {
@@ -62417,7 +63076,8 @@ class PathScurryBase {
                         r.lstatSync();
                 }
                 if (r.shouldWalk(dirs, walkFilter)) {
-                    dirs.add(r);
+                    dirs?.add(r);
+                    queue.push(r);
                 }
             }
         }
@@ -62427,26 +63087,179 @@ class PathScurryBase {
      * Support for `for await`
      *
      * Alias for {@link PathScurryBase.iterate}
-     *
-     * Note: As of Node 19, this is very slow, compared to other methods of
-     * walking.  Consider using {@link PathScurryBase.stream} if memory overhead
-     * and backpressure are concerns, or {@link PathScurryBase.walk} if not.
      */
     [Symbol.asyncIterator]() {
         return this.iterate();
     }
-    iterate(entry = this.cwd, options = {}) {
-        // iterating async over the stream is significantly more performant,
-        // especially in the warm-cache scenario, because it buffers up directory
-        // entries in the background instead of waiting for a yield for each one.
+    iterate(entry, opts) {
+        return this.#asyncWalk(entry, opts, false);
+    }
+    iterateBatches(entry, opts) {
+        return this.#asyncWalk(entry, opts, true);
+    }
+    // the walk for iterate() and iterateBatches()
+    #asyncWalk(entry = this.cwd, opts = {}, batches) {
         if (typeof entry === 'string') {
             entry = this.cwd.resolve(entry);
         }
         else if (!(entry instanceof PathBase)) {
-            options = entry;
+            opts = entry;
             entry = this.cwd;
         }
-        return this.stream(entry, options)[Symbol.asyncIterator]();
+        const { withFileTypes = true, follow = false, filter, walkFilter, } = opts;
+        const DONE = { value: undefined, done: true };
+        // entries found, but not taken yet, start at buffer[taken]
+        let buffer = [];
+        let taken = 0;
+        // directories to read start at queue[queued]
+        const queue = [entry];
+        let queued = 0;
+        // a directory can only be found two times by way of a link
+        const dirs = follow ? new Set(queue) : undefined;
+        // count of readdir calls in flight
+        let reading = 0;
+        let pumping = false;
+        let ended = false;
+        let failure;
+        // next() calls that wait for an entry
+        const waiting = [];
+        const take = () => {
+            if (batches) {
+                const value = buffer;
+                buffer = [];
+                return { value, done: false };
+            }
+            const value = buffer[taken++];
+            if (taken === buffer.length) {
+                buffer = [];
+                taken = 0;
+            }
+            else if (taken >= ITERATE_BUFFER && taken * 2 >= buffer.length) {
+                buffer = buffer.slice(taken);
+                taken = 0;
+            }
+            return { value, done: false };
+        };
+        const end = () => {
+            ended = true;
+            for (const w of waiting.splice(0)) {
+                if (failure) {
+                    w.reject(failure.er);
+                    failure = undefined;
+                }
+                else {
+                    w.resolve(DONE);
+                }
+            }
+        };
+        const fail = (er) => {
+            failure = { er };
+            buffer = [];
+            taken = 0;
+            end();
+        };
+        const add = (e) => {
+            if (!filter || filter(e)) {
+                buffer.push(withFileTypes ? e : e.fullpath());
+            }
+        };
+        const onEntries = (entries) => {
+            if (ended)
+                return;
+            try {
+                for (const e of entries) {
+                    add(e);
+                    let r = e;
+                    if (e.isSymbolicLink()) {
+                        // only traverse symlinks when following, never just because
+                        // the realpath happens to be cached from some prior call.
+                        if (!(follow && (r = e.realpathCached())))
+                            continue;
+                    }
+                    if (r.shouldWalk(dirs, walkFilter)) {
+                        dirs?.add(r);
+                        queue.push(r);
+                    }
+                }
+            }
+            catch (er) {
+                return fail(er);
+            }
+            reading--;
+            pump();
+        };
+        const onReaddir = (_, entries) => {
+            if (follow) {
+                const realpaths = [];
+                for (const e of entries) {
+                    if (e.isSymbolicLink()) {
+                        realpaths.push(e.realpath().then(r => (r?.isUnknown() ? r.lstat() : r)));
+                    }
+                }
+                if (realpaths.length) {
+                    void Promise.all(realpaths).then(() => onEntries(entries));
+                    return;
+                }
+            }
+            onEntries(entries);
+        };
+        // Give entries to the next() calls that wait for them, and read
+        // directories until the buffer is full. A cached readdirCB() calls
+        // back before it returns, and that call to pump() does nothing,
+        // because this loop is still in progress.
+        const pump = () => {
+            if (pumping)
+                return;
+            pumping = true;
+            while (!ended) {
+                while (waiting.length && taken < buffer.length) {
+                    waiting.shift()?.resolve(take());
+                }
+                const dir = queue[queued];
+                if (!dir || buffer.length - taken >= ITERATE_BUFFER)
+                    break;
+                queued++;
+                reading++;
+                dir.readdirCB(onReaddir, true);
+            }
+            pumping = false;
+            if (!ended &&
+                reading === 0 &&
+                queued === queue.length &&
+                taken === buffer.length) {
+                end();
+            }
+        };
+        add(entry);
+        return {
+            next() {
+                if (failure) {
+                    const { er } = failure;
+                    failure = undefined;
+                    return Promise.reject(er);
+                }
+                if (taken < buffer.length) {
+                    const result = take();
+                    pump();
+                    return Promise.resolve(result);
+                }
+                if (ended)
+                    return Promise.resolve(DONE);
+                return new Promise((resolve, reject) => {
+                    waiting.push({ resolve, reject });
+                    pump();
+                });
+            },
+            return() {
+                buffer = [];
+                taken = 0;
+                end();
+                return Promise.resolve(DONE);
+            },
+            [Symbol.asyncIterator]() {
+                return this;
+            },
+        };
     }
     /**
      * Iterating over a PathScurry performs a synchronous walk.
@@ -62456,7 +63269,7 @@ class PathScurryBase {
     [Symbol.iterator]() {
         return this.iterateSync();
     }
-    *iterateSync(entry = this.cwd, opts = {}) {
+    iterateSync(entry = this.cwd, opts = {}) {
         if (typeof entry === 'string') {
             entry = this.cwd.resolve(entry);
         }
@@ -62465,163 +63278,64 @@ class PathScurryBase {
             entry = this.cwd;
         }
         const { withFileTypes = true, follow = false, filter, walkFilter, } = opts;
-        if (!filter || filter(entry)) {
-            yield withFileTypes ? entry : entry.fullpath();
-        }
-        const dirs = new Set([entry]);
-        for (const dir of dirs) {
-            const entries = dir.readdirSync();
-            for (const e of entries) {
-                if (!filter || filter(e)) {
-                    yield withFileTypes ? e : e.fullpath();
-                }
-                let r = e;
-                if (e.isSymbolicLink()) {
-                    if (!(follow && (r = e.realpathSync())))
-                        continue;
-                    if (r.isUnknown())
-                        r.lstatSync();
-                }
-                if (r.shouldWalk(dirs, walkFilter)) {
-                    dirs.add(r);
-                }
-            }
-        }
-    }
-    stream(entry = this.cwd, opts = {}) {
-        if (typeof entry === 'string') {
-            entry = this.cwd.resolve(entry);
-        }
-        else if (!(entry instanceof PathBase)) {
-            opts = entry;
-            entry = this.cwd;
-        }
-        const { withFileTypes = true, follow = false, filter, walkFilter, } = opts;
-        const results = new Minipass({ objectMode: true });
-        if (!filter || filter(entry)) {
-            results.write(withFileTypes ? entry : entry.fullpath());
-        }
-        const dirs = new Set();
-        const queue = [entry];
-        let processing = 0;
-        const process = () => {
-            let paused = false;
-            while (!paused) {
-                const dir = queue.shift();
-                if (!dir) {
-                    if (processing === 0)
-                        results.end();
-                    return;
-                }
-                processing++;
-                dirs.add(dir);
-                const onReaddir = (er, entries, didRealpaths = false) => {
-                    /* c8 ignore start */
-                    if (er)
-                        return results.emit('error', er);
-                    /* c8 ignore stop */
-                    if (follow && !didRealpaths) {
-                        const promises = [];
-                        for (const e of entries) {
-                            if (e.isSymbolicLink()) {
-                                promises.push(e
-                                    .realpath()
-                                    .then((r) => r?.isUnknown() ? r.lstat() : r));
-                            }
-                        }
-                        if (promises.length) {
-                            Promise.all(promises).then(() => onReaddir(null, entries, true));
-                            return;
-                        }
-                    }
-                    for (const e of entries) {
-                        if (e && (!filter || filter(e))) {
-                            if (!results.write(withFileTypes ? e : e.fullpath())) {
-                                paused = true;
-                            }
-                        }
-                    }
-                    processing--;
-                    for (const e of entries) {
-                        const r = e.realpathCached() || e;
-                        if (r.shouldWalk(dirs, walkFilter)) {
-                            queue.push(r);
-                        }
-                    }
-                    if (paused && !results.flowing) {
-                        results.once('drain', process);
-                    }
-                    else if (!sync) {
-                        process();
-                    }
-                };
-                // zalgo containment
-                let sync = true;
-                dir.readdirCB(onReaddir, true);
-                sync = false;
-            }
-        };
-        process();
-        return results;
-    }
-    streamSync(entry = this.cwd, opts = {}) {
-        if (typeof entry === 'string') {
-            entry = this.cwd.resolve(entry);
-        }
-        else if (!(entry instanceof PathBase)) {
-            opts = entry;
-            entry = this.cwd;
-        }
-        const { withFileTypes = true, follow = false, filter, walkFilter, } = opts;
-        const results = new Minipass({ objectMode: true });
-        const dirs = new Set();
-        if (!filter || filter(entry)) {
-            results.write(withFileTypes ? entry : entry.fullpath());
-        }
-        const queue = [entry];
-        let processing = 0;
-        const process = () => {
-            let paused = false;
-            while (!paused) {
-                const dir = queue.shift();
-                if (!dir) {
-                    if (processing === 0)
-                        results.end();
-                    return;
-                }
-                processing++;
-                dirs.add(dir);
-                const entries = dir.readdirSync();
-                for (const e of entries) {
-                    if (!filter || filter(e)) {
-                        if (!results.write(withFileTypes ? e : e.fullpath())) {
-                            paused = true;
-                        }
+        const start = entry;
+        // a directory can only be found two times by way of a link
+        const dirs = follow ? new Set([start]) : undefined;
+        // directories to read start at queue[queued]
+        const queue = [start];
+        let queued = 0;
+        // the entries of the directory in progress start at entries[i]
+        let entries = [];
+        let i = 0;
+        let started = false;
+        return {
+            next() {
+                if (!started) {
+                    started = true;
+                    if (!filter || filter(start)) {
+                        return {
+                            value: withFileTypes ? start : start.fullpath(),
+                            done: false,
+                        };
                     }
                 }
-                processing--;
-                for (const e of entries) {
+                while (true) {
+                    while (i === entries.length) {
+                        const dir = queue[queued];
+                        if (!dir)
+                            return { value: undefined, done: true };
+                        queued++;
+                        entries = dir.readdirSync();
+                        i = 0;
+                    }
+                    const e = entries[i++];
                     let r = e;
                     if (e.isSymbolicLink()) {
-                        if (!(follow && (r = e.realpathSync())))
-                            continue;
-                        if (r.isUnknown())
+                        r = follow ? e.realpathSync() : undefined;
+                        if (r?.isUnknown())
                             r.lstatSync();
                     }
-                    if (r.shouldWalk(dirs, walkFilter)) {
+                    if (r?.shouldWalk(dirs, walkFilter)) {
+                        dirs?.add(r);
                         queue.push(r);
                     }
+                    if (!filter || filter(e)) {
+                        return { value: withFileTypes ? e : e.fullpath(), done: false };
+                    }
                 }
-            }
-            if (paused && !results.flowing)
-                results.once('drain', process);
+            },
+            [Symbol.iterator]() {
+                return this;
+            },
         };
-        process();
-        return results;
     }
     chdir(path = this.cwd) {
         const oldCwd = this.cwd;
         this.cwd = typeof path === 'string' ? this.cwd.resolve(path) : path;
+        // resolve() caches are keyed on relative path strings, so they are
+        // only valid for the cwd that was in effect when they were filled.
+        this.#resolveCache.clear();
+        this.#resolvePosixCache.clear();
         this.cwd[setAsCwd](oldCwd);
     }
 }
@@ -62638,11 +63352,23 @@ class PathScurryWin32 extends PathScurryBase {
     sep = '\\';
     constructor(cwd = process.cwd(), opts = {}) {
         const { nocase = true } = opts;
-        super(cwd, external_node_path_.win32, '\\', { ...opts, nocase });
-        this.nocase = nocase;
-        for (let p = this.cwd; p; p = p.parent) {
-            p.nocase = this.nocase;
+        // use the same root as resolve() does for these paths
+        if (typeof cwd === 'string' && !cwd.startsWith('file://')) {
+            cwd = cwd.replace(longDrivePrefix, '').replace(longUncPrefix, '\\');
         }
+        super(cwd, __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__, '\\', { ...opts, nocase });
+        this.nocase = nocase;
+    }
+    /** Drive-relative arguments need Windows resolution before they can be joined. */
+    resolve(...paths) {
+        return paths.some(path => driveRelative.test(path))
+            ? super.resolve(__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.resolve(this.cwd.fullpath(), ...paths))
+            : super.resolve(...paths);
+    }
+    resolvePosix(...paths) {
+        return paths.some(path => driveRelative.test(path))
+            ? super.resolvePosix(__WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.resolve(this.cwd.fullpath(), ...paths))
+            : super.resolvePosix(...paths);
     }
     /**
      * @internal
@@ -62651,13 +63377,18 @@ class PathScurryWin32 extends PathScurryBase {
         // if the path starts with a single separator, it's not a UNC, and we'll
         // just get separator as the root, and driveFromUNC will return \
         // In that case, mount \ on the root from the cwd.
-        return external_node_path_.win32.parse(dir).root.toUpperCase();
+        return __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_win32__.parse(dir).root.toUpperCase();
     }
     /**
      * @internal
      */
     newRoot(fs) {
-        return new PathWin32(this.rootPath, IFDIR, undefined, this.roots, this.nocase, this.childrenCache(), { fs });
+        return new PathWin32(this.rootPath, IFDIR, {
+            roots: this.roots,
+            nocase: this.nocase,
+            children: this.childrenCache(),
+            fs,
+        });
     }
     /**
      * Return true if the provided path string is an absolute path
@@ -62680,7 +63411,7 @@ class PathScurryPosix extends PathScurryBase {
     sep = '/';
     constructor(cwd = process.cwd(), opts = {}) {
         const { nocase = false } = opts;
-        super(cwd, external_node_path_.posix, '/', { ...opts, nocase });
+        super(cwd, __WEBPACK_EXTERNAL_MODULE_node_path_02319fef_posix__, '/', { ...opts, nocase });
         this.nocase = nocase;
     }
     /**
@@ -62693,7 +63424,12 @@ class PathScurryPosix extends PathScurryBase {
      * @internal
      */
     newRoot(fs) {
-        return new PathPosix(this.rootPath, IFDIR, undefined, this.roots, this.nocase, this.childrenCache(), { fs });
+        return new PathPosix(this.rootPath, IFDIR, {
+            roots: this.roots,
+            nocase: this.nocase,
+            children: this.childrenCache(),
+            fs,
+        });
     }
     /**
      * Return true if the provided path string is an absolute path
@@ -62728,11 +63464,13 @@ const Path = process.platform === 'win32' ? PathWin32 : PathPosix;
  * {@link PathScurryWin32} on Windows systems, {@link PathScurryDarwin} on
  * Darwin (macOS) systems, {@link PathScurryPosix} on all others.
  */
-const PathScurry = process.platform === 'win32' ? PathScurryWin32
-    : process.platform === 'darwin' ? PathScurryDarwin
+const PathScurry = process.platform === 'win32'
+    ? PathScurryWin32
+    : process.platform === 'darwin'
+        ? PathScurryDarwin
         : PathScurryPosix;
 //# sourceMappingURL=index.js.map
-;// CONCATENATED MODULE: ./node_modules/glob/dist/esm/pattern.js
+;// ./node_modules/glob/dist/esm/pattern.js
 // this is just a very light wrapper around 2 arrays with an offset index
 
 const isPatternList = (pl) => pl.length >= 1;
@@ -62753,7 +63491,6 @@ class Pattern {
     #isDrive;
     #isUNC;
     #isAbsolute;
-    #followGlobstar = true;
     constructor(patternList, globList, index, platform) {
         if (!isPatternList(patternList)) {
             throw new TypeError('empty pattern list');
@@ -62780,19 +63517,24 @@ class Pattern {
             // //host/share => ['//host/share/']
             // //host/share/ => ['//host/share/']
             // //host/share/x => ['//host/share/', 'x']
+            // //?/UNC/host/share/x => ['//?/UNC/host/share/', 'x']
             // /etc => ['/', 'etc']
             // / => ['/']
             if (this.isUNC()) {
-                // '' / '' / 'host' / 'share'
-                const [p0, p1, p2, p3, ...prest] = this.#patternList;
-                const [g0, g1, g2, g3, ...grest] = this.#globList;
+                // '' / '' / 'host' / 'share', or
+                // '' / '' / '?' / 'UNC' / 'host' / 'share'
+                const n = this.#isLongUNC() ? 6 : 4;
+                const proot = this.#patternList.slice(0, n);
+                const groot = this.#globList.slice(0, n);
+                const prest = this.#patternList.slice(n);
+                const grest = this.#globList.slice(n);
                 if (prest[0] === '') {
                     // ends in /
                     prest.shift();
                     grest.shift();
                 }
-                const p = [p0, p1, p2, p3, ''].join('/');
-                const g = [g0, g1, g2, g3, ''].join('/');
+                const p = [...proot, ''].join('/');
+                const g = [...groot, ''].join('/');
                 this.#patternList = [p, ...prest];
                 this.#globList = [g, ...grest];
                 this.length = this.#patternList.length;
@@ -62805,8 +63547,8 @@ class Pattern {
                     prest.shift();
                     grest.shift();
                 }
-                const p = p1 + '/';
-                const g = g1 + '/';
+                const p = `${p1}/`;
+                const g = `${g1}/`;
                 this.#patternList = [p, ...prest];
                 this.#globList = [g, ...grest];
                 this.length = this.#patternList.length;
@@ -62814,7 +63556,7 @@ class Pattern {
         }
     }
     [customInspect]() {
-        return 'Pattern <' + this.#globList.slice(this.#index).join('/') + '>';
+        return `Pattern <${this.#globList.slice(this.#index).join('/')}>`;
     }
     /**
      * The first entry in the parsed list of patterns
@@ -62835,10 +63577,10 @@ class Pattern {
         return this.#patternList[this.#index] === GLOBSTAR;
     }
     /**
-     * true if pattern() returns a regexp
+     * true if pattern() returns a Matcher, for a portion with magic
      */
-    isRegExp() {
-        return this.#patternList[this.#index] instanceof RegExp;
+    isMatcher() {
+        return typeof this.#patternList[this.#index] === 'object';
     }
     /**
      * The /-joined set of glob parts that make up this pattern
@@ -62872,11 +63614,18 @@ class Pattern {
         this.#rest.#isDrive = this.#isDrive;
         return this.#rest;
     }
+    // the root is //?/UNC/host/share, the same as //host/share
+    #isLongUNC() {
+        const pl = this.#patternList;
+        return (pl[2] === '?' && typeof pl[3] === 'string' && /^unc$/i.test(pl[3]));
+    }
     /**
      * true if the pattern represents a //unc/path/ on windows
      */
     isUNC() {
         const pl = this.#patternList;
+        // the host and share, after //?/UNC/ in a long UNC path
+        const h = this.#isLongUNC() ? 4 : 2;
         return this.#isUNC !== undefined ?
             this.#isUNC
             : (this.#isUNC =
@@ -62884,10 +63633,10 @@ class Pattern {
                     this.#index === 0 &&
                     pl[0] === '' &&
                     pl[1] === '' &&
-                    typeof pl[2] === 'string' &&
-                    !!pl[2] &&
-                    typeof pl[3] === 'string' &&
-                    !!pl[3]);
+                    typeof pl[h] === 'string' &&
+                    !!pl[h] &&
+                    typeof pl[h + 1] === 'string' &&
+                    !!pl[h + 1]);
     }
     // pattern like C:/...
     // split = ['C:', ...]
@@ -62933,26 +63682,16 @@ class Pattern {
             : '';
     }
     /**
-     * Check to see if the current globstar pattern is allowed to follow
-     * a symbolic link.
+     * True if the current globstar pattern is allowed to follow a
+     * symbolic link. A globstar that is the first portion of the
+     * pattern is not.
      */
     checkFollowGlobstar() {
-        return !(this.#index === 0 ||
-            !this.isGlobstar() ||
-            !this.#followGlobstar);
-    }
-    /**
-     * Mark that the current globstar pattern is following a symbolic link
-     */
-    markFollowGlobstar() {
-        if (this.#index === 0 || !this.isGlobstar() || !this.#followGlobstar)
-            return false;
-        this.#followGlobstar = false;
-        return true;
+        return this.#index !== 0 && this.isGlobstar();
     }
 }
 //# sourceMappingURL=pattern.js.map
-;// CONCATENATED MODULE: ./node_modules/glob/dist/esm/ignore.js
+;// ./node_modules/glob/dist/esm/ignore.js
 // give it a pattern, and it'll be able to tell you if
 // a given path should be ignored.
 // Ignoring a path ignores its children if the pattern ends in /**
@@ -62974,23 +63713,48 @@ class Ignore {
     absoluteChildren;
     platform;
     mmopts;
-    constructor(ignored, { nobrace, nocase, noext, noglobstar, platform = ignore_defaultPlatform, }) {
+    /**
+     * The escaped glob for the directory that a pattern starting with
+     * `/` is rooted at, with no trailing `/`.
+     */
+    slashRoot;
+    /**
+     * Patterns that start with `/` (but not drive letters or UNC paths
+     * on Windows) start at the `root` option if it is set, or else at
+     * the root of `cwd`, the same as non-ignored patterns. If `cwd` is
+     * not provided, they start at `/`.
+     */
+    constructor(ignored, { nobrace, nocase, noext, noglobstar, normalize, platform = ignore_defaultPlatform, root, windowsPathsNoEscape, allowWindowsEscape, braceExpandMax = 10_000, }, cwd) {
         this.relative = [];
         this.absolute = [];
         this.relativeChildren = [];
         this.absoluteChildren = [];
         this.platform = platform;
+        windowsPathsNoEscape =
+            !!windowsPathsNoEscape || allowWindowsEscape === false;
         this.mmopts = {
+            braceExpandMax,
             dot: true,
             nobrace,
             nocase,
             noext,
             noglobstar,
+            normalize,
             optimizationLevel: 2,
             platform,
             nocomment: true,
             nonegate: true,
+            windowsPathsNoEscape,
         };
+        const fullRoot = cwd?.resolve(root ?? '/').fullpath() ?? '/';
+        // `\` is a path separator on Windows only. On other platforms it
+        // is a normal character in a file name.
+        const slashRoot = platform === 'win32' ? fullRoot.replace(/\\/g, '/') : fullRoot;
+        // Escape with `\`, because the `[]` form that
+        // `windowsPathsNoEscape` uses cannot write a literal `\`.
+        this.slashRoot = escape_escape(slashRoot.replace(/\/$/, ''), {
+            magicalBraces: true,
+        });
         for (const ign of ignored)
             this.add(ign);
     }
@@ -63011,19 +63775,30 @@ class Ignore {
         for (let i = 0; i < mm.set.length; i++) {
             const parsed = mm.set[i];
             const globParts = mm.globParts[i];
-            /* c8 ignore start */
+            // ubq: not measured: minimatch gives a globParts row for each set row
             if (!parsed || !globParts) {
                 throw new Error('invalid pattern object');
             }
             // strip off leading ./ portions
             // https://github.com/isaacs/node-glob/issues/570
-            while (parsed[0] === '.' && globParts[0] === '.') {
+            // A pattern of only `.` or `./` is the cwd, so that one stays.
+            while (parsed[0] === '.' &&
+                globParts[0] === '.' &&
+                parsed.length > 1 &&
+                parsed[1] !== '') {
                 parsed.shift();
                 globParts.shift();
             }
-            /* c8 ignore stop */
             const p = new Pattern(parsed, globParts, 0, this.platform);
-            const m = new Minimatch(p.globString(), this.mmopts);
+            const glob = p.root() === '/' ?
+                `${this.slashRoot}/${p.rest()?.globString() ?? ''}`
+                : p.globString();
+            // With `windowsPathsNoEscape`, the first parse changed each `\`
+            // path separator to `/`. A `\` in this glob is always an escape.
+            const m = new Minimatch(glob, {
+                ...this.mmopts,
+                windowsPathsNoEscape: false,
+            });
             const children = globParts[globParts.length - 1] === '**';
             const absolute = p.isAbsolute();
             if (absolute)
@@ -63039,115 +63814,234 @@ class Ignore {
         }
     }
     ignored(p) {
-        const fullpath = p.fullpath();
-        const fullpaths = `${fullpath}/`;
-        const relative = p.relative() || '.';
-        const relatives = `${relative}/`;
-        for (const m of this.relative) {
-            if (m.match(relative) || m.match(relatives))
-                return true;
+        return this.ignoredPath(this.relative.length ? p.relative() : '', this.absolute.length ? p.fullpath() : '');
+    }
+    /**
+     * The same as {@link Ignore.ignored}, for a path that has no Path
+     * object.
+     *
+     * @param relative The string that `Path#relative()` gives for the
+     * path. Only used if there are relative patterns.
+     * @param fullpath The string that `Path#fullpath()` gives for the
+     * path. Only used if there are absolute patterns.
+     */
+    ignoredPath(relative, fullpath) {
+        if (this.relative.length) {
+            relative ||= '.';
+            const relatives = `${relative}/`;
+            for (const m of this.relative) {
+                if (m.match(relative) || m.match(relatives))
+                    return true;
+            }
         }
-        for (const m of this.absolute) {
-            if (m.match(fullpath) || m.match(fullpaths))
-                return true;
+        if (this.absolute.length) {
+            const fullpaths = `${fullpath}/`;
+            for (const m of this.absolute) {
+                if (m.match(fullpath) || m.match(fullpaths))
+                    return true;
+            }
         }
         return false;
     }
     childrenIgnored(p) {
-        const fullpath = p.fullpath() + '/';
-        const relative = (p.relative() || '.') + '/';
-        for (const m of this.relativeChildren) {
-            if (m.match(relative))
-                return true;
+        if (this.relativeChildren.length) {
+            const relative = `${p.relative() || '.'}/`;
+            for (const m of this.relativeChildren) {
+                if (m.match(relative))
+                    return true;
+            }
         }
-        for (const m of this.absoluteChildren) {
-            if (m.match(fullpath))
-                return true;
+        if (this.absoluteChildren.length) {
+            const fullpath = `${p.fullpath()}/`;
+            for (const m of this.absoluteChildren) {
+                if (m.match(fullpath))
+                    return true;
+            }
         }
         return false;
     }
 }
 //# sourceMappingURL=ignore.js.map
-;// CONCATENATED MODULE: ./node_modules/glob/dist/esm/processor.js
+;// ./node_modules/glob/dist/esm/processor.js
 // synchronous utility for filtering entries and calculating subwalks
+var _a;
 
 /**
- * A cache of which patterns have been processed for a given Path
+ * A cache of which patterns have been processed for a given Path, in
+ * this walk step and the steps that led to it.
+ *
+ * A step only adds to it before it makes the caches for the next
+ * steps, so a copy can look up the chain of caches before it, in
+ * place of copying their entries. A pattern for a path that a cache
+ * up the chain has already seen is added to that cache's set, so that
+ * the other steps that share it see it too. Paths are keyed by their
+ * full path, because path-scurry can make a new Path object for the
+ * same path once its cache of children is full.
+ *
+ * A `**` that is the first portion of its pattern has the same glob
+ * string as one that is not, but only the second one follows a
+ * symbolic link. The cache does not store the first kind, and a lookup
+ * is always for a pattern that comes after another portion.
+ *
+ * {@link Processor.processPatterns} only looks up a pattern that comes
+ * after a string portion of one of the walk's patterns, so only those
+ * patterns are stored. A walk of patterns like `**\/*.js` stores
+ * nothing, and all of its steps use the same cache object.
  */
 class HasWalkedCache {
+    parent;
     store;
-    constructor(store = new Map()) {
-        this.store = store;
+    // the glob strings of the patterns that can be looked up
+    #lookups;
+    /**
+     * @param from All of the patterns that the walk starts with, or the
+     * cache of the step that led to this one.
+     */
+    constructor(from) {
+        if (from instanceof HasWalkedCache) {
+            this.parent = from;
+            this.#lookups = from.#lookups;
+            return;
+        }
+        this.#lookups = new Set();
+        for (const pattern of from) {
+            let p = pattern;
+            let rest;
+            while (p && (rest = p.rest())) {
+                if (p.isString())
+                    this.#lookups.add(rest.globString());
+                p = rest;
+            }
+        }
+    }
+    /**
+     * True if {@link HasWalkedCache.storeWalked} stores the pattern.
+     */
+    stores(pattern) {
+        return (this.#lookups.size !== 0 &&
+            this.#lookups.has(pattern.globString()) &&
+            !(pattern.isGlobstar() && !pattern.checkFollowGlobstar()));
     }
     copy() {
-        return new HasWalkedCache(new Map(this.store));
+        return this.#lookups.size ? new HasWalkedCache(this) : this;
+    }
+    // the set for the path in this cache, or the closest one before it
+    #find(fullpath) {
+        const set = this.store?.get(fullpath);
+        return set || !this.parent ? set : this.parent.#find(fullpath);
     }
     hasWalked(target, pattern) {
-        return this.store.get(target.fullpath())?.has(pattern.globString());
+        return !!this.#find(target.fullpath())?.has(pattern.globString());
     }
     storeWalked(target, pattern) {
+        if (!this.stores(pattern))
+            return;
+        const g = pattern.globString();
         const fullpath = target.fullpath();
-        const cached = this.store.get(fullpath);
+        const cached = this.#find(fullpath);
         if (cached)
-            cached.add(pattern.globString());
+            cached.add(g);
         else
-            this.store.set(fullpath, new Set([pattern.globString()]));
+            (this.store ??= new Map()).set(fullpath, new Set([g]));
     }
 }
 /**
  * A record of which paths have been matched in a given walk step,
  * and whether they only are considered a match if they are a directory,
  * and whether their absolute or relative path should be returned.
+ * `flags[i]` has the {@link MatchRecord.ABSOLUTE} and
+ * {@link MatchRecord.IF_DIR} flags of `paths[i]`.
  */
 class MatchRecord {
-    store = new Map();
+    static ABSOLUTE = 2;
+    static IF_DIR = 1;
+    paths = [];
+    flags = [];
+    // the position of each path, made when add() needs it
+    #index;
+    /**
+     * Add a match that can be anywhere in the record already.
+     */
     add(target, absolute, ifDir) {
-        const n = (absolute ? 2 : 0) | (ifDir ? 1 : 0);
-        const current = this.store.get(target);
-        this.store.set(target, current === undefined ? n : n & current);
+        const { paths } = this;
+        let i = paths.length - 1;
+        if (i >= 0 && paths[i] !== target) {
+            this.#index ??= new Map(paths.map((p, i) => [p, i]));
+            i = this.#index.get(target) ?? -1;
+        }
+        if (i === -1)
+            this.#index?.set(target, paths.length);
+        this.#set(i, target, absolute, ifDir);
     }
-    // match, absolute, ifdir
-    entries() {
-        return [...this.store.entries()].map(([path, n]) => [
-            path,
-            !!(n & 2),
-            !!(n & 1),
-        ]);
+    #set(i, target, absolute, ifDir) {
+        const n = (absolute ? _a.ABSOLUTE : 0) |
+            (ifDir ? _a.IF_DIR : 0);
+        if (i === -1) {
+            this.paths.push(target);
+            this.flags.push(n);
+        }
+        else {
+            this.flags[i] = n & this.flags[i];
+        }
     }
 }
+_a = MatchRecord;
 /**
  * A collection of patterns that must be processed in a subsequent step
- * for a given path.
+ * for a given path. `patterns[i]` has the patterns for `targets[i]`.
  */
 class SubWalks {
-    store = new Map();
+    targets = [];
+    patterns = [];
+    // the position of each target, made when add() needs it
+    #index;
+    /**
+     * Add a pattern for a target that can be anywhere in the collection
+     * already.
+     */
     add(target, pattern) {
+        const { targets } = this;
+        let i = targets.length - 1;
+        if (i >= 0 && targets[i] !== target) {
+            this.#index ??= new Map(targets.map((t, i) => [t, i]));
+            i = this.#index.get(target) ?? -1;
+        }
+        this.#set(i, target, pattern);
+    }
+    /**
+     * Add a pattern for a target that {@link SubWalks.add} did not add,
+     * and that is not in the collection unless it is the last one added
+     * with this method. This is faster than {@link SubWalks.add}.
+     */
+    addEntry(target, pattern) {
+        if (this.#index)
+            return this.add(target, pattern);
+        const i = this.targets.length - 1;
+        this.#set(i >= 0 && this.targets[i] === target ? i : -1, target, pattern);
+    }
+    #set(i, target, pattern) {
         if (!target.canReaddir()) {
             return;
         }
-        const subs = this.store.get(target);
-        if (subs) {
-            if (!subs.find(p => p.globString() === pattern.globString())) {
-                subs.push(pattern);
+        if (i >= 0) {
+            const subs = this.patterns[i];
+            const g = pattern.globString();
+            // Two patterns with the same glob string do the same walk,
+            // unless only one of them is a `**` that follows a symbolic link.
+            const follow = pattern.checkFollowGlobstar();
+            for (const p of subs) {
+                if (p === pattern ||
+                    (p.globString() === g && p.checkFollowGlobstar() === follow)) {
+                    return;
+                }
             }
+            subs.push(pattern);
         }
-        else
-            this.store.set(target, [pattern]);
-    }
-    get(target) {
-        const subs = this.store.get(target);
-        /* c8 ignore start */
-        if (!subs) {
-            throw new Error('attempting to walk unknown path');
+        else {
+            this.#index?.set(target, this.targets.length);
+            this.targets.push(target);
+            this.patterns.push([pattern]);
         }
-        /* c8 ignore stop */
-        return subs;
-    }
-    entries() {
-        return this.keys().map(k => [k, this.store.get(k)]);
-    }
-    keys() {
-        return [...this.store.keys()].filter(t => t.canReaddir());
     }
 }
 /**
@@ -63168,15 +64062,12 @@ class Processor {
         this.opts = opts;
         this.follow = !!opts.follow;
         this.dot = !!opts.dot;
-        this.hasWalkedCache =
-            hasWalkedCache ? hasWalkedCache.copy() : new HasWalkedCache();
+        this.hasWalkedCache = hasWalkedCache;
     }
     processPatterns(target, patterns) {
         this.patterns = patterns;
-        const processingSet = patterns.map(p => [target, p]);
-        // map of paths to the magic-starting subwalks they need to walk
-        // first item in patterns is the filter
-        for (let [t, pattern] of processingSet) {
+        for (let pattern of patterns) {
+            let t = target;
             this.hasWalkedCache.storeWalked(t, pattern);
             const root = pattern.root();
             const absolute = pattern.isAbsolute() && this.opts.absolute !== false;
@@ -63226,9 +64117,10 @@ class Processor {
             else if (p === GLOBSTAR) {
                 // if no rest, match and subwalk pattern
                 // if rest, process rest and subwalk pattern
-                // if it's a symlink, but we didn't get here by way of a
-                // globstar match (meaning it's the first time THIS globstar
-                // has traversed a symlink), then we follow it. Otherwise, stop.
+                // If it's a symlink, then we didn't get here by way of a
+                // globstar match, because a globstar does not walk a symlink
+                // with the same pattern. So the globstar starts here, and it
+                // follows this one symlink.
                 if (!t.isSymbolicLink() ||
                     this.follow ||
                     pattern.checkFollowGlobstar()) {
@@ -63245,9 +64137,8 @@ class Processor {
                     if (rp === '..') {
                         // this would mean you're matching **/.. at the fs root,
                         // and no thanks, I'm not gonna test that specific case.
-                        /* c8 ignore start */
+                        // ubq: not measured: **/.. at the fs root
                         const tp = t.parent || t;
-                        /* c8 ignore stop */
                         if (!rrest)
                             this.matches.add(tp, absolute, true);
                         else if (!this.hasWalkedCache.hasWalked(tp, rrest)) {
@@ -63256,65 +64147,108 @@ class Processor {
                     }
                 }
             }
-            else if (p instanceof RegExp) {
+            else if (typeof p === 'object') {
                 this.subwalks.add(t, pattern);
             }
         }
         return this;
     }
-    subwalkTargets() {
-        return this.subwalks.keys();
-    }
     child() {
-        return new Processor(this.opts, this.hasWalkedCache);
+        return new Processor(this.opts, this.hasWalkedCache.copy());
     }
-    // return a new Processor containing the subwalks for each
-    // child entry, and a set of matches, and
-    // a hasWalkedCache that's a copy of this one
-    // then we're going to call
-    filterEntries(parent, entries) {
-        const patterns = this.subwalks.get(parent);
-        // put matches and entry walks into the results processor
-        const results = this.child();
-        for (const e of entries) {
+    // Test each entry of a directory against the subwalk patterns of
+    // the directory. Only processPatterns() adds to the hasWalkedCache,
+    // so the steps for the results get a copy of the one that this
+    // Processor has.
+    filterEntries(patterns, entries) {
+        const results = new EntryResults(entries, this.dot, this.follow);
+        const { matches, matched, subwalks } = results;
+        const { targets } = subwalks;
+        for (let i = 0; i < entries.length; i++) {
+            const m = matches.length;
             for (const pattern of patterns) {
                 const absolute = pattern.isAbsolute();
                 const p = pattern.pattern();
                 const rest = pattern.rest();
                 if (p === GLOBSTAR) {
-                    results.testGlobstar(e, pattern, rest, absolute);
+                    results.testGlobstar(i, pattern, rest, absolute);
                 }
-                else if (p instanceof RegExp) {
-                    results.testRegExp(e, p, rest, absolute);
+                else if (typeof p === 'object') {
+                    results.testMatcher(i, p, rest, absolute);
                 }
                 else {
-                    results.testString(e, p, rest, absolute);
+                    results.testString(i, p, rest, absolute);
                 }
+            }
+            while (matched.length < targets.length) {
+                matched.push(matches.length > m);
             }
         }
         return results;
     }
-    testGlobstar(e, pattern, rest, absolute) {
-        if (this.dot || !e.name.startsWith('.')) {
+}
+/**
+ * The matches and the subwalks that {@link Processor.filterEntries}
+ * found in the entries of a directory.
+ *
+ * The test methods test entry `i`. They make the Path object of the
+ * entry only if a later step must walk it.
+ */
+class EntryResults {
+    entries;
+    /**
+     * The numbers of the entries that match, in ascending order.
+     */
+    matches = [];
+    /**
+     * `absolute[k]` is true if the result for `matches[k]` is an
+     * absolute path.
+     */
+    absolute = [];
+    subwalks = new SubWalks();
+    /**
+     * `matched[k]` is true if `subwalks.targets[k]` is an entry that is
+     * also one of the matches.
+     */
+    matched = [];
+    dot;
+    follow;
+    constructor(entries, dot, follow) {
+        this.entries = entries;
+        this.dot = dot;
+        this.follow = follow;
+    }
+    // Add entry i, which is not in the matches unless it is the last one.
+    // The result is absolute only if all of its matches are absolute.
+    #match(i, absolute) {
+        const k = this.matches.length - 1;
+        if (k >= 0 && this.matches[k] === i) {
+            if (!absolute)
+                this.absolute[k] = false;
+        }
+        else {
+            this.matches.push(i);
+            this.absolute.push(absolute);
+        }
+    }
+    testGlobstar(i, pattern, rest, absolute) {
+        const e = this.entries;
+        if (this.dot || !e.name(i).startsWith('.')) {
             if (!pattern.hasMore()) {
-                this.matches.add(e, absolute, false);
+                this.#match(i, absolute);
             }
-            if (e.canReaddir()) {
-                // if we're in follow mode or it's not a symlink, just keep
-                // testing the same pattern. If there's more after the globstar,
-                // then this symlink consumes the globstar. If not, then we can
-                // follow at most ONE symlink along the way, so we mark it, which
-                // also checks to ensure that it wasn't already marked.
-                if (this.follow || !e.isSymbolicLink()) {
-                    this.subwalks.add(e, pattern);
+            if (e.canReaddir(i)) {
+                // If we're in follow mode or it's not a symlink, just keep
+                // testing the same pattern. A globstar follows at most ONE
+                // symlink, so the walk of a symlink does not get the globstar.
+                // If there's more after the globstar, then this symlink
+                // consumes the globstar, and the walk gets the rest. If not,
+                // then there is nothing to walk.
+                if (this.follow || !e.isSymbolicLink(i)) {
+                    this.subwalks.addEntry(e.path(i), pattern);
                 }
-                else if (e.isSymbolicLink()) {
-                    if (rest && pattern.checkFollowGlobstar()) {
-                        this.subwalks.add(e, rest);
-                    }
-                    else if (pattern.markFollowGlobstar()) {
-                        this.subwalks.add(e, pattern);
-                    }
+                else if (rest && pattern.checkFollowGlobstar()) {
+                    this.subwalks.addEntry(e.path(i), rest);
                 }
             }
         }
@@ -63327,71 +64261,157 @@ class Processor {
                 rp !== '..' &&
                 rp !== '' &&
                 rp !== '.') {
-                this.testString(e, rp, rest.rest(), absolute);
+                this.testString(i, rp, rest.rest(), absolute);
             }
             else if (rp === '..') {
-                /* c8 ignore start */
-                const ep = e.parent || e;
-                /* c8 ignore stop */
-                this.subwalks.add(ep, rest);
+                this.subwalks.add(e.dir, rest);
             }
-            else if (rp instanceof RegExp) {
-                this.testRegExp(e, rp, rest.rest(), absolute);
+            else if (typeof rp === 'object') {
+                this.testMatcher(i, rp, rest.rest(), absolute);
             }
         }
     }
-    testRegExp(e, p, rest, absolute) {
-        if (!p.test(e.name))
+    testMatcher(i, p, rest, absolute) {
+        const e = this.entries;
+        // an entry name is one path portion, with no `/`
+        if (!p.testUnchecked(e.name(i)))
             return;
         if (!rest) {
-            this.matches.add(e, absolute, false);
+            this.#match(i, absolute);
         }
-        else {
-            this.subwalks.add(e, rest);
+        else if (e.canReaddir(i)) {
+            this.subwalks.addEntry(e.path(i), rest);
         }
     }
-    testString(e, p, rest, absolute) {
-        // should never happen?
-        if (!e.isNamed(p))
+    testString(i, p, rest, absolute) {
+        const e = this.entries;
+        // Most entries do not have the name. Two names that start with
+        // different ASCII characters, in any case, are not the same, and
+        // unicode normalization does not change that. This test is much
+        // faster than isNamed().
+        const a = p.charCodeAt(0);
+        const b = e.name(i).charCodeAt(0);
+        if (a < 128 && b < 128 && (a | 32) !== (b | 32))
+            return;
+        if (!e.isNamed(i, p))
             return;
         if (!rest) {
-            this.matches.add(e, absolute, false);
+            this.#match(i, absolute);
         }
-        else {
-            this.subwalks.add(e, rest);
+        else if (e.canReaddir(i)) {
+            this.subwalks.addEntry(e.path(i), rest);
         }
     }
 }
 //# sourceMappingURL=processor.js.map
-;// CONCATENATED MODULE: ./node_modules/glob/dist/esm/walker.js
-/**
- * Single-use utility classes to provide functionality to the {@link Glob}
- * methods.
- *
- * @module
- */
+;// ./node_modules/glob/dist/esm/walker.js
 
 
 
-const makeIgnore = (ignore, opts) => typeof ignore === 'string' ? new Ignore([ignore], opts)
-    : Array.isArray(ignore) ? new Ignore(ignore, opts)
+const { ABSOLUTE, IF_DIR } = MatchRecord;
+const makeIgnore = (ignore, opts, cwd) => typeof ignore === 'string' ? new Ignore([ignore], opts, cwd)
+    : Array.isArray(ignore) ? new Ignore(ignore, opts, cwd)
         : ignore;
+// True if a walk of the patterns does not have to keep the paths that
+// it has seen, because it adds each Path no more than one time.
+//
+// In such a walk, each step only reads the directory that it starts
+// at, so each directory is read one time. That is true when each
+// portion is `**` or has magic. A string portion can start a step at a
+// directory that another step also reads. But the patterns can all
+// start with the same string portions, because then the first step
+// takes all of them to the same directory.
+//
+// All matches are then entries of a directory that was read, except
+// that a pattern that ends in `**` also matches the directory that a
+// step starts at. The walk does not add that match if the directory
+// was a match when its parent was read.
+const matchEachPathOnce = (patterns) => {
+    let prefix;
+    for (const pattern of patterns) {
+        let p = pattern;
+        let pre = '';
+        for (; p?.isString(); p = p.rest())
+            pre += `${p.globString()}\n`;
+        if (!p || (prefix !== undefined && pre !== prefix))
+            return false;
+        prefix = pre;
+        for (; p; p = p.rest()) {
+            if (p.isString())
+                return false;
+        }
+    }
+    return true;
+};
+const DONE = {
+    value: undefined,
+    done: true,
+};
 /**
- * basic walking utilities that all the glob walker types use
+ * Walks the file system for the matches of a set of patterns.
+ *
+ * Use each object for one call to one of {@link GlobWalker.walk},
+ * {@link GlobWalker.walkSync}, {@link GlobWalker.iterate}, or
+ * {@link GlobWalker.iterateSync}.
  */
-class GlobUtil {
+class GlobWalker {
     path;
     patterns;
     opts;
+    /**
+     * The paths that are in the results, if the patterns can match the
+     * same path more than one time. It stays empty if they can not.
+     */
     seen = new Set();
-    paused = false;
-    aborted = false;
-    #onResume = [];
+    // each Path is only added once, so the results do not need to be
+    // deduped
+    matches = [];
+    // false if the patterns can not match the same path two times
+    #dedupe;
+    // true if the walk can make the result for a directory entry from
+    // its name and type, with no Path object
+    #strings;
     #ignore;
+    // The ignore object, if the walk can test a directory entry with
+    // Ignore#ignoredPath(), with no Path object.
+    #ignoreStrings;
     #sep;
     signal;
     maxDepth;
     includeChildMatches;
+    // the directory of the last relative match, and the string to put
+    // before the name of an entry in it, if that gives its relative path
+    #relParent;
+    #relPrefix;
+    // the directory of the last absolute match of a directory entry, and
+    // the string to put before the name of an entry in it
+    #absParent;
+    #absPrefix = '';
+    // an iterator gives matches[#taken] next
+    #taken = 0;
+    // The walk steps that have not started. Step i is #targets[i],
+    // #patterns[i], and #processors[i]. #matched[i] is true if the walk
+    // does not dedupe, and the target was a match when its parent was
+    // read.
+    #targets = [];
+    #patterns = [];
+    #processors = [];
+    #matched = [];
+    // #reads[i] is true if step i only reads its target, see
+    // #onlyReads(). Then #processors[i] is the Processor of the step
+    // that found the target.
+    #reads = [];
+    // the async walk does not start a step while it holds this many
+    // matches that the iterator has not given yet
+    #limit = Infinity;
+    // count of async readdir and match calls in flight
+    #pending = 0;
+    #pumping = false;
+    #ended = false;
+    #failure;
+    #onEnd;
+    // next() calls that wait for a match
+    #waiting = [];
     constructor(patterns, path, opts) {
         this.patterns = patterns;
         this.path = path;
@@ -63399,7 +64419,7 @@ class GlobUtil {
         this.#sep = !opts.posix && opts.platform === 'win32' ? '\\' : '/';
         this.includeChildMatches = opts.includeChildMatches !== false;
         if (opts.ignore || !this.includeChildMatches) {
-            this.#ignore = makeIgnore(opts.ignore ?? [], opts);
+            this.#ignore = makeIgnore(opts.ignore ?? [], opts, path);
             if (!this.includeChildMatches &&
                 typeof this.#ignore.add !== 'function') {
                 const m = 'cannot ignore child matches, ignore lacks add() method.';
@@ -63408,70 +64428,63 @@ class GlobUtil {
         }
         // ignore, always set with maxDepth, but it's optional on the
         // GlobOptions type
-        /* c8 ignore start */
         this.maxDepth = opts.maxDepth || Infinity;
-        /* c8 ignore stop */
-        if (opts.signal) {
-            this.signal = opts.signal;
-            this.signal.addEventListener('abort', () => {
-                this.#onResume.length = 0;
-            });
+        this.signal = opts.signal;
+        this.#dedupe = !!opts.realpath || !matchEachPathOnce(patterns);
+        // The walk makes the strings for ignoredPath() in the same way as
+        // the results. With the posix option, those are only the same as
+        // Path#relative() and Path#fullpath() if the separator is `/`.
+        // A walk that does not include child matches adds ignore patterns
+        // from Path objects.
+        if (this.includeChildMatches &&
+            this.#ignore instanceof Ignore &&
+            this.#ignore !== opts.ignore &&
+            (!opts.posix || path.sep === '/')) {
+            this.#ignoreStrings = this.#ignore;
         }
+        this.#strings = !(this.#dedupe ||
+            (this.#ignore && !this.#ignoreStrings) ||
+            opts.withFileTypes ||
+            opts.stat);
     }
     #ignored(path) {
-        return this.seen.has(path) || !!this.#ignore?.ignored?.(path);
+        return this.seen.has(path) || this.#isIgnored(path);
+    }
+    // Ignore#ignoredPath() gets the relative path that the walk makes
+    // from the directory prefix, which is faster than Path#relative().
+    #isIgnored(path) {
+        const ignore = this.#ignoreStrings;
+        return ignore ?
+            ignore.ignoredPath(ignore.relative.length ? this.#relative(path) : '', ignore.absolute.length ? path.fullpath() : '')
+            : !!this.#ignore?.ignored?.(path);
     }
     #childrenIgnored(path) {
         return !!this.#ignore?.childrenIgnored?.(path);
     }
-    // backpressure mechanism
-    pause() {
-        this.paused = true;
-    }
-    resume() {
-        /* c8 ignore start */
-        if (this.signal?.aborted)
-            return;
-        /* c8 ignore stop */
-        this.paused = false;
-        let fn = undefined;
-        while (!this.paused && (fn = this.#onResume.shift())) {
-            fn();
-        }
-    }
-    onResume(fn) {
-        if (this.signal?.aborted)
-            return;
-        /* c8 ignore start */
-        if (!this.paused) {
-            fn();
-        }
-        else {
-            /* c8 ignore stop */
-            this.#onResume.push(fn);
-        }
-    }
     // do the requisite realpath/stat checking, and return the path
     // to add or undefined to filter it out.
-    async matchCheck(e, ifDir) {
+    async matchCheck(inPath, ifDir) {
         if (ifDir && this.opts.nodir)
             return undefined;
         let rpc;
+        let e;
         if (this.opts.realpath) {
-            rpc = e.realpathCached() || (await e.realpath());
+            rpc = inPath.realpathCached() || (await inPath.realpath());
             if (!rpc)
                 return undefined;
             e = rpc;
+        }
+        else {
+            e = inPath;
         }
         const needStat = e.isUnknown() || this.opts.stat;
         const s = needStat ? await e.lstat() : e;
         if (this.opts.follow && this.opts.nodir && s?.isSymbolicLink()) {
             const target = await s.realpath();
-            /* c8 ignore start */
+            // ubq: not measured: target can be known already, by walk order
             if (target && (target.isUnknown() || this.opts.stat)) {
                 await target.lstat();
             }
-            /* c8 ignore stop */
         }
         return this.matchCheckTest(s, ifDir);
     }
@@ -63484,19 +64497,23 @@ class GlobUtil {
                 !this.opts.follow ||
                 !e.isSymbolicLink() ||
                 !e.realpathCached()?.isDirectory()) &&
-            !this.#ignored(e)) ?
+            !this.#isIgnored(e)) ?
             e
             : undefined;
     }
-    matchCheckSync(e, ifDir) {
+    matchCheckSync(inPath, ifDir) {
         if (ifDir && this.opts.nodir)
             return undefined;
         let rpc;
+        let e;
         if (this.opts.realpath) {
-            rpc = e.realpathCached() || e.realpathSync();
+            rpc = inPath.realpathCached() || inPath.realpathSync();
             if (!rpc)
                 return undefined;
             e = rpc;
+        }
+        else {
+            e = inPath;
         }
         const needStat = e.isUnknown() || this.opts.stat;
         const s = needStat ? e.lstatSync() : e;
@@ -63509,31 +64526,118 @@ class GlobUtil {
         return this.matchCheckTest(s, ifDir);
     }
     matchFinish(e, absolute) {
-        if (this.#ignored(e))
+        if (this.#isIgnored(e))
             return;
+        this.#matchEmit(e, absolute);
+    }
+    // add a match that is known to not be ignored, if it is not seen yet
+    #matchEmit(e, absolute) {
+        if (this.#dedupe) {
+            const { seen } = this;
+            const size = seen.size;
+            seen.add(e);
+            if (seen.size === size)
+                return;
+        }
         // we know we have an ignore if this is false, but TS doesn't
         if (!this.includeChildMatches && this.#ignore?.add) {
             const ign = `${e.relativePosix()}/**`;
             this.#ignore.add(ign);
         }
         const abs = this.opts.absolute === undefined ? absolute : this.opts.absolute;
-        this.seen.add(e);
         const mark = this.opts.mark && e.isDirectory() ? this.#sep : '';
         // ok, we have what we need!
+        const matches = this.matches;
         if (this.opts.withFileTypes) {
-            this.matchEmit(e);
+            matches.push(e);
         }
         else if (abs) {
             const abs = this.opts.posix ? e.fullpathPosix() : e.fullpath();
-            this.matchEmit(abs + mark);
+            matches.push(abs + mark);
         }
         else {
-            const rel = this.opts.posix ? e.relativePosix() : e.relative();
-            const pre = this.opts.dotRelative && !rel.startsWith('..' + this.#sep) ?
-                '.' + this.#sep
+            const rel = this.#relative(e);
+            const pre = this.opts.dotRelative && !rel.startsWith(`..${this.#sep}`) ?
+                `.${this.#sep}`
                 : '';
-            this.matchEmit(!rel ? '.' + mark : pre + rel + mark);
+            matches.push(!rel ? `.${mark}` : pre + rel + mark);
         }
+    }
+    // The same string as e.relative(), or e.relativePosix() with the
+    // posix option. Matches come in groups from the same directory, so
+    // this keeps the relative path of the last directory.
+    #relative(e) {
+        const p = e.parent;
+        const pre = p && this.#relativePrefix(p);
+        return (pre !== undefined ? pre + e.name
+            : this.opts.posix ? e.relativePosix()
+                : e.relative());
+    }
+    // The string to put before the name of an entry of p, to make the
+    // relative path of the entry. This is undefined if that does not
+    // give the relative path.
+    #relativePrefix(p) {
+        if (p !== this.#relParent) {
+            const posix = this.opts.posix;
+            const pv = posix ? p.relativePosix() : p.relative();
+            this.#relParent = p;
+            // path-scurry sets the relative path of the cwd and of each
+            // directory above it, so those are not made from their parent.
+            // Their parent is a root, or has a relative path of `..` parts.
+            this.#relPrefix =
+                !p.parent || pv.endsWith('..') ? undefined
+                    : pv ? pv + (posix ? '/' : p.sep)
+                        : '';
+        }
+        return this.#relPrefix;
+    }
+    // Add the match of entry i, if the result is a string that the walk
+    // can make with no Path object for the entry. Return false if the
+    // match needs the Path object.
+    #matchEntry(entries, i, absolute) {
+        const { opts } = this;
+        if (!this.#strings ||
+            entries.cached(i) ||
+            entries.isUnknown(i) ||
+            (opts.follow && opts.nodir && entries.isSymbolicLink(i))) {
+            return false;
+        }
+        const isDir = entries.isDirectory(i);
+        if (isDir && opts.nodir)
+            return true;
+        const mark = isDir && opts.mark ? this.#sep : '';
+        const { dir } = entries;
+        const ignore = this.#ignoreStrings;
+        const abs = opts.absolute ?? absolute;
+        let full = '';
+        if (abs || ignore?.absolute.length) {
+            if (dir !== this.#absParent) {
+                this.#absParent = dir;
+                this.#absPrefix =
+                    opts.posix ?
+                        dir.fullpathPosix() + (dir.parent ? '/' : '')
+                        : dir.fullpath() + (dir.parent ? dir.sep : '');
+            }
+            full = this.#absPrefix + entries.name(i);
+        }
+        let rel = '';
+        if (!abs || ignore?.relative.length) {
+            const pre = this.#relativePrefix(dir);
+            if (pre === undefined)
+                return false;
+            rel = pre + entries.name(i);
+        }
+        if (ignore?.ignoredPath(rel, full))
+            return true;
+        if (abs) {
+            this.matches.push((full + mark));
+            return true;
+        }
+        const dot = opts.dotRelative && !rel.startsWith(`..${this.#sep}`) ?
+            `.${this.#sep}`
+            : '';
+        this.matches.push((dot + rel + mark));
+        return true;
     }
     async match(e, absolute, ifDir) {
         const p = await this.matchCheck(e, ifDir);
@@ -63543,209 +64647,370 @@ class GlobUtil {
     matchSync(e, absolute, ifDir) {
         const p = this.matchCheckSync(e, ifDir);
         if (p)
-            this.matchFinish(p, absolute);
+            this.#matchEmit(p, absolute);
     }
-    walkCB(target, patterns, cb) {
-        /* c8 ignore start */
-        if (this.signal?.aborted)
-            cb();
-        /* c8 ignore stop */
-        this.walkCB2(target, patterns, new Processor(this.opts), cb);
+    #push(target, patterns, processor, matched, reads) {
+        this.#targets.push(target);
+        this.#patterns.push(patterns);
+        this.#processors.push(processor);
+        this.#matched.push(matched);
+        this.#reads.push(reads);
     }
-    walkCB2(target, patterns, processor, cb) {
-        if (this.#childrenIgnored(target))
-            return cb();
-        if (this.signal?.aborted)
-            cb();
-        if (this.paused) {
-            this.onResume(() => this.walkCB2(target, patterns, processor, cb));
-            return;
-        }
-        processor.processPatterns(target, patterns);
-        // done processing.  all of the above is sync, can be abstracted out.
-        // subwalks is a map of paths to the entry filters they need
-        // matches is a map of paths to [absolute, ifDir] tuples.
-        let tasks = 1;
-        const next = () => {
-            if (--tasks === 0)
-                cb();
-        };
-        for (const [m, absolute, ifDir] of processor.matches.entries()) {
-            if (this.#ignored(m))
+    // add the matches that the processor found, other than `skip`
+    #matchAll(processor, sync, skip) {
+        const { paths, flags } = processor.matches;
+        for (let i = 0; i < paths.length; i++) {
+            const m = paths[i];
+            if (m === skip)
                 continue;
-            tasks++;
-            this.match(m, absolute, ifDir).then(() => next());
+            const n = flags[i];
+            this.#matchOne(m, !!(n & ABSOLUTE), !!(n & IF_DIR), sync);
         }
-        for (const t of processor.subwalkTargets()) {
-            if (this.maxDepth !== Infinity && t.depth() >= this.maxDepth) {
-                continue;
-            }
-            tasks++;
-            const childrenCached = t.readdirCached();
-            if (t.calledReaddir())
-                this.walkCB3(t, childrenCached, processor, next);
-            else {
-                t.readdirCB((_, entries) => this.walkCB3(t, entries, processor, next), true);
-            }
-        }
-        next();
     }
-    walkCB3(target, entries, processor, cb) {
-        processor = processor.filterEntries(target, entries);
-        let tasks = 1;
-        const next = () => {
-            if (--tasks === 0)
-                cb();
-        };
-        for (const [m, absolute, ifDir] of processor.matches.entries()) {
-            if (this.#ignored(m))
-                continue;
-            tasks++;
-            this.match(m, absolute, ifDir).then(() => next());
-        }
-        for (const [target, patterns] of processor.subwalks.entries()) {
-            tasks++;
-            this.walkCB2(target, patterns, processor.child(), next);
-        }
-        next();
-    }
-    walkCBSync(target, patterns, cb) {
-        /* c8 ignore start */
-        if (this.signal?.aborted)
-            cb();
-        /* c8 ignore stop */
-        this.walkCB2Sync(target, patterns, new Processor(this.opts), cb);
-    }
-    walkCB2Sync(target, patterns, processor, cb) {
-        if (this.#childrenIgnored(target))
-            return cb();
-        if (this.signal?.aborted)
-            cb();
-        if (this.paused) {
-            this.onResume(() => this.walkCB2Sync(target, patterns, processor, cb));
-            return;
-        }
-        processor.processPatterns(target, patterns);
-        // done processing.  all of the above is sync, can be abstracted out.
-        // subwalks is a map of paths to the entry filters they need
-        // matches is a map of paths to [absolute, ifDir] tuples.
-        let tasks = 1;
-        const next = () => {
-            if (--tasks === 0)
-                cb();
-        };
-        for (const [m, absolute, ifDir] of processor.matches.entries()) {
-            if (this.#ignored(m))
-                continue;
+    #matchOne(m, absolute, ifDir, sync) {
+        const { realpath, stat, follow, nodir } = this.opts;
+        if (sync ||
+            !(realpath ||
+                stat ||
+                m.isUnknown() ||
+                (follow && nodir && m.isSymbolicLink()))) {
+            // matchSync makes no async file system call. It tests that the
+            // path it adds is not ignored, which is m without realpath.
+            if (realpath && this.#ignored(m))
+                return;
             this.matchSync(m, absolute, ifDir);
         }
-        for (const t of processor.subwalkTargets()) {
-            if (this.maxDepth !== Infinity && t.depth() >= this.maxDepth) {
+        else {
+            if (this.#ignored(m))
+                return;
+            this.#pending++;
+            this.match(m, absolute, ifDir).then(this.#onMatch, this.#fail);
+        }
+    }
+    // filter the entries of a directory, and add the steps to walk them
+    #entries(entries, patterns, processor, sync) {
+        const proc = processor.filterEntries(patterns, entries);
+        const { matches, absolute, matched } = proc;
+        for (let k = 0; k < matches.length; k++) {
+            const i = matches[k];
+            const abs = absolute[k];
+            if (!this.#matchEntry(entries, i, abs)) {
+                this.#matchOne(entries.path(i), abs, false, sync);
+            }
+        }
+        const { targets, patterns: subs } = proc.subwalks;
+        // Without dedupe, the step for a target that is a match does not
+        // add it again.
+        const track = !this.#dedupe;
+        for (let i = 0; i < targets.length; i++) {
+            const t = targets[i];
+            // a match can find out that the target is not a directory
+            if (t.canReaddir()) {
+                const p = subs[i];
+                const m = track && matched[i];
+                const reads = this.#onlyReads(t, p, m, processor);
+                this.#push(t, p, reads ? processor : processor.child(), m, reads);
+            }
+        }
+    }
+    // True if the step for a target with these patterns does nothing
+    // but read the target, and test its entries against the same
+    // patterns. Such a step needs no Processor of its own. That is the
+    // case if each pattern starts with a portion that has magic, or
+    // with a `**` that adds no match at the target, and the
+    // HasWalkedCache does not store it.
+    #onlyReads(t, patterns, matched, processor) {
+        if (t.isSymbolicLink() && !this.opts.follow)
+            return false;
+        const cache = processor.hasWalkedCache;
+        for (const p of patterns) {
+            if (cache.stores(p))
+                return false;
+            if (p.isMatcher())
+                continue;
+            if (!p.isGlobstar())
+                return false;
+            const rest = p.rest();
+            if (!rest) {
+                // the step adds the target, unless it is a match already
+                if (!matched)
+                    return false;
                 continue;
             }
-            tasks++;
-            const children = t.readdirSync();
-            this.walkCB3Sync(t, children, processor, next);
+            const rp = rest.pattern();
+            if (rp === '' || rp === '.' || rp === '..')
+                return false;
         }
-        next();
+        return true;
     }
-    walkCB3Sync(target, entries, processor, cb) {
-        processor = processor.filterEntries(target, entries);
-        let tasks = 1;
-        const next = () => {
-            if (--tasks === 0)
-                cb();
-        };
-        for (const [m, absolute, ifDir] of processor.matches.entries()) {
-            if (this.#ignored(m))
-                continue;
-            this.matchSync(m, absolute, ifDir);
+    // Run the next step, up to the point where it reads directories.
+    // Return false when there are no more steps.
+    #step(sync) {
+        const target = this.#targets.pop();
+        if (!target)
+            return false;
+        const patterns = this.#patterns.pop();
+        const processor = this.#processors.pop();
+        const matched = this.#matched.pop();
+        const reads = this.#reads.pop();
+        if (this.#childrenIgnored(target))
+            return true;
+        if (reads) {
+            this.#read(target, patterns, processor, sync);
+            return true;
         }
-        for (const [target, patterns] of processor.subwalks.entries()) {
-            tasks++;
-            this.walkCB2Sync(target, patterns, processor.child(), next);
+        processor.processPatterns(target, patterns);
+        this.#matchAll(processor, sync, matched ? target : undefined);
+        const { targets, patterns: subs } = processor.subwalks;
+        for (let i = 0; i < targets.length; i++) {
+            this.#read(targets[i], subs[i], processor, sync);
         }
-        next();
+        return true;
     }
-}
-class GlobWalker extends GlobUtil {
-    matches = new Set();
-    constructor(patterns, path, opts) {
-        super(patterns, path, opts);
+    // read a directory, and filter its entries
+    #read(t, patterns, processor, sync) {
+        if (!this.#shouldRead(t))
+            return;
+        if (sync) {
+            this.#entries(t.readdirLazySync(), patterns, processor, true);
+        }
+        else {
+            this.#pending++;
+            t.readdirLazyCB(entries => this.#onReaddir(entries, patterns, processor), true);
+        }
     }
-    matchEmit(e) {
-        this.matches.add(e);
+    // true if the walk must read the directory
+    #shouldRead(t) {
+        return (t.canReaddir() &&
+            (this.maxDepth === Infinity || t.depth() < this.maxDepth));
     }
-    async walk() {
+    #start() {
+        this.#push(this.path, this.patterns, new Processor(this.opts, new HasWalkedCache(this.patterns)), false, false);
+    }
+    // run one step, return false when there are no more steps
+    #stepSync() {
         if (this.signal?.aborted)
             throw this.signal.reason;
-        if (this.path.isUnknown()) {
-            await this.path.lstat();
-        }
-        await new Promise((res, rej) => {
-            this.walkCB(this.path, this.patterns, () => {
-                if (this.signal?.aborted) {
-                    rej(this.signal.reason);
-                }
-                else {
-                    res(this.matches);
-                }
-            });
-        });
-        return this.matches;
+        return this.#step(true);
     }
-    walkSync() {
-        if (this.signal?.aborted)
-            throw this.signal.reason;
+    #startSync() {
         if (this.path.isUnknown()) {
             this.path.lstatSync();
         }
-        // nothing for the callback to do, because this never pauses
-        this.walkCBSync(this.path, this.patterns, () => {
-            if (this.signal?.aborted)
-                throw this.signal.reason;
-        });
-        return this.matches;
+        this.#start();
     }
-}
-class GlobStream extends GlobUtil {
-    results;
-    constructor(patterns, path, opts) {
-        super(patterns, path, opts);
-        this.results = new Minipass({
-            signal: this.signal,
-            objectMode: true,
-        });
-        this.results.on('drain', () => this.resume());
-        this.results.on('resume', () => this.resume());
-    }
-    matchEmit(e) {
-        this.results.write(e);
-        if (!this.results.flowing)
-            this.pause();
-    }
-    stream() {
-        const target = this.path;
-        if (target.isUnknown()) {
-            target.lstat().then(() => {
-                this.walkCB(target, this.patterns, () => this.results.end());
+    #startAsync() {
+        if (this.signal?.aborted)
+            return this.#fail(this.signal.reason);
+        if (this.path.isUnknown()) {
+            this.#pending++;
+            void this.path.lstat().then(() => {
+                this.#pending--;
+                this.#start();
+                this.#pump();
             });
         }
         else {
-            this.walkCB(target, this.patterns, () => this.results.end());
+            this.#start();
+            this.#pump();
         }
-        return this.results;
     }
-    streamSync() {
-        if (this.path.isUnknown()) {
-            this.path.lstatSync();
+    #take() {
+        const value = this.matches[this.#taken++];
+        if (this.#taken === this.matches.length) {
+            this.matches = [];
+            this.#taken = 0;
         }
-        this.walkCBSync(this.path, this.patterns, () => this.results.end());
-        return this.results;
+        else if (this.#taken >= ITERATE_BUFFER &&
+            this.#taken * 2 >= this.matches.length) {
+            this.matches = this.matches.slice(this.#taken);
+            this.#taken = 0;
+        }
+        return { value, done: false };
+    }
+    #end() {
+        this.#ended = true;
+        this.#targets = [];
+        this.#patterns = [];
+        this.#processors = [];
+        this.#matched = [];
+        this.#reads = [];
+        this.#onEnd?.();
+        for (const w of this.#waiting.splice(0)) {
+            if (this.#failure) {
+                w.reject(this.#failure.er);
+                this.#failure = undefined;
+            }
+            else {
+                w.resolve(DONE);
+            }
+        }
+    }
+    #fail = (er) => {
+        if (this.#ended)
+            return;
+        this.#failure = { er };
+        this.matches = [];
+        this.#taken = 0;
+        this.#end();
+    };
+    #onMatch = () => {
+        this.#pending--;
+        this.#pump();
+    };
+    #onReaddir(entries, patterns, processor) {
+        this.#pending--;
+        if (this.#ended)
+            return;
+        try {
+            this.#entries(entries, patterns, processor, false);
+        }
+        catch (er) {
+            return this.#fail(er);
+        }
+        this.#pump();
+    }
+    // Give matches to the next() calls that wait for them, and run steps
+    // until the buffer is full. A cached readdirCB() calls back before it
+    // returns, and that call to #pump() does nothing, because this loop
+    // is still in progress.
+    #pump() {
+        if (this.#pumping || this.#ended)
+            return;
+        this.#pumping = true;
+        try {
+            while (!this.#ended) {
+                if (this.signal?.aborted) {
+                    this.#fail(this.signal.reason);
+                    break;
+                }
+                while (this.#waiting.length && this.#taken < this.matches.length) {
+                    this.#waiting.shift()?.resolve(this.#take());
+                }
+                if (this.matches.length - this.#taken >= this.#limit)
+                    break;
+                if (!this.#step(false))
+                    break;
+            }
+        }
+        catch (er) {
+            this.#fail(er);
+        }
+        this.#pumping = false;
+        if (!this.#ended && this.#pending === 0 && !this.#targets.length) {
+            this.#end();
+        }
+    }
+    /**
+     * Walk the patterns, and return a Promise for all of the matches.
+     */
+    walk() {
+        return new Promise((res, rej) => {
+            this.#onEnd = () => this.#failure ? rej(this.#failure.er) : res(this.matches);
+            this.#startAsync();
+        });
+    }
+    /**
+     * Synchronous {@link GlobWalker.walk}
+     */
+    walkSync() {
+        if (this.signal?.aborted)
+            throw this.signal.reason;
+        this.#startSync();
+        while (this.#stepSync())
+            ;
+        return this.matches;
+    }
+    /**
+     * Walk the patterns, and give each match when it is found.
+     *
+     * The walk starts on the first call to `next()`. It reads directories
+     * ahead of the consumer, and waits when it holds `ITERATE_BUFFER`
+     * (from path-scurry) matches that the consumer has not taken yet.
+     *
+     * After the signal aborts, `next()` rejects with the reason.
+     */
+    iterate() {
+        this.#limit = ITERATE_BUFFER;
+        let started = false;
+        return {
+            next: () => {
+                if (!started) {
+                    started = true;
+                    this.#startAsync();
+                }
+                if (this.signal?.aborted) {
+                    this.#fail(this.signal.reason);
+                    this.matches = [];
+                    this.#taken = 0;
+                    this.#failure = undefined;
+                    return Promise.reject(this.signal.reason);
+                }
+                if (this.#taken < this.matches.length) {
+                    const result = this.#take();
+                    this.#pump();
+                    return Promise.resolve(result);
+                }
+                if (this.#failure) {
+                    const { er } = this.#failure;
+                    this.#failure = undefined;
+                    return Promise.reject(er);
+                }
+                if (this.#ended)
+                    return Promise.resolve(DONE);
+                return new Promise((resolve, reject) => {
+                    this.#waiting.push({ resolve, reject });
+                    this.#pump();
+                });
+            },
+            return: () => {
+                this.matches = [];
+                this.#taken = 0;
+                this.#end();
+                return Promise.resolve(DONE);
+            },
+            [Symbol.asyncIterator]() {
+                return this;
+            },
+        };
+    }
+    /**
+     * Synchronous {@link GlobWalker.iterate}
+     *
+     * The walk starts on the first call to `next()`, and reads the file
+     * system only when it has no more matches to give.
+     *
+     * After the signal aborts, `next()` throws the reason.
+     */
+    iterateSync() {
+        let started = false;
+        return {
+            next: () => {
+                if (this.signal?.aborted)
+                    throw this.signal.reason;
+                if (!started) {
+                    started = true;
+                    this.#startSync();
+                }
+                while (this.#taken === this.matches.length) {
+                    this.matches = [];
+                    this.#taken = 0;
+                    if (!this.#stepSync())
+                        return DONE;
+                }
+                return {
+                    value: this.matches[this.#taken++],
+                    done: false,
+                };
+            },
+            [Symbol.iterator]() {
+                return this;
+            },
+        };
     }
 }
 //# sourceMappingURL=walker.js.map
-;// CONCATENATED MODULE: ./node_modules/glob/dist/esm/glob.js
+;// ./node_modules/glob/dist/esm/glob.js
 
 
 
@@ -63808,10 +65073,9 @@ class Glob {
      * again.
      */
     constructor(pattern, opts) {
-        /* c8 ignore start */
+        // ubq: not measured: the types require opts
         if (!opts)
             throw new TypeError('glob options required');
-        /* c8 ignore stop */
         this.withFileTypes = !!opts.withFileTypes;
         this.signal = opts.signal;
         this.follow = !!opts.follow;
@@ -63823,7 +65087,7 @@ class Glob {
             this.cwd = '';
         }
         else if (opts.cwd instanceof URL || opts.cwd.startsWith('file://')) {
-            opts.cwd = (0,external_node_url_.fileURLToPath)(opts.cwd);
+            opts.cwd = __WEBPACK_EXTERNAL_MODULE_node_url_da953c0c_fileURLToPath__(opts.cwd);
         }
         this.cwd = opts.cwd || '';
         this.root = opts.root;
@@ -63842,23 +65106,21 @@ class Glob {
         if (this.withFileTypes && this.absolute !== undefined) {
             throw new Error('cannot set absolute and withFileTypes:true');
         }
-        if (typeof pattern === 'string') {
-            pattern = [pattern];
-        }
+        let p = typeof pattern === 'string' ? [pattern] : pattern;
         this.windowsPathsNoEscape =
             !!opts.windowsPathsNoEscape ||
                 opts.allowWindowsEscape ===
                     false;
         if (this.windowsPathsNoEscape) {
-            pattern = pattern.map(p => p.replace(/\\/g, '/'));
+            p = p.map(p => p.replace(/\\/g, '/'));
         }
         if (this.matchBase) {
             if (opts.noglobstar) {
                 throw new TypeError('base matching requires globstar');
             }
-            pattern = pattern.map(p => (p.includes('/') ? p : `./**/${p}`));
+            p = p.map(p => (p.includes('/') ? p : `./**/${p}`));
         }
-        this.pattern = pattern;
+        this.pattern = p;
         this.platform = opts.platform || glob_defaultPlatform;
         this.opts = { ...opts, platform: this.platform };
         if (opts.scurry) {
@@ -63899,7 +65161,6 @@ class Glob {
             optimizationLevel: 2,
             platform: this.platform,
             windowsPathsNoEscape: this.windowsPathsNoEscape,
-            debug: !!this.opts.debug,
         };
         const mms = this.pattern.map(p => new Minimatch(p, mmo));
         const [matchSet, globParts] = mms.reduce((set, m) => {
@@ -63909,10 +65170,9 @@ class Glob {
         }, [[], []]);
         this.patterns = matchSet.map((set, i) => {
             const g = globParts[i];
-            /* c8 ignore start */
+            // ubq: not measured: minimatch gives a globParts row for each set row
             if (!g)
                 throw new Error('invalid pattern object');
-            /* c8 ignore stop */
             return new Pattern(set, g, 0, this.platform);
         });
     }
@@ -63921,33 +65181,18 @@ class Glob {
         // coerce them into the right shape.  It will have already called
         // realpath() if the option was set to do so, so we know that's cached.
         // start out knowing the cwd, at least
-        return [
-            ...(await new GlobWalker(this.patterns, this.scurry.cwd, {
-                ...this.opts,
-                maxDepth: this.maxDepth !== Infinity ?
-                    this.maxDepth + this.scurry.cwd.depth()
-                    : Infinity,
-                platform: this.platform,
-                nocase: this.nocase,
-                includeChildMatches: this.includeChildMatches,
-            }).walk()),
-        ];
+        return await new GlobWalker(this.patterns, this.scurry.cwd, {
+            ...this.opts,
+            maxDepth: this.maxDepth !== Infinity ?
+                this.maxDepth + this.scurry.cwd.depth()
+                : Infinity,
+            platform: this.platform,
+            nocase: this.nocase,
+            includeChildMatches: this.includeChildMatches,
+        }).walk();
     }
     walkSync() {
-        return [
-            ...new GlobWalker(this.patterns, this.scurry.cwd, {
-                ...this.opts,
-                maxDepth: this.maxDepth !== Infinity ?
-                    this.maxDepth + this.scurry.cwd.depth()
-                    : Infinity,
-                platform: this.platform,
-                nocase: this.nocase,
-                includeChildMatches: this.includeChildMatches,
-            }).walkSync(),
-        ];
-    }
-    stream() {
-        return new GlobStream(this.patterns, this.scurry.cwd, {
+        return new GlobWalker(this.patterns, this.scurry.cwd, {
             ...this.opts,
             maxDepth: this.maxDepth !== Infinity ?
                 this.maxDepth + this.scurry.cwd.depth()
@@ -63955,42 +65200,39 @@ class Glob {
             platform: this.platform,
             nocase: this.nocase,
             includeChildMatches: this.includeChildMatches,
-        }).stream();
+        }).walkSync();
     }
-    streamSync() {
-        return new GlobStream(this.patterns, this.scurry.cwd, {
-            ...this.opts,
-            maxDepth: this.maxDepth !== Infinity ?
-                this.maxDepth + this.scurry.cwd.depth()
-                : Infinity,
-            platform: this.platform,
-            nocase: this.nocase,
-            includeChildMatches: this.includeChildMatches,
-        }).streamSync();
-    }
-    /**
-     * Default sync iteration function. Returns a Generator that
-     * iterates over the results.
-     */
     iterateSync() {
-        return this.streamSync()[Symbol.iterator]();
+        return new GlobWalker(this.patterns, this.scurry.cwd, {
+            ...this.opts,
+            maxDepth: this.maxDepth !== Infinity ?
+                this.maxDepth + this.scurry.cwd.depth()
+                : Infinity,
+            platform: this.platform,
+            nocase: this.nocase,
+            includeChildMatches: this.includeChildMatches,
+        }).iterateSync();
     }
     [Symbol.iterator]() {
         return this.iterateSync();
     }
-    /**
-     * Default async iteration function. Returns an AsyncGenerator that
-     * iterates over the results.
-     */
     iterate() {
-        return this.stream()[Symbol.asyncIterator]();
+        return new GlobWalker(this.patterns, this.scurry.cwd, {
+            ...this.opts,
+            maxDepth: this.maxDepth !== Infinity ?
+                this.maxDepth + this.scurry.cwd.depth()
+                : Infinity,
+            platform: this.platform,
+            nocase: this.nocase,
+            includeChildMatches: this.includeChildMatches,
+        }).iterate();
     }
     [Symbol.asyncIterator]() {
         return this.iterate();
     }
 }
 //# sourceMappingURL=glob.js.map
-;// CONCATENATED MODULE: ./node_modules/glob/dist/esm/has-magic.js
+;// ./node_modules/glob/dist/esm/has-magic.js
 
 /**
  * Return true if the patterns provided contain any magic glob characters,
@@ -64004,17 +65246,14 @@ class Glob {
  * is in the options, brace expansion _is_ treated as a pattern having magic.
  */
 const hasMagic = (pattern, options = {}) => {
-    if (!Array.isArray(pattern)) {
-        pattern = [pattern];
-    }
-    for (const p of pattern) {
+    for (const p of Array.isArray(pattern) ? pattern : [pattern]) {
         if (new Minimatch(p, options).hasMagic())
             return true;
     }
     return false;
 };
 //# sourceMappingURL=has-magic.js.map
-;// CONCATENATED MODULE: ./node_modules/glob/dist/esm/index.js
+;// ./node_modules/glob/dist/esm/index.js
 
 
 
@@ -64022,12 +65261,6 @@ const hasMagic = (pattern, options = {}) => {
 
 
 
-function globStreamSync(pattern, options = {}) {
-    return new Glob(pattern, options).streamSync();
-}
-function globStream(pattern, options = {}) {
-    return new Glob(pattern, options).stream();
-}
 function globSync(pattern, options = {}) {
     return new Glob(pattern, options).walkSync();
 }
@@ -64040,25 +65273,18 @@ function globIterateSync(pattern, options = {}) {
 function globIterate(pattern, options = {}) {
     return new Glob(pattern, options).iterate();
 }
-// aliases: glob.sync.stream() glob.stream.sync() glob.sync() etc
-const streamSync = globStreamSync;
-const stream = Object.assign(globStream, { sync: globStreamSync });
+// aliases: glob.sync.iterate() glob.iterate.sync() glob.sync() etc
 const iterateSync = globIterateSync;
 const iterate = Object.assign(globIterate, {
     sync: globIterateSync,
 });
 const sync = Object.assign(globSync, {
-    stream: globStreamSync,
     iterate: globIterateSync,
 });
 const glob = Object.assign(glob_, {
     glob: glob_,
     globSync,
     sync,
-    globStream,
-    stream,
-    globStreamSync,
-    streamSync,
     globIterate,
     iterate,
     globIterateSync,
@@ -64072,13 +65298,108 @@ glob.glob = glob;
 //# sourceMappingURL=index.js.map
 // EXTERNAL MODULE: ./node_modules/xml-js/lib/index.js
 var xml_js_lib = __nccwpck_require__(3675);
-;// CONCATENATED MODULE: ./lib/testParser.js
+;// ./lib/testParser.js
 
 
 
 
 
 
+const failureCounts = new WeakMap();
+// Without `includePassed`, only failures use up the annotations limit: skipped tests listed due to `includeSkipped`
+// and passed tests listed because they were rerun must not push failures out of the check
+function limitCount(annotations, includePassed) {
+    if (includePassed)
+        return annotations.length;
+    // annotations are only ever appended, so each call counts just the ones added since the previous call on this array
+    let counted = failureCounts.get(annotations);
+    if (!counted || counted.length > annotations.length) {
+        counted = { length: 0, failures: 0 };
+        failureCounts.set(annotations, counted);
+    }
+    for (let i = counted.length; i < annotations.length; i++) {
+        if (annotations[i].status === 'failure')
+            counted.failures++;
+    }
+    counted.length = annotations.length;
+    return counted.failures;
+}
+/** `target.push(...items)` passes every item as an argument, which fails for a few hundred thousand of them. */
+function appendAll(target, items) {
+    for (const item of items)
+        target.push(item);
+}
+/**
+ * A classname ending with a file extension after a slash is already a file path (e.g. vitest/jest), not a dotted Java class.
+ * Go package paths contain slashes too, but their last segment has no extension.
+ */
+function lastClassSegment(className) {
+    return /\/[^/]*\.[A-Za-z0-9]+$/.test(className) ? className : className.split('.').slice(-1)[0];
+}
+/**
+ * Finds all (non overlapping) occurrences of ` <non-space>*<name><anything>:<digits>` per line of the given output.
+ * Similar to a regular expression of the form ` [^ ]*name.*?:\d+`, but implemented with index based
+ * scanning to guarantee linear runtime for report controlled input (no polynomial backtracking).
+ * The output may also start with the location itself (e.g. `/path/to/File.swift:42`), without a leading space.
+ * Then the `:<digits>` has to be part of that first token (`^[^ ]*name[^ ]*?:\d+`), so text such as
+ * `MyTest.test failed at 10:15:30` is not taken as a location.
+ */
+function findFileLineMatches(output, name) {
+    const matches = [];
+    if (!name)
+        return matches;
+    let lastEnd = 0;
+    let from = 0;
+    let lastSpace = -1; // closest space before the current occurrence (scanned forward, keeps the runtime linear)
+    let nextSpace = output.indexOf(' ');
+    while (from <= output.length) {
+        const idx = output.indexOf(name, from);
+        if (idx < 0)
+            break;
+        // `[^ ]*` may span line breaks, the leading space is simply the closest one before the name
+        while (nextSpace >= 0 && nextSpace < idx) {
+            lastSpace = nextSpace;
+            nextSpace = output.indexOf(' ', nextSpace + 1);
+        }
+        // without a space before the name, the match starts at the beginning of the output
+        const start = Math.max(lastSpace, 0);
+        if (start < lastEnd) {
+            // overlaps the previous match
+            from = idx + 1;
+            continue;
+        }
+        // lazily find the next `:<digits>` after the name, `.*?` does not span line breaks
+        const nameEnd = idx + name.length;
+        let lineEnd = output.indexOf('\n', nameEnd);
+        if (lineEnd < 0)
+            lineEnd = output.length;
+        // at the start of the output, the location has to be the first token, so it ends at the next space
+        const atStart = lastSpace < 0;
+        const searchEnd = atStart && nextSpace >= 0 ? Math.min(lineEnd, nextSpace) : lineEnd;
+        let end = -1;
+        let colon = output.indexOf(':', nameEnd);
+        while (colon >= 0 && colon < searchEnd) {
+            let digitEnd = colon + 1;
+            while (digitEnd < output.length && output.charCodeAt(digitEnd) >= 48 && output.charCodeAt(digitEnd) <= 57)
+                digitEnd++;
+            if (digitEnd > colon + 1) {
+                end = digitEnd;
+                break;
+            }
+            colon = output.indexOf(':', colon + 1);
+        }
+        if (end < 0) {
+            // at the start, occurrences before `searchEnd` only search a part of the same range, so continue after it
+            // (an occurrence after the space can still match), otherwise nothing on the rest of this line can match
+            from = atStart ? Math.max(searchEnd, idx + 1) : lineEnd + 1;
+            continue;
+        }
+        matches.push(output.slice(start, end));
+        lastEnd = end;
+        from = end;
+    }
+    return matches;
+}
 /**
  * Copyright 2020 ScaCap
  * https://github.com/ScaCap/action-surefire-report/blob/master/utils.js#L6
@@ -64087,15 +65408,15 @@ var xml_js_lib = __nccwpck_require__(3675);
  * https://github.com/mikepenz/action-junit-report/
  */
 async function resolveFileAndLine(file, line, className, output) {
-    let fileName = file ? file : className.split('.').slice(-1)[0];
+    let fileName = file ? file : lastClassSegment(className);
     const lineNumber = safeParseInt(line);
     try {
         if (fileName && lineNumber) {
             return { fileName, line: lineNumber };
         }
-        const escapedFileName = fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('::', '/'); // Rust test output contains colons between package names - See: https://github.com/mikepenz/action-junit-report/pull/359
-        const matches = output.match(new RegExp(` [^ ]*${escapedFileName}.*?:\\d+`, 'g'));
-        if (!matches)
+        const searchName = fileName.replace('::', '/'); // Rust test output contains colons between package names - See: https://github.com/mikepenz/action-junit-report/pull/359
+        const matches = findFileLineMatches(output, searchName);
+        if (!matches.length)
             return { fileName, line: lineNumber || 1 };
         const [lastItem] = matches.slice(-1);
         const lineTokens = lastItem.split(':');
@@ -64137,6 +65458,75 @@ function safeParseInt(line) {
  */
 const resolvePathCache = {};
 /**
+ * The source name originates from the (untrusted) report, and is embedded into a glob pattern.
+ * Reject anything that could escape the workspace.
+ */
+function isSafeSourceName(name) {
+    if (!name || name.includes('\0'))
+        return false;
+    if (name.startsWith('/') || name.startsWith('\\') || /^[a-zA-Z]:/.test(name))
+        return false;
+    return !name.split(/[/\\]/).some(segment => segment === '..');
+}
+/** Escapes all glob metacharacters (wildcards, braces, extglob, classes) so the name is matched literally. */
+function escapeGlob(name) {
+    return name.replace(/[\\*?[\]{}()!+@|]/g, '\\$&');
+}
+/**
+ * Looking up a source file walks the whole workspace (`**\/<name>.*`), once per distinct file name. A report with many
+ * failing classes would walk it thousands of times. After a few of these lookups the workspace is listed once instead,
+ * and the remaining names are looked up in an index of that listing.
+ */
+const GLOB_LOOKUPS_BEFORE_INDEX = 3;
+const workspaceLookups = new Map();
+const workspaceIndexes = new Map();
+/**
+ * Only plain names are looked up in the index. Anything glob treats specially (path separators, hidden entries,
+ * Windows paths) keeps using its own glob, so the matches stay the ones glob finds.
+ */
+function isIndexableName(name) {
+    return process.platform !== 'win32' && !name.startsWith('.') && !/[/\\]/.test(name);
+}
+/** Lists the workspace like `**\/<name>.*` does (same options), and indexes it by the part of the names before a `.` */
+async function buildWorkspaceIndex(workspacePath, followSymlink) {
+    const listing = new Glob(`${workspacePath}**/*`, { follow: followSymlink });
+    const nocase = listing.nocase;
+    const entries = new Map();
+    for await (const result of listing.iterate()) {
+        const base = __WEBPACK_EXTERNAL_MODULE_path_basename__(result);
+        // a match of `<name>.*` is any entry of which the name starts with `<name>.`, `<name>` may contain dots itself
+        for (let dot = base.indexOf('.', 1); dot >= 0; dot = base.indexOf('.', dot + 1)) {
+            const key = nocase ? base.slice(0, dot).toLowerCase() : base.slice(0, dot);
+            const matches = entries.get(key);
+            if (matches)
+                matches.push(result);
+            else
+                entries.set(key, [result]);
+        }
+    }
+    return { nocase, entries };
+}
+/** The entries of the workspace named `<sourceName>.*`. */
+async function findSourceCandidates(workspacePath, sourceName, followSymlink) {
+    if (isIndexableName(sourceName)) {
+        const workspaceKey = `${followSymlink}\0${workspacePath}`;
+        let index = workspaceIndexes.get(workspaceKey);
+        if (!index) {
+            const lookups = (workspaceLookups.get(workspaceKey) ?? 0) + 1;
+            workspaceLookups.set(workspaceKey, lookups);
+            if (lookups > GLOB_LOOKUPS_BEFORE_INDEX) {
+                index = buildWorkspaceIndex(workspacePath, followSymlink);
+                workspaceIndexes.set(workspaceKey, index);
+            }
+        }
+        if (index) {
+            const { nocase, entries } = await index;
+            return entries.get(nocase ? sourceName.toLowerCase() : sourceName) ?? [];
+        }
+    }
+    return glob(`${workspacePath}**/${escapeGlob(sourceName)}.*`, { follow: followSymlink });
+}
+/**
  * Resolves the path of a given file, optionally following symbolic links.
  *
  * @param {string} workspace - The optional workspace directory.
@@ -64159,17 +65549,25 @@ async function resolvePath(workspace, transformedFileName, excludeSources, follo
     }
     core_debug(`Resolving path for ${fileName} in ${workspacePath}`);
     const normalizedFilename = fileName.replace(/^\.\//, ''); // strip relative prefix (./)
-    const globPattern = `${workspacePath}**/${normalizedFilename}.*`;
-    const results = await glob(globPattern, {
-        follow: followSymlink
-    });
+    // a nested JVM class (`Outer$Inner`, e.g. a JUnit 5 `@Nested` test) is declared in the file of its outermost class
+    const sourceName = normalizedFilename.replace(/^([^/.$]+)\$[^/.]*$/, '$1');
+    if (!isSafeSourceName(sourceName)) {
+        core_debug(`Refusing to resolve unsafe source name: ${JSON.stringify(sourceName)}`);
+        resolvePathCache[fileName] = normalizedFilename;
+        return normalizedFilename;
+    }
+    const results = await findSourceCandidates(workspacePath, sourceName, followSymlink);
+    const searchRoot = __WEBPACK_EXTERNAL_MODULE_path_resolve__(workspacePath || '.');
     for (const result of results) {
-        const absolutePath = external_path_namespaceObject.resolve(result);
+        const absolutePath = __WEBPACK_EXTERNAL_MODULE_path_resolve__(result);
+        // never resolve to files outside of the workspace
+        if (absolutePath !== searchRoot && !absolutePath.startsWith(searchRoot + __WEBPACK_EXTERNAL_MODULE_path_sep__))
+            continue;
         core_debug(`Matched file: ${absolutePath}`);
         const found = excludeSources.find(v => absolutePath.includes(v));
         if (!found) {
-            const searchPath = external_path_namespaceObject.resolve(workspacePath || '.');
-            const path = external_path_namespaceObject.relative(searchPath, absolutePath);
+            const searchPath = __WEBPACK_EXTERNAL_MODULE_path_resolve__(workspacePath || '.');
+            const path = __WEBPACK_EXTERNAL_MODULE_path_relative__(searchPath, absolutePath);
             core_debug(`Resolved path: ${path}`);
             resolvePathCache[fileName] = path;
             return path;
@@ -64177,6 +65575,109 @@ async function resolvePath(workspace, transformedFileName, excludeSources, follo
     }
     resolvePathCache[fileName] = normalizedFilename;
     return normalizedFilename;
+}
+// The references the parser resolves for sure. A report with an unknown one is malformed
+const REFERENCE = '&(?:amp|lt|gt|quot|apos|#(?:9|10|13|3[2-9]|[4-9]\\d|[1-9]\\d{2,3}));';
+// Repeated groups are limited, as an endless repeat overflows the regex stack. Anything longer is left to the parser
+const ATTRIBUTE = `[ \\t\\r\\n]+(?:name|value)="[^"&]*(?:${REFERENCE}[^"&]*){0,1000}"`;
+const UNUSED_ELEMENT = /<(system-out|system-err|properties)>/y;
+const OUTPUT_PART = new RegExp(`<!\\[CDATA\\[[^]*?\\]\\]>|[^<&]+|${REFERENCE}`, 'y');
+const PROPERTIES_PART = new RegExp(`[ \\t\\r\\n]+|<property(?:${ATTRIBUTE}){0,1000}[ \\t\\r\\n]*(?:/>|></property>)`, 'y');
+/** A comment, CDATA section, processing instruction or tag. Quoted attribute values may contain any of them */
+const MARKUP = /<!--[^]*?-->|<!\[CDATA\[[^]*?\]\]>|<\?[^?]*\?>|<\/?[A-Za-z_:][^"'>]*(?:(?:"[^"]*"|'[^']*')[^"'>]*){0,1000}>/y;
+/** The end of the unused element at `start`. -1 if there is none, or if its content is not as expected */
+function findUnusedElementEnd(data, start) {
+    UNUSED_ELEMENT.lastIndex = start;
+    const name = UNUSED_ELEMENT.exec(data)?.[1];
+    if (!name)
+        return -1;
+    const part = name === 'properties' ? PROPERTIES_PART : OUTPUT_PART;
+    let end = UNUSED_ELEMENT.lastIndex;
+    part.lastIndex = end;
+    while (part.test(data))
+        end = part.lastIndex;
+    const closingTag = `</${name}>`;
+    return data.startsWith(closingTag, end) ? end + closingTag.length : -1;
+}
+/**
+ * Removes the captured output and the properties, which the action never reads. They can be most of a report (like the
+ * ones of Maven Surefire), and finding their end is a lot faster than parsing them.
+ *
+ * Only elements the parser accepts for sure are removed, everything else is left to it: a malformed report still fails.
+ * The report is untrusted, so it is matched one part at a time, which keeps the runtime linear and the regex stack small.
+ */
+function removeUnusedElements(data) {
+    let result = '';
+    let copied = 0;
+    let depth = 0;
+    let start = data.indexOf('<');
+    while (start >= 0) {
+        let end = depth > 0 ? findUnusedElementEnd(data, start) : -1;
+        if (end >= 0) {
+            // the empty comment keeps the text around it apart: `&l` and `t;` must not become a valid reference
+            result += `${data.slice(copied, start)}<!---->`;
+            copied = end;
+        }
+        else {
+            MARKUP.lastIndex = start;
+            if (!MARKUP.test(data))
+                break;
+            end = MARKUP.lastIndex;
+            if (data[start + 1] !== '!' && data[start + 1] !== '?') {
+                if (data[start + 1] === '/')
+                    depth--;
+                else if (data[end - 2] !== '/')
+                    depth++;
+                if (depth <= 0)
+                    break; // end of the root element
+            }
+        }
+        start = data.indexOf('<', end);
+    }
+    return result + data.slice(copied);
+}
+/**
+ * Parses the report into the compact structure of xml-js. CDATA sections share the text key, this keeps text and CDATA
+ * of an element in one array in document order, including the whitespace between the sections (otherwise sections
+ * separated by a newline would be glued together).
+ *
+ * The result is the same as `JSON.parse(parser.xml2json(...))`, without serializing the whole report to a string and
+ * back (which needs a lot of memory for large reports). What that round trip implied is kept:
+ * - A malformed report leaves circular `parent` links in the tree, serializing it failed. It still fails the same way.
+ * - xml-js assigns a `__proto__` element to the prototype of its parent, instead of adding a key. The report is
+ *   untrusted, its elements must not change the prototypes of the tree: they are reset, only own keys remain.
+ */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function parseXml(data) {
+    const root = xml_js_lib.xml2js(data, { compact: true, cdataKey: '_text', captureSpacesBetweenElements: true });
+    // iterative, as a report can be nested deeply. `leaving` marks the second visit of a node, after its children
+    const nodes = [root];
+    const leaving = [false];
+    const path = new Set();
+    while (nodes.length > 0) {
+        const node = nodes.pop();
+        if (leaving.pop()) {
+            path.delete(node);
+            continue;
+        }
+        if (path.has(node)) {
+            JSON.stringify(root); // throws the error for the circular structure
+            throw new Error('Converting circular structure to JSON');
+        }
+        if (!Array.isArray(node) && Object.getPrototypeOf(node) !== Object.prototype) {
+            Object.setPrototypeOf(node, Object.prototype);
+        }
+        path.add(node);
+        nodes.push(node);
+        leaving.push(true);
+        for (const child of Object.values(node)) {
+            if (typeof child === 'object' && child !== null) {
+                nodes.push(child);
+                leaving.push(false);
+            }
+        }
+    }
+    return root;
 }
 /**
  * Copyright 2020 ScaCap
@@ -64186,18 +65687,34 @@ async function resolvePath(workspace, transformedFileName, excludeSources, follo
  * https://github.com/mikepenz/action-junit-report/
  */
 async function parseFile(file, suiteRegex = '', // no-op
-includePassed = false, annotateNotice = false, checkRetries = false, excludeSources = ['/build/', '/__pycache__/', '/node_modules/'], checkTitleTemplate = undefined, breadCrumbDelimiter = '/', testFilesPrefix = '', transformer = [], followSymlink = false, annotationsLimit = -1, truncateStackTraces = true, failOnParseError = false, globalAnnotations = [], resolveIgnoreClassname = false) {
+includePassed = false, annotateNotice = false, checkRetries = false, excludeSources = ['/build/', '/__pycache__/', '/node_modules/'], checkTitleTemplate = undefined, breadCrumbDelimiter = '/', testFilesPrefix = '', transformer = [], followSymlink = false, annotationsLimit = -1, truncateStackTraces = true, failOnParseError = false, globalAnnotations = [], resolveIgnoreClassname = false, includeSkipped = false, budget = { remaining: -1, truncated: false }, reportFlaky = false, annotateFlaky = false) {
     core_debug(`Parsing file ${file}`);
-    const data = external_fs_namespaceObject.readFileSync(file, 'utf8');
+    if (!followSymlink && __WEBPACK_EXTERNAL_MODULE_fs_lstatSync__(file).isSymbolicLink()) {
+        warning(`⚠️ Skipping symbolic link report file (${file}). Enable 'follow_symlink' to parse it.`);
+        return undefined;
+    }
+    const data = __WEBPACK_EXTERNAL_MODULE_fs_readFileSync__(file, 'utf8');
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let report;
     try {
-        report = JSON.parse(xml_js_lib.xml2json(data, { compact: true }));
+        const reduced = removeUnusedElements(data);
+        try {
+            report = parseXml(reduced);
+        }
+        catch (error) {
+            if (reduced === data)
+                throw error;
+            report = parseXml(data); // fails with the error of the whole report
+        }
     }
     catch (error) {
-        core_error(`⚠️ Failed to parse file (${file}) with error ${error}`);
+        // do not echo (potentially report controlled) parser output beyond a short single line
+        const reason = String(error instanceof Error ? error.message : error)
+            .split('\n', 1)[0]
+            .slice(0, 120);
+        core_error(`⚠️ Failed to parse file (${file}) with error ${reason}`);
         if (failOnParseError)
-            throw Error(`⚠️ Failed to parse file (${file}) with error ${error}`);
+            throw Error(`⚠️ Failed to parse file (${file}) with error ${reason}`);
         return undefined;
     }
     // parse child test suites
@@ -64207,19 +65724,97 @@ includePassed = false, annotateNotice = false, checkRetries = false, excludeSour
         return undefined;
     }
     const testResult = await parseSuite(testsuite, suiteRegex, // no-op
-    '', breadCrumbDelimiter, includePassed, annotateNotice, checkRetries, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, annotationsLimit, truncateStackTraces, globalAnnotations, resolveIgnoreClassname);
-    if (testResult !== undefined && !testResult.name) {
-        testResult.name = external_path_namespaceObject.basename(file);
+    '', breadCrumbDelimiter, includePassed, annotateNotice, checkRetries, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, annotationsLimit, truncateStackTraces, globalAnnotations, resolveIgnoreClassname, includeSkipped, budget, reportFlaky, annotateFlaky);
+    if (testResult !== undefined) {
+        if (!testResult.name) {
+            testResult.name = __WEBPACK_EXTERNAL_MODULE_path_basename__(file);
+        }
+        testResult.reportFile = file;
     }
     return testResult;
 }
-function templateVar(varName) {
-    return `{{${varName}}}`;
+/**
+ * Derive the module of a report file from the first capture group of the given regex,
+ * or `.` when the regex does not match.
+ */
+function getModuleName(file, moduleRegex) {
+    // globbing an absolute pattern yields absolute paths: match against the path relative to the workspace instead
+    let relative = file;
+    if (__WEBPACK_EXTERNAL_MODULE_path_isAbsolute__(file)) {
+        const rel = __WEBPACK_EXTERNAL_MODULE_path_relative__(process.env.GITHUB_WORKSPACE || process.cwd(), file);
+        if (!rel.startsWith('..') && !__WEBPACK_EXTERNAL_MODULE_path_isAbsolute__(rel))
+            relative = rel;
+    }
+    const normalized = relative.replace(/\\/g, '/').replace(/^\.\//, '');
+    return moduleRegex.exec(normalized)?.[1] || '.';
 }
+function collectAnnotations(result) {
+    return [...result.annotations, ...result.testResults.flatMap(collectAnnotations)];
+}
+/**
+ * Merge the per-file results into one TestResult per module, keyed by module name.
+ */
+function addToModuleResults(moduleResults, checkName, summary, results, moduleRegex) {
+    for (const actual of results) {
+        const module = getModuleName(actual.reportFile ?? '', moduleRegex);
+        let moduleResult = moduleResults.get(module);
+        if (!moduleResult) {
+            moduleResult = {
+                checkName: `${checkName} | ${module}`,
+                summary,
+                totalCount: 0,
+                skipped: 0,
+                failed: 0,
+                passed: 0,
+                retried: 0,
+                flaky: 0,
+                time: 0,
+                foundFiles: 0,
+                globalAnnotations: [],
+                testResults: []
+            };
+            moduleResults.set(module, moduleResult);
+        }
+        moduleResult.totalCount += actual.totalCount;
+        moduleResult.skipped += actual.skippedCount;
+        moduleResult.failed += actual.failedCount;
+        moduleResult.passed += actual.passedCount;
+        moduleResult.retried += actual.retriedCount;
+        moduleResult.flaky += actual.flakyCount;
+        moduleResult.time += actual.time;
+        moduleResult.foundFiles += 1;
+        // no spread: a large report would exceed the maximum number of arguments
+        for (const annotation of collectAnnotations(actual))
+            moduleResult.globalAnnotations.push(annotation);
+        moduleResult.testResults.push(actual);
+    }
+}
+/**
+ * Split the result of a single `report_paths` glob into one TestResult per report file,
+ * used when `group_reports` is disabled.
+ */
+function ungroupTestResult(testResult) {
+    return testResult.testResults.map(actual => ({
+        checkName: `${testResult.checkName} | ${actual.name}`,
+        summary: testResult.summary,
+        totalCount: actual.totalCount,
+        skipped: actual.skippedCount,
+        failed: actual.failedCount,
+        passed: actual.passedCount,
+        retried: actual.retriedCount,
+        flaky: actual.flakyCount,
+        time: actual.time,
+        foundFiles: 1,
+        globalAnnotations: collectAnnotations(actual),
+        testResults: [actual]
+    }));
+}
+const TITLE_PLACEHOLDERS = ['FILE_NAME', 'BREAD_CRUMB', 'SUITE_NAME', 'TEST_NAME', 'CLASS_NAME'];
+const TITLE_PLACEHOLDER_REGEX = new RegExp(`{{(${TITLE_PLACEHOLDERS.join('|')})}}`, 'g');
 async function parseSuite(
 /* eslint-disable  @typescript-eslint/no-explicit-any */
 suite, suiteRegex, // no-op
-breadCrumb, breadCrumbDelimiter = '/', includePassed = false, annotateNotice = false, checkRetries = false, excludeSources, checkTitleTemplate = undefined, testFilesPrefix = '', transformer, followSymlink, annotationsLimit, truncateStackTraces, globalAnnotations, resolveIgnoreClassname = false) {
+breadCrumb, breadCrumbDelimiter = '/', includePassed = false, annotateNotice = false, checkRetries = false, excludeSources, checkTitleTemplate = undefined, testFilesPrefix = '', transformer, followSymlink, annotationsLimit, truncateStackTraces, globalAnnotations, resolveIgnoreClassname = false, includeSkipped = false, budget = { remaining: -1, truncated: false }, reportFlaky = false, annotateFlaky = false) {
     if (!suite) {
         // not a valid suite, return fast
         return undefined;
@@ -64233,39 +65828,33 @@ breadCrumb, breadCrumbDelimiter = '/', includePassed = false, annotateNotice = f
     let failedCount = 0;
     let passedCount = 0;
     let retriedCount = 0;
+    let flakyCount = 0;
     let time = 0;
     const annotations = [];
     // parse testCases
     if (suite.testcase) {
-        const testcases = Array.isArray(suite.testcase) ? suite.testcase : suite.testcase ? [suite.testcase] : [];
+        let testcases = Array.isArray(suite.testcase) ? suite.testcase : suite.testcase ? [suite.testcase] : [];
+        if (budget.remaining >= 0) {
+            if (testcases.length > budget.remaining) {
+                testcases = testcases.slice(0, budget.remaining);
+                budget.truncated = true;
+            }
+            budget.remaining -= testcases.length;
+        }
         const suiteFile = suite._attributes !== undefined ? suite._attributes.file : null;
         const suiteLine = suite._attributes !== undefined ? suite._attributes.line : null;
-        const limit = annotationsLimit >= 0 ? annotationsLimit - globalAnnotations.length : annotationsLimit;
-        const parsedTestCases = await parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testcases, includePassed, annotateNotice, checkRetries, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, truncateStackTraces, limit, resolveIgnoreClassname);
+        const limit = annotationsLimit >= 0 ? annotationsLimit - limitCount(globalAnnotations, includePassed) : annotationsLimit;
+        const parsedTestCases = await parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testcases, includePassed, annotateNotice, checkRetries, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, truncateStackTraces, limit, resolveIgnoreClassname, includeSkipped, reportFlaky, annotateFlaky);
         // expand global annotations array
         totalCount += parsedTestCases.totalCount;
         skippedCount += parsedTestCases.skippedCount;
         failedCount += parsedTestCases.failedCount;
         passedCount += parsedTestCases.passedCount;
         retriedCount += parsedTestCases.retriedCount;
+        flakyCount += parsedTestCases.flakyCount;
         time += parsedTestCases.time;
-        annotations.push(...parsedTestCases.annotations);
-        globalAnnotations.push(...parsedTestCases.annotations);
-    }
-    // if we have a limit, and we are above the limit, return fast
-    if (annotationsLimit > 0 && globalAnnotations.length >= annotationsLimit) {
-        return {
-            name: suiteName,
-            totalCount,
-            skippedCount,
-            failedCount,
-            passedCount,
-            retriedCount,
-            time,
-            annotations,
-            globalAnnotations,
-            testResults: []
-        };
+        appendAll(annotations, parsedTestCases.annotations);
+        appendAll(globalAnnotations, parsedTestCases.annotations);
     }
     // parse child test suites
     const childTestSuites = suite.testsuite
@@ -64278,7 +65867,7 @@ breadCrumb, breadCrumbDelimiter = '/', includePassed = false, annotateNotice = f
     const childSuiteResults = [];
     const childBreadCrumb = suiteName ? `${breadCrumb}${suiteName}${breadCrumbDelimiter}` : breadCrumb;
     for (const childSuite of childTestSuites) {
-        const childSuiteResult = await parseSuite(childSuite, suiteRegex, childBreadCrumb, breadCrumbDelimiter, includePassed, annotateNotice, checkRetries, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, annotationsLimit, truncateStackTraces, globalAnnotations, resolveIgnoreClassname);
+        const childSuiteResult = await parseSuite(childSuite, suiteRegex, childBreadCrumb, breadCrumbDelimiter, includePassed, annotateNotice, checkRetries, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, annotationsLimit, truncateStackTraces, globalAnnotations, resolveIgnoreClassname, includeSkipped, budget, reportFlaky, annotateFlaky);
         if (childSuiteResult) {
             childSuiteResults.push(childSuiteResult);
             totalCount += childSuiteResult.totalCount;
@@ -64286,22 +65875,8 @@ breadCrumb, breadCrumbDelimiter = '/', includePassed = false, annotateNotice = f
             failedCount += childSuiteResult.failedCount;
             passedCount += childSuiteResult.passedCount;
             retriedCount += childSuiteResult.retriedCount;
+            flakyCount += childSuiteResult.flakyCount;
             time += childSuiteResult.time;
-        }
-        // skip out if we reached our annotations limit
-        if (annotationsLimit > 0 && globalAnnotations.length >= annotationsLimit) {
-            return {
-                name: suiteName,
-                totalCount,
-                skippedCount,
-                failedCount,
-                passedCount,
-                retriedCount,
-                time,
-                annotations,
-                globalAnnotations,
-                testResults: childSuiteResults
-            };
         }
     }
     return {
@@ -64311,6 +65886,7 @@ breadCrumb, breadCrumbDelimiter = '/', includePassed = false, annotateNotice = f
         failedCount,
         passedCount,
         retriedCount,
+        flakyCount,
         time,
         annotations,
         globalAnnotations,
@@ -64320,9 +65896,10 @@ breadCrumb, breadCrumbDelimiter = '/', includePassed = false, annotateNotice = f
 /**
  * Helper function to create an annotation for a test case
  */
-async function createTestCaseAnnotation(testcase, issue, failureIndex, totalFailures, suiteName, suiteFile, suiteLine, breadCrumb, testTime, skip, success, annotationLevel, flakyFailuresCount, annotateNotice, failed, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, truncateStackTraces, resolveIgnoreClassname) {
-    // Extract stack trace from a failure/error node.
-    const stackTrace = ((issue && issue._cdata) || (issue && issue._text) || '').toString().trim();
+async function createTestCaseAnnotation(testcase, issue, failureIndex, totalFailures, suiteName, suiteFile, suiteLine, breadCrumb, testTime, skip, success, annotationLevel, rerunsCount, annotateNotice, failed, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, truncateStackTraces, resolveIgnoreClassname) {
+    // Extract stack trace from a failure/error node, joining its parts without separators.
+    const content = issue?._text ?? '';
+    const stackTrace = (Array.isArray(content) ? content.join('') : content).trim();
     const stackTraceMessage = truncateStackTraces ? stackTrace.split('\n').slice(0, 2).join('\n') : stackTrace;
     // Extract message from a failure/error node.
     const message = ((issue && issue._attributes && issue._attributes.message) ||
@@ -64343,11 +65920,12 @@ async function createTestCaseAnnotation(testcase, issue, failureIndex, totalFail
     // Resolve the full path
     const githubWorkspacePath = process.env['GITHUB_WORKSPACE'];
     let resolvedPath = transformedFileName;
-    if (failed || (annotateNotice && success)) {
-        if (external_fs_namespaceObject.existsSync(transformedFileName)) {
+    // a flaky test is reported as a warning, which needs the file of its source like a failure
+    if (failed || annotationLevel === 'warning' || (annotateNotice && success)) {
+        if (__WEBPACK_EXTERNAL_MODULE_fs_existsSync__(transformedFileName)) {
             resolvedPath = transformedFileName;
         }
-        else if (githubWorkspacePath && external_fs_namespaceObject.existsSync(`${githubWorkspacePath}${transformedFileName}`)) {
+        else if (githubWorkspacePath && __WEBPACK_EXTERNAL_MODULE_fs_existsSync__(`${githubWorkspacePath}${transformedFileName}`)) {
             resolvedPath = `${githubWorkspacePath}${transformedFileName}`;
         }
         else {
@@ -64364,13 +65942,16 @@ async function createTestCaseAnnotation(testcase, issue, failureIndex, totalFail
         // ensure to not duplicate the test_name if file_name is equal
         const fileName = pos.fileName !== testcase._attributes.name ? transformedFileName : '';
         const baseClassName = testcase._attributes.classname ? testcase._attributes.classname : testcase._attributes.name;
-        const className = baseClassName.split('.').slice(-1)[0];
-        title = checkTitleTemplate
-            .replace(templateVar('FILE_NAME'), fileName)
-            .replace(templateVar('BREAD_CRUMB'), breadCrumb ?? '')
-            .replace(templateVar('SUITE_NAME'), suiteName ?? '')
-            .replace(templateVar('TEST_NAME'), testcase._attributes.name)
-            .replace(templateVar('CLASS_NAME'), className);
+        const className = lastClassSegment(baseClassName);
+        const values = {
+            FILE_NAME: fileName,
+            BREAD_CRUMB: breadCrumb ?? '',
+            SUITE_NAME: suiteName ?? '',
+            TEST_NAME: testcase._attributes.name,
+            CLASS_NAME: className
+        };
+        // one pass with a function, so nothing in the values (like `$&`) is read as a pattern or a placeholder
+        title = checkTitleTemplate.replace(TITLE_PLACEHOLDER_REGEX, (_, name) => values[name]);
     }
     else if (pos.fileName !== testcase._attributes.name) {
         // special handling to use class name only for title in case class name was ignored for `resolveClassname`
@@ -64389,25 +65970,86 @@ async function createTestCaseAnnotation(testcase, issue, failureIndex, totalFail
         title = `${title} (failure ${failureIndex + 1}/${totalFailures})`;
     }
     // optionally attach the prefix to the path
-    resolvedPath = testFilesPrefix ? external_path_namespaceObject.join(testFilesPrefix, resolvedPath) : resolvedPath;
+    resolvedPath = testFilesPrefix ? __WEBPACK_EXTERNAL_MODULE_path_join__(testFilesPrefix, resolvedPath) : resolvedPath;
     const testTimeString = testTime > 0 ? ` ${testTime}s` : '';
-    info(`${resolvedPath}:${pos.line} | ${message.split('\n', 1)[0]}${testTimeString}`);
+    // prefix, as the content is report controlled and must never start a line (workflow command injection)
+    info(`   🧪 - ${resolvedPath}:${pos.line} | ${message.split('\n', 1)[0]}${testTimeString}`);
     return {
         path: resolvedPath,
         start_line: pos.line,
         end_line: pos.line,
         start_column: 0,
         end_column: 0,
-        retries: (testcase.retries || 0) + flakyFailuresCount,
+        retries: (testcase.retries || 0) + rerunsCount,
         annotation_level: annotationLevel,
         status: skip ? 'skipped' : success ? 'success' : 'failure',
         title: escapeEmoji(title),
         message: escapeEmoji(message),
         raw_details: escapeEmoji(stackTrace),
-        time: testTime
+        time: testTime,
+        // only set on a flaky test, so the annotations of the other tests are unchanged
+        ...(testcase.flaky === true ? { flaky: true } : {})
     };
 }
-async function parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testcases, includePassed = false, annotateNotice = false, checkRetries = false, excludeSources, checkTitleTemplate = undefined, testFilesPrefix = '', transformer, followSymlink, truncateStackTraces, limit = -1, resolveIgnoreClassname = false) {
+/**
+ * Maven Surefire reports the reruns of a test case (`rerunFailingTestsCount`) as child elements of it:
+ * `flakyFailure` and `flakyError` for the failed runs of a test that passed on a rerun,
+ * `rerunFailure` and `rerunError` for the failed reruns of a test that kept failing.
+ */
+const rerunElements = ['flakyFailure', 'flakyError', 'rerunFailure', 'rerunError'];
+/** The failed runs of a test that passed on a rerun: it is flaky */
+const flakyRerunElements = ['flakyFailure', 'flakyError'];
+function countElements(testcase, elements) {
+    let count = 0;
+    for (const element of elements) {
+        const value = testcase[element];
+        if (value)
+            count += Array.isArray(value) ? value.length : 1;
+    }
+    return count;
+}
+function countReruns(testcase) {
+    return countElements(testcase, rerunElements);
+}
+/** Values of the `status` attribute that mark a skipped test, GoogleTest writes `notrun` for a disabled one */
+const skippedStatuses = ['disabled', 'ignored', 'notrun'];
+function isSkipped(testcase) {
+    return Boolean(testcase.skipped) || skippedStatuses.includes(testcase._attributes.status);
+}
+/** How good an attempt of a retried test is, when picking the one to report: Success > Failure > Skip. */
+var AttemptRank;
+(function (AttemptRank) {
+    AttemptRank[AttemptRank["Skipped"] = 0] = "Skipped";
+    AttemptRank[AttemptRank["Failed"] = 1] = "Failed";
+    AttemptRank[AttemptRank["Passed"] = 2] = "Passed";
+})(AttemptRank || (AttemptRank = {}));
+function attemptRank(testcase) {
+    if (isSkipped(testcase))
+        return AttemptRank.Skipped;
+    return testcase.failure || testcase.error ? AttemptRank.Failed : AttemptRank.Passed;
+}
+/**
+ * The failure of the last failed attempt of a flaky test: the last of the duplicated testcases that failed
+ * (check_retries), or the last `flakyFailure` / `flakyError` of a Maven Surefire test, which keeps its stack trace
+ * in a child element.
+ */
+function lastFailedAttempt(testcase) {
+    const attempts = testcase.failedAttempts ?? [];
+    const attempt = attempts[attempts.length - 1];
+    if (attempt) {
+        const issues = [attempt.failure, attempt.error].flatMap(issue => !issue ? [] : Array.isArray(issue) ? issue : [issue]);
+        return issues[issues.length - 1] ?? null;
+    }
+    const reruns = flakyRerunElements.flatMap(element => {
+        const value = testcase[element];
+        return !value ? [] : Array.isArray(value) ? value : [value];
+    });
+    const rerun = reruns[reruns.length - 1];
+    if (!rerun)
+        return null;
+    return { _attributes: rerun._attributes, _text: rerun._text ?? rerun.stackTrace?._text };
+}
+async function parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testcases, includePassed = false, annotateNotice = false, checkRetries = false, excludeSources, checkTitleTemplate = undefined, testFilesPrefix = '', transformer, followSymlink, truncateStackTraces, limit = -1, resolveIgnoreClassname = false, includeSkipped = false, reportFlaky = false, annotateFlaky = false) {
     const toIssueArray = (value) => {
         if (!value)
             return [];
@@ -64417,6 +66059,7 @@ async function parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testc
     let totalCount = 0;
     let skippedCount = 0;
     let retriedCount = 0;
+    let flakyCount = 0;
     let time = 0;
     if (checkRetries) {
         // identify duplicates in case of flaky tests, and remove them
@@ -64429,35 +66072,43 @@ async function parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testc
             const file = testcase._attributes.file || '';
             const key = `${name}|${classname}|${file}`;
             if (testcaseMap.get(key) !== undefined) {
-                // testcase with matching key exists - this is a flaky test
-                const failed = testcase.failure || testcase.error;
+                // testcase with matching key exists - this test was retried
                 const previous = testcaseMap.get(key);
-                const previousFailed = previous.failure || previous.error;
+                const rank = attemptRank(testcase);
+                const previousRank = attemptRank(previous);
                 // Increment retry count for each additional occurrence
                 const currentRetries = (previous.retries || 0) + 1;
-                if (!failed) {
-                    // Current execution is successful - use this as the final result
-                    // The test is flaky but ultimately passed
+                retriedCount += 1;
+                if (rank >= previousRank) {
+                    // Success beats failure beats skip, and the latest attempt wins among equals.
+                    // The failed attempts a testcase carries are the ones before it, in order.
                     testcase.retries = currentRetries;
+                    testcase.failedAttempts =
+                        previousRank === AttemptRank.Failed ? [...previous.failedAttempts, previous] : previous.failedAttempts;
                     testcaseMap.set(key, testcase);
-                    retriedCount += 1;
-                    core_debug(`Flaky test succeeded after retry for: ${key}`);
-                }
-                else if (!previousFailed) {
-                    // Previous was successful, current failed - keep the successful one
-                    previous.retries = currentRetries;
-                    retriedCount += 1;
-                    core_debug(`Flaky test: keeping success, dropping failure for: ${key}`);
+                    core_debug(`Retried test, keeping the latest attempt for: ${key}`);
                 }
                 else {
-                    // Both failed - keep tracking retries but keep the previous
+                    // A worse attempt than the kept one: keep the previous result, remembering a failure in case it is a success
                     previous.retries = currentRetries;
-                    retriedCount += 1;
-                    core_debug(`Flaky test: multiple failures for: ${key}`);
+                    if (rank === AttemptRank.Failed) {
+                        previous.failedAttempts.push(testcase);
+                    }
+                    core_debug(`Retried test, keeping the better attempt for: ${key}`);
                 }
             }
             else {
+                // Every kept testcase carries the failed attempts that are not itself: a passing one reports them as flaky.
+                testcase.failedAttempts = [];
                 testcaseMap.set(key, testcase);
+            }
+        }
+        // A test with a failed attempt that passed in the end is flaky. retriedCount counts every extra attempt,
+        // so a test retried twice adds 2 there but only 1 here.
+        for (const testcase of testcaseMap.values()) {
+            if (attemptRank(testcase) === AttemptRank.Passed && testcase.failedAttempts.length > 0) {
+                testcase.flaky = true;
+                flakyCount++;
             }
         }
         testcases = Array.from(testcaseMap.values());
@@ -64472,7 +66123,7 @@ async function parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testc
         const errorIssues = toIssueArray(testcase.error);
         const issues = [...failureIssues, ...errorIssues];
         const testFailure = issues.length > 0; // test failed
-        const skip = testcase.skipped || testcase._attributes.status === 'disabled' || testcase._attributes.status === 'ignored';
+        const skip = isSkipped(testcase);
         const failed = testFailure && !skip; // test failure, but was skipped -> don't fail if a ignored test failed
         const success = !testFailure; // not a failure -> thus a success
         const annotationLevel = success || skip ? 'notice' : 'failure'; // a skipped test shall not fail the run
@@ -64483,30 +66134,37 @@ async function parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testc
         if (failed) {
             testCaseFailedCount++;
         }
-        // identify the number of flaky failures (check this early to allow flaky tests through)
-        const flakyFailuresCount = testcase.flakyFailure
-            ? Array.isArray(testcase.flakyFailure)
-                ? testcase.flakyFailure.length
-                : 1
-            : 0;
+        // identify the number of reruns (check this early to allow flaky tests through)
+        const rerunsCount = countReruns(testcase);
+        retriedCount += rerunsCount;
+        // a test that passed on a rerun of Maven Surefire is flaky too (the check_retries ones are marked above)
+        if (!testcase.flaky &&
+            countElements(testcase, flakyRerunElements) > 0 &&
+            attemptRank(testcase) === AttemptRank.Passed) {
+            testcase.flaky = true;
+            flakyCount++;
+        }
+        // With annotate_flaky, a flaky test (failed, then passed on a retry) is one warning with the failure of its last
+        // failed attempt, like a test that never passed is one failure with the failure of its last attempt.
+        const flakyIssue = annotateFlaky && testcase.flaky === true ? lastFailedAttempt(testcase) : null;
+        const isFlaky = (reportFlaky || annotateFlaky) && testcase.flaky === true;
         // If this isn't reported as a failure and processing all passed tests
         // isn't enabled, then skip the rest of the processing.
-        // Exception: if the test has flaky failures, always process it to track retries
-        if (annotationLevel !== 'failure' && !includePassed && flakyFailuresCount === 0) {
+        // Exception: if the test has reruns, always process it to track retries
+        // Exception: skipped tests are processed on their own if `includeSkipped` is enabled
+        if (annotationLevel !== 'failure' && !includePassed && !(includeSkipped && skip) && rerunsCount === 0 && !isFlaky) {
             continue;
         }
         // Handle multiple failures/errors or single case (success/skip).
-        const issuesToProcess = issues.length > 0 ? issues : [null]; // Process at least once for non-failure cases
+        const issuesToProcess = issues.length > 0 ? issues : [flakyIssue]; // Process at least once for non-failure cases
         for (let failureIndex = 0; failureIndex < issuesToProcess.length; failureIndex++) {
-            const issue = issuesToProcess[failureIndex];
-            const annotation = await createTestCaseAnnotation(testcase, issue, failureIndex, issues.length, suiteName, suiteFile, suiteLine, breadCrumb, testTime, skip, success, annotationLevel, flakyFailuresCount, annotateNotice, failed, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, truncateStackTraces, resolveIgnoreClassname);
-            annotations.push(annotation);
-            if (limit >= 0 && annotations.length >= limit)
+            // keep counting test cases past the annotations limit, only stop creating annotations
+            if (limit >= 0 && limitCount(annotations, includePassed) >= limit)
                 break;
+            const issue = issuesToProcess[failureIndex];
+            const annotation = await createTestCaseAnnotation(testcase, issue, failureIndex, issues.length, suiteName, suiteFile, suiteLine, breadCrumb, testTime, skip, success, flakyIssue ? 'warning' : annotationLevel, rerunsCount, annotateNotice, failed, excludeSources, checkTitleTemplate, testFilesPrefix, transformer, followSymlink, truncateStackTraces, resolveIgnoreClassname);
+            annotations.push(annotation);
         }
-        // Break from the outer testcase loop if we've reached the limit
-        if (limit >= 0 && annotations.length >= limit)
-            break;
     }
     const failedCount = testCaseFailedCount; // Use test case count, not annotation count
     const passedCount = totalCount - failedCount - skippedCount;
@@ -64516,6 +66174,7 @@ async function parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testc
         failedCount,
         passedCount,
         retriedCount,
+        flakyCount,
         time,
         annotations
     };
@@ -64528,9 +66187,9 @@ async function parseTestCases(suiteName, suiteFile, suiteLine, breadCrumb, testc
  * https://github.com/mikepenz/action-junit-report/
  */
 async function parseTestReports(checkName, summary, reportPaths, suiteRegex, // no-op
-includePassed = false, annotateNotice = false, checkRetries = false, excludeSources, checkTitleTemplate = undefined, breadCrumbDelimiter, testFilesPrefix = '', transformer = [], followSymlink = false, annotationsLimit = -1, truncateStackTraces = true, failOnParseError = false, resolveIgnoreClassname = false) {
+includePassed = false, annotateNotice = false, checkRetries = false, excludeSources, checkTitleTemplate = undefined, breadCrumbDelimiter, testFilesPrefix = '', transformer = [], followSymlink = false, annotationsLimit = -1, truncateStackTraces = true, failOnParseError = false, resolveIgnoreClassname = false, includeSkipped = false, excludeReportPaths = [], maxTestCases = -1, reportFlaky = false, annotateFlaky = false) {
     core_debug(`Process test report for: ${reportPaths} (${checkName})`);
-    const files = await glob(reportPaths, { follow: followSymlink });
+    const files = await glob(reportPaths, { follow: followSymlink, ignore: excludeReportPaths });
     const globalAnnotations = [];
     const testResults = [];
     let totalCount = 0;
@@ -64538,25 +66197,33 @@ includePassed = false, annotateNotice = false, checkRetries = false, excludeSour
     let failed = 0;
     let passed = 0;
     let retried = 0;
+    let flaky = 0;
     let time = 0;
     let foundFiles = 0;
+    const budget = { remaining: maxTestCases, truncated: false };
     for (const file of files) {
         foundFiles++;
+        if (budget.remaining === 0) {
+            // limit reached: do not even read the remaining files
+            budget.truncated = true;
+            continue;
+        }
         core_debug(`Parsing report file: ${file}`);
-        const testResult = await parseFile(file, suiteRegex, includePassed, annotateNotice, checkRetries, excludeSources, checkTitleTemplate, breadCrumbDelimiter, testFilesPrefix, transformer, followSymlink, annotationsLimit, truncateStackTraces, failOnParseError, globalAnnotations, resolveIgnoreClassname);
+        const testResult = await parseFile(file, suiteRegex, includePassed, annotateNotice, checkRetries, excludeSources, checkTitleTemplate, breadCrumbDelimiter, testFilesPrefix, transformer, followSymlink, annotationsLimit, truncateStackTraces, failOnParseError, globalAnnotations, resolveIgnoreClassname, includeSkipped, budget, reportFlaky, annotateFlaky);
         if (!testResult)
             continue;
-        const { totalCount: c, skippedCount: s, failedCount: f, passedCount: p, retriedCount: r, time: t } = testResult;
+        const { totalCount: c, skippedCount: s, failedCount: f, passedCount: p, retriedCount: r, flakyCount: fl, time: t } = testResult;
         totalCount += c;
         skipped += s;
         failed += f;
         passed += p;
         retried += r;
+        flaky += fl;
         time += t;
         testResults.push(testResult);
-        if (annotationsLimit > 0 && globalAnnotations.length >= annotationsLimit) {
-            break;
-        }
+    }
+    if (budget.truncated) {
+        warning(`⚠️ 'max_test_cases' (${maxTestCases}) reached for '${reportPaths}': remaining test cases were not parsed, totals and conclusion may be incomplete`);
     }
     return {
         checkName,
@@ -64566,6 +66233,7 @@ includePassed = false, annotateNotice = false, checkRetries = false, excludeSour
         failed,
         passed,
         retried,
+        flaky,
         time,
         foundFiles,
         globalAnnotations,
@@ -64580,7 +66248,7 @@ function escapeEmoji(input) {
     return input.replace(regex, ``); // replace emoji with empty string (\\u${(match.codePointAt(0) || "").toString(16)})
 }
 
-;// CONCATENATED MODULE: ./lib/table.js
+;// ./lib/table.js
 
 
 function buildSummaryTables(testResults, includePassed, includeSkipped, detailedSummary, flakySummary, verboseSummary, skipSuccessSummary, groupSuite = false, includeEmptyInSummary = true, includeTimeInSummary = true, simplifiedSummary = false, failedSummary = true, failedSummaryLogs = false) {
@@ -64593,6 +66261,8 @@ function buildSummaryTables(testResults, includePassed, includeSkipped, detailed
         // if we have skip success summary enabled, and we don't have any test failures, return empty tables
         return [[], [], [], () => ''];
     }
+    // the flaky tests are among the passed ones: "4 passed (2 flaky)"
+    const flakyNote = (testResult) => flakySummary && testResult.flaky > 0 ? ` (${testResult.flaky} flaky)` : '';
     const passedHeader = hasTests ? (hasPassed ? (hasFailed ? 'Passed ☑️' : 'Passed ✅') : 'Passed') : 'Passed ❌️';
     const skippedHeader = hasSkipped ? 'Skipped ⚠️' : 'Skipped';
     const failedHeader = hasFailed ? 'Failed ❌️' : 'Failed';
@@ -64645,7 +66315,9 @@ function buildSummaryTables(testResults, includePassed, includeSkipped, detailed
         const row = [
             escapeHtml(testResult.checkName),
             includeEmptyInSummary || testResult.totalCount > 0 ? `${testResult.totalCount} ran` : ``,
-            includeEmptyInSummary || testResult.passed > 0 ? `${testResult.passed} ${passedIcon}` : ``,
+            includeEmptyInSummary || testResult.passed > 0
+                ? `${testResult.passed} ${passedIcon}${flakyNote(testResult)}`
+                : ``,
             includeEmptyInSummary || testResult.skipped > 0 ? `${testResult.skipped} ${skippedIcon}` : ``,
             includeEmptyInSummary || testResult.failed > 0 ? `${testResult.failed} ${failedIcon}` : ``
         ];
@@ -64653,10 +66325,10 @@ function buildSummaryTables(testResults, includePassed, includeSkipped, detailed
             row.push(toFormatedTime(testResult.time));
         }
         table.push(row);
-        const failures = inlineFailures ? groupFailures(collectAnnotations(testResult)) : [];
+        const failures = inlineFailures ? groupFailures(table_collectAnnotations(testResult)) : [];
         for (const group of failures)
             failedEntries.push([testResult.checkName, group]);
-        const annotations = testResult.globalAnnotations.filter(annotation => (includePassed || annotation.status !== 'success' || annotation.retries > 0) &&
+        const annotations = testResult.globalAnnotations.filter(annotation => (includePassed || annotation.status !== 'success' || annotation.flaky) &&
             (includeSkipped || annotation.status !== 'skipped'));
         const detailAnnotations = excludeFailed
             ? annotations.filter(annotation => annotation.status !== 'failure')
@@ -64699,12 +66371,19 @@ function buildSummaryTables(testResults, includePassed, includeSkipped, detailed
                         appendDetailsTable(internalTestResult, detailsTable, includePassed, includeSkipped, includeTimeInSummary, passedDetailIcon, skippedDetailIcon, excludeFailed);
                     }
                 }
-                if (excludeFailed && detailsTable.length === headingIndex + 1) {
+                // no rows under the heading: failed tests were excluded, or the only annotations are passed tests
+                // that were rerun (listed in the flaky table, not here without `includePassed`)
+                if (detailsTable.length === headingIndex + 1) {
                     detailsTable.pop();
+                    if (!excludeFailed && verboseSummary) {
+                        detailsTable.push([{ data: `No test annotations available`, colspan }]);
+                    }
                 }
             }
             if (flakySummary) {
-                const flakyAnnotations = annotations.filter(annotation => annotation.retries > 0);
+                // flaky: a failed and a passed attempt. A test that never passed is a failure (listed as such in the details),
+                // and one that passed every time it ran is not flaky
+                const flakyAnnotations = annotations.filter(annotation => annotation.flaky);
                 if (flakyAnnotations.length > 0) {
                     flakyTable.push([{ data: `<strong>${escapeHtml(testResult.checkName)}</strong>`, colspan }]);
                     for (const annotation of flakyAnnotations) {
@@ -64800,7 +66479,7 @@ function buildFailedLogs(failures, budget) {
     }
     return logs.trim();
 }
-function collectAnnotations(testResult) {
+function table_collectAnnotations(testResult) {
     const collected = new Set(testResult.globalAnnotations);
     const visit = (suite) => {
         suite.annotations.forEach(annotation => collected.add(annotation));
@@ -64881,7 +66560,7 @@ function appendDetailsTable(testResult, detailsTable, includePassed, includeSkip
     }
 }
 
-;// CONCATENATED MODULE: ./lib/main.js
+;// ./lib/main.js
 
 
 
@@ -64923,12 +66602,29 @@ async function run() {
         const includeTimeInSummary = getInput('include_time_in_summary') === 'true';
         const simplifiedSummary = getInput('simplified_summary') === 'true';
         const groupSuite = getInput('group_suite') === 'true';
+        const moduleReports = getInput('module_reports');
+        let moduleRegex;
+        if (moduleReports) {
+            try {
+                moduleRegex = new RegExp(moduleReports);
+            }
+            catch (error) {
+                warning(`⚠️ Ignoring input 'module_reports': '${moduleReports}' is not a valid regular expression (${error})`);
+            }
+        }
+        if (moduleRegex && getInput('group_reports') === 'false') {
+            info(`ℹ️ 'module_reports' takes precedence over 'group_reports: false', results are grouped per module`);
+        }
         const comment = getInput('comment') === 'true';
         const updateComment = getInput('updateComment') === 'true';
         const jobName = getInput('job_name');
         const skipCommentWithoutTests = getInput('skip_comment_without_tests') === 'true';
         const prId = getInput('pr_id').trim() || undefined;
         const reportPaths = getMultilineInput('report_paths');
+        const excludeReportPaths = getMultilineInput('exclude_report_paths');
+        for (const reportPath of reportPaths.filter(path => path.startsWith('!'))) {
+            warning(`⚠️ 'report_paths' does not support negated patterns, '${reportPath}' matches no file. Use 'exclude_report_paths' instead`);
+        }
         const summary = getMultilineInput('summary');
         const checkName = getMultilineInput('check_name');
         const testFilesPrefix = getMultilineInput('test_files_prefix');
@@ -64939,9 +66635,11 @@ async function run() {
         const transformers = readTransformers(getInput('transformers', { trimWhitespace: true }));
         const followSymlink = getBooleanInput('follow_symlink');
         const annotationsLimit = Number(getInput('annotations_limit') || -1);
+        const maxTestCases = Number(getInput('max_test_cases') || -1);
         const skipAnnotations = getInput('skip_annotations') === 'true';
         const truncateStackTraces = getBooleanInput('truncate_stack_traces');
         const resolveIgnoreClassname = getBooleanInput('resolve_ignore_classname');
+        const annotateFlaky = getBooleanInput('annotate_flaky');
         if (excludeSources.length === 0) {
             excludeSources = ['/build/', '/__pycache__/'];
         }
@@ -64949,6 +66647,7 @@ async function run() {
         startGroup(`📦 Process test results`);
         const reportsCount = reportPaths.length;
         const testResults = [];
+        const moduleResults = new Map();
         const mergedResult = {
             checkName: '',
             summary: '',
@@ -64957,6 +66656,7 @@ async function run() {
             failed: 0,
             passed: 0,
             retried: 0,
+            flaky: 0,
             time: 0,
             foundFiles: 0,
             globalAnnotations: [],
@@ -64964,39 +66664,34 @@ async function run() {
         };
         info(`Preparing ${reportsCount} report as configured.`);
         for (let i = 0; i < reportsCount; i++) {
-            const testResult = await parseTestReports(retrieve('checkName', checkName, i, reportsCount), retrieve('summary', summary, i, reportsCount), retrieve('reportPaths', reportPaths, i, reportsCount), retrieve('suiteRegex', suiteRegex, i, reportsCount), includePassed, annotateNotice, checkRetries, excludeSources, retrieve('checkTitleTemplate', checkTitleTemplate, i, reportsCount), breadCrumbDelimiter, retrieve('testFilesPrefix', testFilesPrefix, i, reportsCount), transformers, followSymlink, annotationsLimit, truncateStackTraces, failOnParseError, resolveIgnoreClassname);
+            const testResult = await parseTestReports(retrieve('checkName', checkName, i, reportsCount), retrieve('summary', summary, i, reportsCount), retrieve('reportPaths', reportPaths, i, reportsCount), retrieve('suiteRegex', suiteRegex, i, reportsCount), includePassed, annotateNotice, checkRetries, excludeSources, retrieve('checkTitleTemplate', checkTitleTemplate, i, reportsCount), breadCrumbDelimiter, retrieve('testFilesPrefix', testFilesPrefix, i, reportsCount), transformers, followSymlink, annotationsLimit, truncateStackTraces, failOnParseError, resolveIgnoreClassname, includeSkipped && detailedSummary, // skipped tests are only listed in the detailed summary
+            excludeReportPaths, maxTestCases, flakySummary, annotateFlaky);
             mergedResult.totalCount += testResult.totalCount;
             mergedResult.skipped += testResult.skipped;
             mergedResult.failed += testResult.failed;
             mergedResult.passed += testResult.passed;
             mergedResult.retried += testResult.retried;
+            mergedResult.flaky += testResult.flaky;
             mergedResult.time += testResult.time;
-            if (groupReports) {
+            if (moduleRegex) {
+                addToModuleResults(moduleResults, testResult.checkName, testResult.summary, testResult.testResults, moduleRegex);
+            }
+            else if (groupReports) {
                 testResults.push(testResult);
             }
             else {
-                for (const actualTestResult of testResult.testResults) {
-                    testResults.push({
-                        checkName: `${testResult.checkName} | ${actualTestResult.name}`,
-                        summary: testResult.summary,
-                        totalCount: actualTestResult.totalCount,
-                        skipped: actualTestResult.skippedCount,
-                        failed: actualTestResult.failedCount,
-                        passed: actualTestResult.passedCount,
-                        retried: actualTestResult.retriedCount,
-                        time: actualTestResult.time,
-                        foundFiles: 1,
-                        globalAnnotations: actualTestResult.annotations,
-                        testResults: actualTestResult.testResults
-                    });
-                }
+                testResults.push(...ungroupTestResult(testResult));
             }
+        }
+        if (moduleRegex) {
+            testResults.push(...moduleResults.values());
         }
         setOutput('total', mergedResult.totalCount);
         setOutput('passed', mergedResult.passed);
         setOutput('skipped', mergedResult.skipped);
         setOutput('failed', mergedResult.failed);
         setOutput('retried', mergedResult.retried);
+        setOutput('flaky', mergedResult.flaky);
         setOutput('time', mergedResult.time);
         if (!(mergedResult.totalCount > 0 || mergedResult.skipped > 0) && requireTests) {
             setFailed(`❌ No test results found for ${checkName}`);
@@ -65016,8 +66711,12 @@ async function run() {
         const checkInfos = [];
         if (!skipAnnotations) {
             try {
+                // the running job is found by its runner, unless the user pointed to another check (job_name, commit)
+                const runningJobCheckRunId = updateCheck && !annotateOnly && !commit && jobName === process.env['GITHUB_JOB']
+                    ? await findRunningJobCheckRunId(getOctokit(token))
+                    : undefined;
                 for (const testResult of testResults) {
-                    const checkInfo = await annotateTestResult(testResult, token, headSha, checkAnnotations, annotateOnly, updateCheck, annotateNotice, jobName);
+                    const checkInfo = await annotateTestResult(testResult, token, headSha, checkAnnotations, annotateOnly, updateCheck, annotateNotice, jobName, includePassed, flakySummary, runningJobCheckRunId);
                     if (checkInfo) {
                         checkInfos.push(checkInfo);
                     }
@@ -65047,7 +66746,12 @@ async function run() {
         }
         if (comment && (!skipCommentWithoutTests || mergedResult.totalCount > 0)) {
             const octokit = getOctokit(token);
-            await attachComment(octokit, checkName, updateComment, table, detailTable, flakyTable, checkInfos, prId, renderFailures);
+            try {
+                await attachComment(octokit, checkName, updateComment, table, detailTable, flakyTable, checkInfos, prId, renderFailures, jobSummaryText);
+            }
+            catch (error) {
+                core_error(`❌ Failed to create the comment. (${error})`);
+            }
         }
         setOutput('summary', buildTable(table));
         setOutput('detailed_summary', buildTable(detailTable) + failedSection);
@@ -65066,7 +66770,6 @@ async function run() {
 }
 run();
 
-var __webpack_exports__run = __webpack_exports__.e;
-export { __webpack_exports__run as run };
+export { run };
 
 //# sourceMappingURL=index.js.map

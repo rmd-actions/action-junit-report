@@ -1,5 +1,20 @@
-import {parseFile, parseTestReports, resolveFileAndLine, resolvePath, Transformer} from '../src/testParser.js'
-import {describe, expect, it} from 'vitest'
+import {
+  addToModuleResults,
+  Annotation,
+  getModuleName,
+  parseFile,
+  parseTestReports,
+  resolveFileAndLine,
+  resolvePath,
+  Transformer,
+  ungroupTestResult
+} from '../src/testParser.js'
+import {buildSummaryTables} from '../src/table.js'
+import {afterAll, describe, expect, it} from 'vitest'
+import * as fs from 'fs'
+import * as os from 'os'
+import * as pathHelper from 'path'
+import {TestResult} from '../src/testParser.js'
 
 /**
  * Original test cases:
@@ -15,6 +30,82 @@ describe('resolveFileAndLine', () => {
     const {fileName, line} = await resolveFileAndLine(null, null, 'someClassName', 'not a stacktrace')
     expect(fileName).toBe('someClassName')
     expect(line).toBe(1)
+  })
+
+  it('should resolve the line when the output starts with the location', async () => {
+    const {fileName, line} = await resolveFileAndLine(
+      null,
+      null,
+      'TrainerFailureLocationTests',
+      '/Users/runner/work/App/App/Tests/TrainerFailureLocationTests.swift:5'
+    )
+    expect(fileName).toBe('TrainerFailureLocationTests')
+    expect(line).toBe(5)
+  })
+
+  it('should resolve the line when the output starts with a relative location', async () => {
+    const {line} = await resolveFileAndLine(null, null, 'MyTests', 'Tests/MyTests.swift:12\nmore details here')
+    expect(line).toBe(12)
+  })
+
+  it('should not take a later `:<digits>` as the line when the output starts with the class name', async () => {
+    expect((await resolveFileAndLine(null, null, 'MyTests', 'MyTests.testRetry failed at 10:15:30')).line).toBe(1)
+    expect((await resolveFileAndLine(null, null, 'MyTests', 'MyTests.testRetry timed out after 0:00')).line).toBe(1)
+  })
+
+  it('should still match a later location when the output starts with the class name', async () => {
+    const {line} = await resolveFileAndLine(null, null, 'MyTests', 'MyTests.testRetry failed in Tests/MyTests.swift:7')
+    expect(line).toBe(7)
+  })
+
+  it('should terminate when the name contains a space', async () => {
+    const {line} = await resolveFileAndLine(null, null, 'My Tests', 'My Tests failed at 10:15')
+    expect(line).toBe(1)
+  })
+
+  it('should stay linear when the output starts with many occurrences of the name', async () => {
+    const output = 'AB'.repeat(100_000) + ':'.repeat(100_000)
+    const start = Date.now()
+    const {line} = await resolveFileAndLine(null, null, 'AB', output)
+    expect(line).toBe(1)
+    expect(Date.now() - start).toBeLessThan(1000)
+  })
+
+  it('should use a path classname as file name instead of its last dotted segment', async () => {
+    const {fileName} = await resolveFileAndLine(
+      null,
+      null,
+      'src/tests/utils/failed-summary.spec.ts',
+      'not a stacktrace'
+    )
+    expect(fileName).toBe('src/tests/utils/failed-summary.spec.ts')
+  })
+
+  it('should keep using the last dotted segment for a Java class name', async () => {
+    const {fileName} = await resolveFileAndLine(null, null, 'action.surefire.report.calc.CalcUtilsTest', 'x')
+    expect(fileName).toBe('CalcUtilsTest')
+  })
+
+  it('should not treat a Go package path as a file', async () => {
+    const {fileName} = await resolveFileAndLine(null, null, 'github.com/example/server/v8/channels/api4', 'x')
+    // unchanged legacy behavior: split on the dot of the host name
+    expect(fileName).toBe('com/example/server/v8/channels/api4')
+  })
+
+  it('should prefer the explicit file attribute over a path classname', async () => {
+    const {fileName} = await resolveFileAndLine('explicit.ts', null, 'src/a/b.spec.ts', 'x')
+    expect(fileName).toBe('explicit.ts')
+  })
+
+  it('should resolve the line from the stacktrace for a path classname', async () => {
+    const {fileName, line} = await resolveFileAndLine(
+      null,
+      null,
+      'src/a/b.spec.ts',
+      'AssertionError\n at Object.<anonymous> (src/a/b.spec.ts:42:7)'
+    )
+    expect(fileName).toBe('src/a/b.spec.ts')
+    expect(line).toBe(42)
   })
 
   it('should parse correctly fileName and line for a Java file', async () => {
@@ -137,6 +228,71 @@ describe('resolvePath', () => {
     const path = await resolvePath('', './test_results/CalcUtilsTest.kt', ['/build/', '/__pycache__/'])
     expect(path).toBe('test_results/CalcUtilsTest.kt')
   })
+
+  it('should find the file of the outer class for a nested class', async () => {
+    const expected = 'test_results/tests/nested/src/test/java/action/surefire/report/nested/AccountTest.java'
+    expect(await resolvePath('', 'AccountTest$Deposit', ['/build/', '/__pycache__/'])).toBe(expected)
+    expect(await resolvePath('', 'AccountTest$Deposit$Limit', ['/build/', '/__pycache__/'])).toBe(expected)
+  })
+
+  it('should keep the class name of a nested class without a matching file', async () => {
+    const path = await resolvePath('', 'MissingTest$Inner', ['/build/', '/__pycache__/'])
+    expect(path).toBe('MissingTest$Inner')
+  })
+})
+
+// After a few lookups the workspace is listed once, and the following names are looked up in that listing.
+// The listing is not refreshed, so every test works on a workspace of its own.
+describe('resolvePath of many source files', () => {
+  const workspaces: string[] = []
+  const createWorkspace = (files: string[]): string => {
+    const workspace = fs.mkdtempSync(pathHelper.join(os.tmpdir(), 'resolve-path-')) + '/'
+    workspaces.push(workspace)
+    for (const file of files) {
+      fs.mkdirSync(pathHelper.dirname(pathHelper.join(workspace, file)), {recursive: true})
+      fs.writeFileSync(pathHelper.join(workspace, file), '')
+    }
+    return workspace
+  }
+  afterAll(() => workspaces.forEach(workspace => fs.rmSync(workspace, {recursive: true, force: true})))
+
+  it('resolves every name as the lookup of a single name does', async () => {
+    const names = Array.from({length: 12}, (_, i) => `ManyClass${i}`)
+    const workspace = createWorkspace([
+      ...names.flatMap((name, i) => [
+        `src/module${i % 3}/pkg/${name}.java`,
+        `build/module${i % 3}/${name}.java` // an excluded copy
+      ]),
+      '.hidden/ManyHidden.java' // `**` does not enter hidden directories
+    ])
+
+    // ManyClass1 is not ManyClass10 or ManyClass11
+    for (const [i, name] of names.entries()) {
+      expect(await resolvePath(workspace, name, ['/build/'])).toBe(`src/module${i % 3}/pkg/${name}.java`)
+    }
+    expect(await resolvePath(workspace, 'ManyHidden', ['/build/'])).toBe('ManyHidden')
+    expect(await resolvePath(workspace, 'ManyMissing', ['/build/'])).toBe('ManyMissing')
+  })
+
+  it('matches names containing dots by their prefix', async () => {
+    const workspace = createWorkspace([
+      ...['ManyDotA', 'ManyDotB', 'ManyDotC', 'ManyDotD'].map(name => `dots/${name}.kt`),
+      'dots/ManyDotted.Inner.kt'
+    ])
+    for (const name of ['ManyDotA', 'ManyDotB', 'ManyDotC']) await resolvePath(workspace, name, []) // by glob
+    expect(await resolvePath(workspace, 'ManyDotted.Inner', [])).toBe('dots/ManyDotted.Inner.kt')
+    expect(await resolvePath(workspace, 'ManyDotted', [])).toBe('dots/ManyDotted.Inner.kt')
+    expect(await resolvePath(workspace, 'ManyDotD', [])).toBe('dots/ManyDotD.kt')
+  })
+
+  it('keeps looking up names with a path separator by glob', async () => {
+    const workspace = createWorkspace([
+      'deep/er/ManyPathed.java',
+      ...['A', 'B', 'C', 'D', 'E'].map(n => `x/ManySep${n}.java`)
+    ])
+    for (const name of ['A', 'B', 'C', 'D', 'E']) await resolvePath(workspace, `ManySep${name}`, [])
+    expect(await resolvePath(workspace, 'er/ManyPathed', [])).toBe('deep/er/ManyPathed.java')
+  })
 })
 
 describe('parseFile', () => {
@@ -184,6 +340,51 @@ describe('parseFile', () => {
     ])
   })
 
+  it('should annotate failures of nested classes on the file of the outer class', async () => {
+    const testResult = await parseFile(
+      'test_results/tests/nested/target/surefire-reports/TEST-action.surefire.report.nested.AccountTest$Deposit$Limit.xml'
+    )
+    expect(testResult).toBeDefined()
+    const {totalCount, failedCount, globalAnnotations} = testResult!!
+
+    expect(totalCount).toBe(3)
+    expect(failedCount).toBe(2)
+    expect(globalAnnotations.map(({path, start_line, title}) => ({path, start_line, title}))).toStrictEqual([
+      {
+        path: 'test_results/tests/nested/src/test/java/action/surefire/report/nested/AccountTest.java',
+        start_line: 20,
+        title: 'AccountTest$Deposit.addsTheAmount'
+      },
+      {
+        path: 'test_results/tests/nested/src/test/java/action/surefire/report/nested/AccountTest.java',
+        start_line: 28,
+        title: 'AccountTest$Deposit$Limit.rejectsLargeDeposits'
+      }
+    ])
+  })
+
+  it('should use a path-like classname as annotation path and title', async () => {
+    const testResult = await parseFile('test_results/vitest/report.xml', '', false, false, false, [], undefined)
+    const [a] = testResult!!.globalAnnotations
+    expect(a.path).toBe('src/tests/utils/failed-summary.spec.ts')
+    expect(a.title).toBe('src/tests/utils/failed-summary.spec.ts.renders summary')
+  })
+
+  it('should render CLASS_NAME and FILE_NAME for a path-like classname', async () => {
+    const testResult = await parseFile(
+      'test_results/vitest/report.xml',
+      '',
+      false,
+      false,
+      false,
+      [],
+      '{{FILE_NAME}}|{{CLASS_NAME}}|{{TEST_NAME}}'
+    )
+    expect(testResult!!.globalAnnotations[0].title).toBe(
+      'src/tests/utils/failed-summary.spec.ts|src/tests/utils/failed-summary.spec.ts|renders summary'
+    )
+  })
+
   it('should skip after reaching annotations_limit', async () => {
     const annotationsLimit = 1
     const testResult = await parseFile(
@@ -203,7 +404,7 @@ describe('parseFile', () => {
 
     expect(testResult).toBeDefined()
     const {totalCount, skippedCount, globalAnnotations} = testResult!!
-    expect(totalCount).toBe(1)
+    expect(totalCount).toBe(2)
     expect(skippedCount).toBe(0)
     expect(globalAnnotations).toStrictEqual([
       {
@@ -557,6 +758,27 @@ action.surefire.report.email.InvalidEmailAddressException: Invalid email address
     expect(skippedCount).toBe(10)
     expect(filtered.length).toBe(6)
     expect(notice.length).toBe(0)
+  })
+
+  it('should count tests disabled in GoogleTest as skipped', async () => {
+    const testResult = await parseFile('test_results/googletest/disabled.xml', '*', true)
+    expect(testResult).toBeDefined()
+    const {totalCount, skippedCount, failedCount, passedCount, globalAnnotations} = testResult!!
+
+    expect({totalCount, skippedCount, failedCount, passedCount}).toStrictEqual({
+      totalCount: 5,
+      skippedCount: 3,
+      failedCount: 1,
+      passedCount: 1
+    })
+    expect(globalAnnotations.map(({title, status}) => [title, status])).toStrictEqual([
+      ['sample.cc.AddsItem', 'success'],
+      ['sample.cc.DISABLED_AppliesCoupon', 'skipped'],
+      ['sample.cc.SkipsOnMac', 'skipped'],
+      ['sample.cc.RejectsNegative (failure 1/2)', 'failure'],
+      ['sample.cc.RejectsNegative (failure 2/2)', 'failure'],
+      ['sample.cc.Pays', 'skipped']
+    ])
   })
 
   it('should parse disabled tests as notices when annotatePassed=true', async () => {
@@ -1158,6 +1380,7 @@ action.surefire.report.email.InvalidEmailAddressException: Invalid email address
         start_line: 15,
         end_line: 15,
         retries: 1,
+        flaky: true,
         start_column: 0,
         end_column: 0,
         annotation_level: 'notice',
@@ -1187,6 +1410,7 @@ action.surefire.report.email.InvalidEmailAddressException: Invalid email address
         path: 'Class',
         raw_details: '',
         retries: 1,
+        flaky: true,
         start_column: 0,
         start_line: 1,
         status: 'success',
@@ -1216,6 +1440,7 @@ action.surefire.report.email.InvalidEmailAddressException: Invalid email address
         path: 'Class',
         raw_details: '',
         retries: 1,
+        flaky: true,
         start_column: 0,
         start_line: 1,
         status: 'success',
@@ -1277,6 +1502,79 @@ action.surefire.report.email.InvalidEmailAddressException: Invalid email address
     expect(passedTests.length).toBe(2)
     expect(passedTests[0].retries).toBe(0)
     expect(passedTests[1].retries).toBe(0)
+  })
+
+  it('should count the reruns of maven surefire as retries', async () => {
+    // generated by surefire 3.5.2 with `rerunFailingTestsCount` 2
+    const testResult = await parseFile(
+      'test_results/maven_surefire_reruns/TEST-demo.RerunTest.xml',
+      '',
+      false, // includePassed = false
+      false // annotateNotice = false
+    )
+    expect(testResult).toBeDefined()
+    const {totalCount, skippedCount, failedCount, passedCount, retriedCount, globalAnnotations} = testResult!!
+
+    expect(totalCount).toBe(5)
+    expect(skippedCount).toBe(0)
+    expect(failedCount).toBe(2)
+    expect(passedCount).toBe(3)
+    expect(retriedCount).toBe(6)
+
+    expect(
+      globalAnnotations.map(({title, status, annotation_level, retries}) => ({
+        title,
+        status,
+        annotation_level,
+        retries
+      }))
+    ).toStrictEqual([
+      // failed on every run: `failure` / `error` and a `rerunFailure` / `rerunError` per rerun
+      {title: 'RerunTest.alwaysFails', status: 'failure', annotation_level: 'failure', retries: 2},
+      {title: 'RerunTest.alwaysErrors', status: 'failure', annotation_level: 'failure', retries: 2},
+      // passed on the rerun: `flakyError` / `flakyFailure` per failed run, the regular passed test is excluded
+      {title: 'RerunTest.passesAfterError', status: 'success', annotation_level: 'notice', retries: 1},
+      {title: 'RerunTest.passesAfterFailure', status: 'success', annotation_level: 'notice', retries: 1}
+    ])
+  })
+
+  it('should list the tests that passed on a rerun of maven surefire in the flaky summary', async () => {
+    const testResult = await parseTestReports(
+      'checkName',
+      'summary',
+      'test_results/maven_surefire_reruns/TEST-demo.RerunTest.xml',
+      '*',
+      false, // includePassed = false
+      false, // annotateNotice = false
+      false, // checkRetries = false
+      [],
+      undefined,
+      '/'
+    )
+    expect(testResult.retried).toBe(6)
+
+    const [, , flakyTable] = buildSummaryTables(
+      [testResult],
+      false, // includePassed
+      false, // includeSkipped
+      false, // detailedSummary
+      true, // flakySummary
+      false, // verboseSummary
+      false, // skipSuccessSummary
+      false, // groupSuite
+      true, // includeEmptyInSummary
+      false // includeTimeInSummary
+    )
+    expect(flakyTable).toStrictEqual([
+      [
+        {data: 'Test', header: true},
+        {data: 'Retries', header: true}
+      ],
+      [{data: '<strong>checkName</strong>', colspan: '2'}],
+      // alwaysFails and alwaysErrors kept failing on every rerun: they are failures, not flaky
+      ['RerunTest.passesAfterError', '1'],
+      ['RerunTest.passesAfterFailure', '1']
+    ])
   })
 
   it('should parse and transform perl results', async () => {
@@ -1577,6 +1875,195 @@ describe('parseTestReports', () => {
     ])
   })
 
+  it('should include skipped tests without passed tests with includeSkipped', async () => {
+    const parse = (includeSkipped: boolean, annotationsLimit = -1) =>
+      parseTestReports(
+        'checkName',
+        'summary',
+        'test_results/tests/utils/target/surefire-reports/TEST-action.surefire.report.calc.StringUtilsTest.xml',
+        '*',
+        false,
+        false,
+        false,
+        [],
+        undefined,
+        '/',
+        '',
+        [],
+        false,
+        annotationsLimit,
+        true,
+        false,
+        false,
+        includeSkipped
+      )
+
+    const withSkipped = await parse(true)
+    expect(withSkipped.globalAnnotations.map(annotation => annotation.status)).toStrictEqual([
+      'failure',
+      'failure',
+      'skipped'
+    ])
+    expect(withSkipped.globalAnnotations[2].title).toBe('StringUtilsTest.require_fail_null')
+
+    // skipped tests don't use up the annotations limit
+    const limited = await parse(true, 2)
+    expect(limited.globalAnnotations.filter(annotation => annotation.status === 'failure')).toHaveLength(2)
+
+    const withoutSkipped = await parse(false)
+    expect(withoutSkipped.globalAnnotations.map(annotation => annotation.status)).toStrictEqual(['failure', 'failure'])
+  })
+
+  it('should not use up the annotations limit with passed tests that were rerun', async () => {
+    const testResult = await parseTestReports(
+      'checkName',
+      'summary',
+      'test_results/maven_surefire_reruns/TEST-demo.FlakyFirstTest.xml',
+      '*',
+      false,
+      false,
+      false,
+      [],
+      undefined,
+      '/',
+      '',
+      [],
+      false,
+      1 // annotationsLimit
+    )
+
+    // flakyA and flakyB passed on a rerun and come first: they must not push the failure out
+    const failures = testResult.globalAnnotations.filter(annotation => annotation.status === 'failure')
+    expect(failures.map(annotation => annotation.title)).toStrictEqual(['FlakyFirstTest.alwaysFails'])
+    expect(testResult.failed).toBe(1)
+  })
+
+  it('should skip report files matching excludeReportPaths', async () => {
+    const parse = (reportPaths: string, excludeReportPaths: string[]) =>
+      parseTestReports(
+        'checkName',
+        'summary',
+        reportPaths,
+        '*',
+        false,
+        false,
+        false,
+        [],
+        undefined,
+        '/',
+        '',
+        [],
+        false,
+        -1,
+        true,
+        false,
+        false,
+        false,
+        excludeReportPaths
+      )
+    const reportPaths = 'test_results/exclude_report_paths/**/build/test-results/**/TEST-*.xml'
+
+    const all = await parse(reportPaths, [])
+    expect(all).toMatchObject({foundFiles: 2, totalCount: 3, passed: 2, failed: 1})
+
+    const excluded = await parse(reportPaths, ['**/build/project-tests/**'])
+    expect(excluded).toMatchObject({foundFiles: 1, totalCount: 2, passed: 2, failed: 0})
+    expect(excluded.globalAnnotations).toStrictEqual([])
+
+    // relative exclude patterns also apply to absolute report paths
+    const absolute = await parse(`${process.cwd()}/${reportPaths}`, ['**/build/project-tests/**'])
+    expect(absolute).toMatchObject({foundFiles: 1, totalCount: 2, passed: 2, failed: 0})
+
+    // exclude patterns written like the report path (relative, `./`, absolute, an exact file) apply too
+    const root = 'test_results/exclude_report_paths'
+    const projectTests = `${root}/build/project-tests`
+    const sampleReport = `${projectTests}/sample/build/test-results/test/TEST-sample.SampleTest.xml`
+    const sameForm = [
+      [reportPaths, [`${projectTests}/**`]],
+      [`./${reportPaths}`, [`${projectTests}/**`]],
+      [reportPaths, [`./${projectTests}/**`]],
+      [`./${reportPaths}`, [`./${projectTests}/**`]],
+      [`${process.cwd()}/${reportPaths}`, [`${process.cwd()}/${projectTests}/**`]],
+      [`${process.cwd()}/${reportPaths}`, [`${projectTests}/**`]],
+      [reportPaths, [`${process.cwd()}/${projectTests}/**`]],
+      [reportPaths, [sampleReport]]
+    ] as const
+    for (const [paths, patterns] of sameForm) {
+      expect(await parse(paths, [...patterns]), `${paths} excluding ${patterns}`).toMatchObject({
+        foundFiles: 1,
+        totalCount: 2,
+        failed: 0
+      })
+    }
+    // an exclude identical to report_paths leaves nothing to report
+    expect(await parse(reportPaths, [reportPaths])).toMatchObject({foundFiles: 0, totalCount: 0})
+
+    // every pattern is applied
+    const excludedAll = await parse(reportPaths, ['**/project-tests/**', '**/TEST-pkg.*.xml'])
+    expect(excludedAll).toMatchObject({foundFiles: 0, totalCount: 0})
+  })
+
+  it('should count all test cases past the annotations limit', async () => {
+    const {totalCount, passed, failed, globalAnnotations} = await parseTestReports(
+      'checkName',
+      'summary',
+      'test_results/issues/testAnnotationsLimit.xml',
+      '*',
+      true,
+      false,
+      false,
+      [],
+      undefined,
+      '/',
+      '',
+      [],
+      false,
+      3
+    )
+
+    expect(totalCount).toBe(5)
+    expect(passed).toBe(4)
+    expect(failed).toBe(1)
+    expect(globalAnnotations).toHaveLength(3)
+  })
+
+  it('should stop parsing at max_test_cases', async () => {
+    const parse = (maxTestCases: number): ReturnType<typeof parseTestReports> =>
+      parseTestReports(
+        'checkName',
+        'summary',
+        'test_results/issues/testAnnotationsLimit.xml',
+        '*',
+        true,
+        false,
+        false,
+        [],
+        undefined,
+        '/',
+        '',
+        [],
+        false,
+        -1,
+        true,
+        false,
+        false,
+        false,
+        [],
+        maxTestCases
+      )
+
+    // the failing test is the 5th: it is cut off, so the run looks green
+    const limited = await parse(3)
+    expect(limited.totalCount).toBe(3)
+    expect(limited.failed).toBe(0)
+
+    // a limit at or above the number of test cases changes nothing
+    expect(await parse(5)).toMatchObject({totalCount: 5, passed: 4, failed: 1})
+
+    // 0 reads no file at all
+    expect(await parse(0)).toMatchObject({foundFiles: 1, totalCount: 0})
+  })
+
   it('should parse retried tests', async () => {
     const {checkName, summary, totalCount, skipped, failed, passed, retried, globalAnnotations} =
       await parseTestReports(
@@ -1607,6 +2094,7 @@ describe('parseTestReports', () => {
         start_column: 0,
         end_column: 0,
         retries: 1,
+        flaky: true,
         annotation_level: 'notice',
         status: 'success',
         time: 7.78,
@@ -1743,6 +2231,145 @@ describe('parseTestReports', () => {
     expect(mixedAnnotations[1].start_line).toBe(88)
   })
 
+  it('should join the CDATA sections of a cucumber failure', async () => {
+    const testResult = await parseFile('test_results/cucumber/TEST-features-calculator.xml')
+    expect(testResult).toBeDefined()
+    const {totalCount, failedCount, globalAnnotations} = testResult!!
+
+    expect(totalCount).toBe(2)
+    expect(failedCount).toBe(1)
+    expect(globalAnnotations).toStrictEqual([
+      {
+        annotation_level: 'failure',
+        end_column: 0,
+        end_line: 1,
+        message: 'failed Adding numbers',
+        path: 'Calculator',
+        raw_details:
+          'Scenario: Adding numbers\n\nThen the result should be 6\n\nMessage:\n\n    expected 6 but was 5 (RuntimeError)\n./features/step_definitions/steps.rb:8:in `"the result should be {int}"\'\nfeatures/calculator.feature:5:in `the result should be 6\'',
+        start_column: 0,
+        start_line: 1,
+        retries: 0,
+        status: 'failure',
+        time: 0.00065,
+        title: 'Calculator.Adding numbers'
+      }
+    ])
+  })
+
+  it('should restore a CDATA section split at ]]>', async () => {
+    const testResult = await parseFile('test_results/python/report_xmlrunner.xml')
+    expect(testResult).toBeDefined()
+    const {globalAnnotations} = testResult!!
+
+    expect(globalAnnotations).toHaveLength(1)
+    expect(globalAnnotations[0].raw_details).toBe(
+      'Traceback (most recent call last):\n' +
+        '  File "/home/runner/work/app/app/test_markup.py", line 6, in test_wraps_cdata\n' +
+        "    self.assertEqual('<![CDATA[value]]>', '<![CDATA[other]]>')\n" +
+        "AssertionError: '<![CDATA[value]]>' != '<![CDATA[other]]>'\n" +
+        '- <![CDATA[value]]>\n' +
+        '?          ^^^^\n' +
+        '+ <![CDATA[other]]>\n' +
+        '?          ^^^ +'
+    )
+  })
+
+  it('should keep text and CDATA of a failure in document order', async () => {
+    const testResult = await parseFile('test_results/issues/testMixedContent.xml')
+    expect(testResult).toBeDefined()
+    const {globalAnnotations} = testResult!!
+
+    expect(globalAnnotations).toHaveLength(1)
+    expect(globalAnnotations[0].message).toBe('unexpected markup')
+    expect(globalAnnotations[0].raw_details).toBe('expected <b>bold</b> but was <i>bold</i>')
+  })
+
+  describe('CDATA edge cases', () => {
+    const parseEdgeCases = async (truncateStackTraces: boolean): Promise<Annotation[]> => {
+      const testResult = await parseFile(
+        'test_results/issues/testCdataEdgeCases.xml',
+        '',
+        false,
+        false,
+        false,
+        [],
+        undefined,
+        '/',
+        '',
+        [],
+        false,
+        -1,
+        truncateStackTraces
+      )
+      expect(testResult).toBeDefined()
+      return testResult!!.globalAnnotations
+    }
+    const byName = (annotations: Annotation[], name: string): Annotation => {
+      const annotation = annotations.find(a => a.title.endsWith(`.${name}`))
+      expect(annotation).toBeDefined()
+      return annotation!!
+    }
+
+    it('keeps the whitespace between CDATA sections', async () => {
+      const annotations = await parseEdgeCases(false)
+      expect(annotations).toHaveLength(4)
+      expect(byName(annotations, 'whitespace_between_sections').raw_details).toBe('at A.java:1\n2 more')
+      expect(byName(annotations, 'indented_sections').raw_details).toBe('line one\n      line two')
+    })
+
+    it('concatenates text, CDATA and comment separated parts without a separator', async () => {
+      const annotations = await parseEdgeCases(false)
+      expect(byName(annotations, 'comment_between_parts').raw_details).toBe('beforeafter')
+    })
+
+    it('uses text followed by CDATA as message without a message attribute', async () => {
+      const annotations = await parseEdgeCases(true)
+      const annotation = byName(annotations, 'no_message_attribute')
+      expect(annotation.message).toBe('Header line\nfirst trace line')
+      expect(annotation.raw_details).toBe('Header line\nfirst trace line\nsecond trace line\nthird trace line')
+    })
+  })
+
+  describe('CDATA odd shapes', () => {
+    const parseOddShapes = async (): Promise<Annotation[]> => {
+      const testResult = await parseFile('test_results/issues/testCdataOddShapes.xml')
+      expect(testResult).toBeDefined()
+      return testResult!!.globalAnnotations
+    }
+
+    it('reports every failure, also the ones with empty or blank content', async () => {
+      const annotations = await parseOddShapes()
+      expect(annotations.map(a => a.message)).toStrictEqual([
+        'child',
+        'empty',
+        'blank',
+        'closed',
+        'first',
+        'second',
+        'err'
+      ])
+    })
+
+    it('ignores child elements and keeps the text around them', async () => {
+      const annotations = await parseOddShapes()
+      expect(annotations.find(a => a.message === 'child')!!.raw_details).toBe('text after child')
+    })
+
+    it('has no details for empty, blank or self closing failures', async () => {
+      const annotations = await parseOddShapes()
+      for (const message of ['empty', 'blank', 'closed', 'err']) {
+        expect(annotations.find(a => a.message === message)!!.raw_details).toBe('')
+      }
+    })
+
+    it('joins the sections of each failure of a test separately', async () => {
+      const annotations = await parseOddShapes()
+      expect(annotations.find(a => a.message === 'first')!!.raw_details).toBe('first part\nfirst rest')
+      expect(annotations.find(a => a.message === 'second')!!.raw_details).toBe('second part\nsecond rest')
+    })
+  })
+
   it('parse corrupt test output', async () => {
     const result = await parseTestReports(
       '',
@@ -1772,8 +2399,27 @@ describe('parseTestReports', () => {
       globalAnnotations: [],
       passed: 0,
       retried: 0,
+      flaky: 0,
       testResults: []
     })
+  })
+
+  it('should keep the test name as it is in check_title_template', async () => {
+    const testResult = await parseFile(
+      'test_results/issues/testTitleTemplate.xml',
+      '',
+      false,
+      false,
+      false,
+      [],
+      '{{SUITE_NAME}}/{{TEST_NAME}} ({{CLASS_NAME}}) {{SUITE_NAME}} {{OTHER}}'
+    )
+    expect(testResult!!.globalAnnotations.map(annotation => annotation.title)).toStrictEqual([
+      "shop/matches ^\\d+$' end (Shop) shop {{OTHER}}",
+      'shop/pays $& now (Shop) shop {{OTHER}}',
+      'shop/price is $$5 (Shop) shop {{OTHER}}',
+      'shop/renders {{CLASS_NAME}} (Shop) shop {{OTHER}}'
+    ])
   })
 
   it('should apply transformers to FILE_NAME in check_title_template', async () => {
@@ -1844,5 +2490,379 @@ describe('parseTestReports', () => {
     // Both transformers should be applied: "python/test_sample" -> "test_sample" -> "sample"
     expect(filtered[0].title).toBe('sample | test_which_fails')
     expect(filtered[1].title).toBe('sample | test_with_error')
+  })
+})
+
+describe('module reports', () => {
+  it('derives the module from the first capture group', () => {
+    const regex = /^(.+?)\/build\//
+    expect(getModuleName('core/build/test-results/test/TEST-a.xml', regex)).toBe('core')
+    expect(getModuleName('./services/api/build/test-results/test/TEST-a.xml', regex)).toBe('services/api')
+    expect(getModuleName('reports/unit/TEST-a.xml', regex)).toBe('.')
+    expect(getModuleName('a/b/target/TEST-a.xml', /^(?:.*\/)?([^/]+)\/target\//)).toBe('b')
+  })
+
+  it('matches absolute report paths relative to the workspace', () => {
+    const regex = /^(.+?)\/build\//
+    const abs = `${process.cwd()}/core/build/test-results/test/TEST-a.xml`
+    expect(getModuleName(abs, regex)).toBe('core')
+    expect(getModuleName('/elsewhere/core/build/TEST-a.xml', regex)).toBe('/elsewhere/core')
+  })
+
+  it('merges file results per module', async () => {
+    const result = await parseTestReports(
+      'Tests',
+      '',
+      'test_results/**/*.xml',
+      '',
+      false,
+      false,
+      false,
+      [],
+      undefined,
+      '/'
+    )
+    const modules = new Map<string, TestResult>()
+    addToModuleResults(modules, 'Tests', '', result.testResults, /^test_results\/([^/]+)\//)
+    const total = [...modules.values()].reduce((sum, m) => sum + m.totalCount, 0)
+    expect(total).toBe(result.totalCount)
+    expect(modules.size).toBeGreaterThan(1)
+    for (const [name, m] of modules) expect(m.checkName).toBe(`Tests | ${name}`)
+  })
+
+  it('keeps annotations from nested suites', async () => {
+    const result = await parseTestReports(
+      'Tests',
+      '',
+      'test_results/python/report.xml',
+      '',
+      false,
+      false,
+      false,
+      [],
+      undefined,
+      '/'
+    )
+    const modules = new Map<string, TestResult>()
+    addToModuleResults(modules, 'Tests', '', result.testResults, /^(.+)\//)
+    const annotations = [...modules.values()].flatMap(m => m.globalAnnotations)
+    expect(annotations.length).toBe(result.globalAnnotations.length)
+    expect(annotations.length).toBeGreaterThan(0)
+  })
+})
+
+describe('ungrouped reports', () => {
+  it('creates one result per report file', async () => {
+    const result = await parseTestReports(
+      'Tests',
+      'summary',
+      'test_results/tests/utils/**/*.xml',
+      '',
+      false,
+      false,
+      false,
+      [],
+      undefined,
+      '/'
+    )
+    const ungrouped = ungroupTestResult(result)
+    expect(ungrouped).toHaveLength(result.testResults.length)
+    expect(ungrouped.length).toBeGreaterThan(1)
+    for (const [i, fileResult] of ungrouped.entries()) {
+      const actual = result.testResults[i]
+      expect(fileResult.checkName).toBe(`Tests | ${actual.name}`)
+      expect(fileResult.summary).toBe('summary')
+      expect(fileResult.totalCount).toBe(actual.totalCount)
+      expect(fileResult.failed).toBe(actual.failedCount)
+      expect(fileResult.foundFiles).toBe(1)
+      expect(fileResult.testResults).toEqual([actual])
+    }
+    expect(ungrouped.reduce((sum, r) => sum + r.totalCount, 0)).toBe(result.totalCount)
+    expect(ungrouped.flatMap(r => r.globalAnnotations)).toEqual(result.globalAnnotations)
+  })
+
+  it('keeps annotations from nested suites', async () => {
+    // pytest wraps its suite into <testsuites>, the failures belong to the nested <testsuite>
+    const result = await parseTestReports(
+      'Tests',
+      '',
+      'test_results/python/report.xml',
+      '',
+      false,
+      false,
+      false,
+      [],
+      undefined,
+      '/'
+    )
+    const [fileResult] = ungroupTestResult(result)
+    expect(fileResult.failed).toBe(2)
+    expect(fileResult.globalAnnotations).toHaveLength(2)
+    expect(fileResult.globalAnnotations).toEqual(result.globalAnnotations)
+  })
+
+  it('keeps test cases of the root suite in the grouped details table', async () => {
+    // surefire reports have their test cases directly in the root <testsuite>
+    const result = await parseTestReports(
+      'Tests',
+      '',
+      'test_results/tests/utils/target/surefire-reports/TEST-action.surefire.report.calc.CalcUtilsTest.xml',
+      '',
+      false,
+      false,
+      false,
+      [],
+      undefined,
+      '/'
+    )
+    const [, detailTable] = buildSummaryTables(ungroupTestResult(result), false, false, true, false, false, false, true)
+    const titles = detailTable.slice(1).map(row => (typeof row[0] === 'string' ? row[0] : row[0].data))
+    expect(titles).toContain('<em>action.surefire.report.calc.CalcUtilsTest</em>')
+    expect(result.globalAnnotations.length).toBeGreaterThan(0)
+    for (const annotation of result.globalAnnotations) expect(titles).toContain(annotation.title)
+  })
+})
+
+describe('retried tests (check_retries)', () => {
+  // parseFile(file, suiteRegex, includePassed, annotateNotice, checkRetries)
+  const parse = (file: string, includePassed = false) =>
+    parseFile(`test_results/flaky_retries/${file}`, '', includePassed, false, true)
+
+  it('keeps Success > Failure > Skip, whatever the order of the attempts', async () => {
+    const result = await parse('flaky_skips.xml', true)
+    expect(result!.totalCount).toBe(6)
+    expect(result!.failedCount).toBe(2) // fail_then_skip, skip_then_fail: a skip never hides a failure
+    expect(result!.skippedCount).toBe(1) // skip_then_skip, once
+    expect(result!.passedCount).toBe(3) // skip_then_pass, pass_then_skip, fail_skip_pass
+    expect(result!.retriedCount).toBe(7) // every extra attempt
+
+    const failures = result!.globalAnnotations.filter(a => a.annotation_level === 'failure')
+    expect(failures.map(a => a.title).sort()).toEqual(['T.fail_then_skip', 'T.skip_then_fail'])
+  })
+
+  it('reports the latest attempt among equals', async () => {
+    const passes = await parse('duplicate_passes.xml')
+    expect(passes!.retriedCount).toBe(1)
+    expect(passes!.time).toBe(0.75)
+
+    const failures = await parse('flaky_all_failures.xml')
+    expect(failures!.failedCount).toBe(1)
+    const [failure] = failures!.globalAnnotations.filter(a => a.status === 'failure')
+    expect(failure.message).toBe('third error')
+    expect(failure.retries).toBe(2)
+  })
+})
+
+describe('flaky tests (check_retries)', () => {
+  // parseFile(file, suiteRegex, includePassed, annotateNotice, checkRetries, ...defaults..., resolveIgnoreClassname, includeSkipped, budget, reportFlaky)
+  const parse = (file: string, reportFlaky: boolean) =>
+    parseFile(
+      `test_results/flaky_retries/${file}`,
+      '',
+      false,
+      false,
+      true, // checkRetries
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined, // includeSkipped
+      undefined, // budget
+      reportFlaky
+    )
+
+  it('counts distinct flaky tests separately from retry attempts', async () => {
+    const result = await parse('flaky_with_classname_file.xml', false)
+    expect(result!.retriedCount).toBe(2) // 3 attempts of test_foo - 1
+    expect(result!.flakyCount).toBe(1) // ... but a single flaky test
+    expect(result!.failedCount).toBe(0)
+  })
+
+  it('counts a test that failed after its first success', async () => {
+    const result = await parse('flaky_success_first.xml', false)
+    expect(result!.flakyCount).toBe(1)
+    expect(result!.failedCount).toBe(0)
+  })
+
+  it('does not call a test that passed every attempt flaky', async () => {
+    const result = await parse('duplicate_passes.xml', false)
+    expect(result!.retriedCount).toBe(1)
+    expect(result!.flakyCount).toBe(0)
+  })
+
+  it('does not call a test that failed every attempt flaky', async () => {
+    const result = await parse('flaky_all_failures.xml', false)
+    expect(result!.retriedCount).toBe(2)
+    expect(result!.flakyCount).toBe(0)
+    expect(result!.failedCount).toBe(1)
+  })
+
+  it('only counts a test with both a failure and a success as flaky when attempts were skipped', async () => {
+    const result = await parse('flaky_skips.xml', false)
+    expect(result!.flakyCount).toBe(1) // fail_skip_pass; the other retried tests have no failure and a success, or no success
+  })
+
+  it('does not report flaky tests without flaky_summary', async () => {
+    const result = await parse('flaky_with_classname_file.xml', false)
+    expect(result!.globalAnnotations).toHaveLength(0)
+  })
+
+  it('reports a flaky test with its retries for the flaky summary', async () => {
+    const result = await parse('flaky_with_classname_file.xml', true)
+    expect(result!.failedCount).toBe(0) // still passes
+    expect(result!.passedCount).toBe(3)
+    expect(result!.globalAnnotations).toHaveLength(1)
+    const [annotation] = result!.globalAnnotations
+    expect(annotation.retries).toBe(2)
+    expect(annotation.status).toBe('success')
+  })
+
+  it('does not report a test that was only retried as flaky', async () => {
+    const result = await parse('duplicate_passes.xml', true)
+    expect(result!.globalAnnotations).toHaveLength(0)
+  })
+})
+
+describe('flaky tests of maven surefire', () => {
+  it('counts the tests that passed on a rerun as flaky, not the ones that kept failing', async () => {
+    const testResult = await parseFile(
+      'test_results/maven_surefire_reruns/TEST-demo.RerunTest.xml',
+      '',
+      false, // includePassed
+      false // annotateNotice
+    )
+    expect(testResult!.retriedCount).toBe(6) // every failed run
+    expect(testResult!.failedCount).toBe(2) // alwaysFails, alwaysErrors: rerunFailure / rerunError
+    expect(testResult!.flakyCount).toBe(2) // flakyError, flakyFailure: they passed on a rerun
+  })
+})
+
+describe('flaky failure reporting (annotate_flaky)', () => {
+  // parseFile(file, suiteRegex, includePassed, annotateNotice, checkRetries, ...defaults..., includeSkipped, budget, reportFlaky, annotateFlaky)
+  const parse = (file: string, annotateFlaky: boolean, includePassed = false) =>
+    parseFile(
+      `test_results/flaky_retries/${file}`,
+      '',
+      includePassed,
+      false,
+      true, // checkRetries
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined, // includeSkipped
+      undefined, // budget
+      false, // reportFlaky
+      annotateFlaky
+    )
+
+  it('does not add annotations without annotate_flaky', async () => {
+    const result = await parse('flaky_with_classname_file.xml', false)
+    expect(result!.globalAnnotations).toHaveLength(0)
+  })
+
+  it('reports a flaky test as one warning with the failure of its last failed attempt', async () => {
+    const result = await parse('flaky_with_classname_file.xml', true)
+    expect(result!.failedCount).toBe(0) // still passes
+    expect(result!.passedCount).toBe(3)
+    expect(result!.flakyCount).toBe(1)
+
+    // like a test that never passed is one failure with its last failure, a flaky test is one warning
+    expect(result!.globalAnnotations).toHaveLength(1)
+    const [annotation] = result!.globalAnnotations
+    expect(annotation.annotation_level).toBe('warning')
+    expect(annotation.status).toBe('success') // must not read as a failure
+    expect(annotation.retries).toBe(2)
+    expect(annotation.flaky).toBe(true)
+    expect(annotation.message).toBe('it broke') // the first failed attempt was 'it failed'
+    expect(annotation.raw_details).toContain('oh no')
+  })
+
+  it('reports the failure that came after a first success', async () => {
+    const result = await parse('flaky_success_first.xml', true)
+    expect(result!.failedCount).toBe(0)
+    expect(result!.flakyCount).toBe(1)
+    expect(result!.globalAnnotations).toHaveLength(1)
+    expect(result!.globalAnnotations[0].annotation_level).toBe('warning')
+    expect(result!.globalAnnotations[0].message).toBe('later error') // after 'later failure'
+  })
+
+  it('reports a Maven Surefire test that passed on a rerun as one warning too', async () => {
+    const result = await parseFile(
+      'test_results/maven_surefire_reruns/TEST-demo.RerunTest.xml',
+      '',
+      false, // includePassed
+      false, // annotateNotice
+      false, // checkRetries
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      undefined, // includeSkipped
+      undefined, // budget
+      false, // reportFlaky
+      true // annotateFlaky
+    )
+    const warnings = result!.globalAnnotations.filter(a => a.annotation_level === 'warning')
+    expect(warnings.map(a => [a.title, a.message, a.retries, a.status])).toEqual([
+      ['RerunTest.passesAfterError', 'errors on the first run', 1, 'success'],
+      ['RerunTest.passesAfterFailure', 'fails on the first run ==> expected: <2> but was: <1>', 1, 'success']
+    ])
+    // the tests that kept failing are failures, as before
+    expect(result!.globalAnnotations.filter(a => a.annotation_level === 'failure')).toHaveLength(2)
+  })
+
+  it('reports the failures of a flaky test that also had a skipped attempt', async () => {
+    const result = await parse('flaky_skips.xml', true, true)
+    expect(result!.flakyCount).toBe(1) // only fail_skip_pass has both a failure and a success
+    const warnings = result!.globalAnnotations.filter(a => a.annotation_level === 'warning')
+    expect(warnings).toHaveLength(1)
+    expect(warnings[0].message).toBe('first')
+    // a skip never hides a failure: these two still fail
+    const failures = result!.globalAnnotations.filter(a => a.annotation_level === 'failure')
+    expect(failures.map(a => a.title).sort()).toEqual(['T.fail_then_skip', 'T.skip_then_fail'])
+  })
+
+  it('resolves the source file of the warning like the one of a failure', async () => {
+    const result = await parse('flaky_resolve_path.xml', true)
+    expect(result!.globalAnnotations).toHaveLength(1)
+    const [annotation] = result!.globalAnnotations
+    expect(annotation.annotation_level).toBe('warning')
+    expect(annotation.path).toBe('test_results/tests/utils/src/test/java/action/surefire/report/calc/CalcUtilsTest.kt')
+  })
+
+  it('does not call a test that passed every attempt flaky', async () => {
+    const result = await parse('duplicate_passes.xml', true)
+    expect(result!.globalAnnotations).toHaveLength(0)
+  })
+
+  it('does not call a test that failed every attempt flaky', async () => {
+    const result = await parse('flaky_all_failures.xml', true)
+    expect(result!.failedCount).toBe(1)
+    expect(result!.globalAnnotations.filter(a => a.annotation_level === 'warning')).toHaveLength(0)
+    const failures = result!.globalAnnotations.filter(a => a.status === 'failure')
+    expect(failures).toHaveLength(1)
+    expect(failures[0].message).toBe('third error')
   })
 })
